@@ -17,6 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+button{-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
 .app{max-width:560px;margin:0 auto;padding:12px 14px 32px}
 .hud{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:2px 0 10px;font-weight:600}
@@ -106,6 +107,18 @@ td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:middle;lin
 .confirm{background:var(--card);border-radius:14px;padding:12px;margin-top:10px}
 textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;margin-top:8px}
 .msg{font-size:14px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
+.bd i{position:relative}
+.bd:not(.off) i::after{content:'';position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid var(--bg);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.legend{font-size:13px;color:var(--mute);margin:4px 0 0}
+.hbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:40px;justify-content:center;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Hind,sans-serif;cursor:pointer}
+.hbtn svg{width:18px;height:18px;flex:none}
+.sheet{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(10,12,16,.55)}
+.sheet .card{width:min(420px,100%);background:var(--bg);color:var(--ink);border-radius:18px;padding:18px 18px 10px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.sheet h3{margin:0 0 12px}
+.shbtns{display:grid;gap:8px}
+.shnote{font-size:14px;color:var(--mute);margin:2px 0 4px;line-height:1.45}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;width:min(92vw,460px);background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:15px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+@media (max-width:420px){.hbtn span{display:none}.hbtn{padding:4px 8px}}
 @media (max-width:520px){.hud.play .bt{display:none}}
 @media (max-width:400px){.lv .best{display:none}table{font-size:14px}}
 </style>
@@ -117,6 +130,7 @@ textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <span class="chip" id="hProg" hidden></span>
     <span class="chip" id="hScore" hidden></span>
     <span class="chip hot" id="hStreak" hidden></span>
+    <button class="hbtn" id="menuBtn" aria-haspopup="dialog" aria-label="Restart or reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg><span>Restart</span></button>
   </div>
 
   <div class="stage"><canvas id="cv" role="img" aria-label="Road ahead, seen over a two-wheeler's handlebars"></canvas><div class="anim" id="anim" aria-hidden="true"></div></div>
@@ -131,6 +145,7 @@ textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <button class="btn wide" id="go">Start level 1</button>
     <h3>Your badges</h3>
     <p class="small" id="bdSum" style="margin-top:0"></p>
+    <p class="legend">Red with a green tick means earned. Grey means not earned yet. Tap any badge to read about it.</p>
     <div class="badges" id="badges"></div>
     <p class="bdinfo" id="bdInfo">Tap a badge to see how to earn it.</p>
     <p class="small">Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. The sign drawings stand in for the official IRC:67-2022 artwork, and the Design test uses draft redesigns.</p>
@@ -186,12 +201,29 @@ textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;
   </section>
 </div>
 
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="card">
+    <h3 id="shTitle">Restart or reset</h3>
+    <div class="shbtns">
+      <button class="btn wide" id="shLevel">Restart this level</button>
+      <button class="btn alt wide" id="shHome">Back to start screen</button>
+      <button class="btn alt wide" id="shReset">Reset my badges and best scores</button>
+      <div id="shConfirm" hidden>
+        <p class="shnote" id="shNote"></p>
+        <button class="btn wide" id="shResetYes">Yes, reset</button>
+      </div>
+      <button class="linkbtn" id="shCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.2.2';
+const RED='#d42a2a',K='#111',VERSION='0.2.3';
 
 /* ---------- the ten signs (placeholders for IRC:67-2022 artwork; alt = draft redesign) ---------- */
 const SIGNS=[
@@ -334,8 +366,10 @@ const BADGES=[
  {id:'daily_rider',ic:'cal',name:'Daily rider',desc:'Play on three different days.',test:S=>S.days>=3}
 ];
 const dayOf=t=>{const d=new Date(t);return isNaN(d)?'':d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const resetAt=pid=>{const m=store.get('rtr_reset_v1',{})||{};return typeof m[pid]==='string'?m[pid]:''};
+const sinceReset=pid=>{const c=resetAt(pid);return ALL.filter(r=>r.player===pid&&String(r.timestamp)>c)};
 function statsFor(pid){
-  const rows=ALL.filter(r=>r.player===pid),ses={};
+  const rows=sinceReset(pid),ses={};
   for(const r of rows)(ses[r.session]||(ses[r.session]={level:Number(r.level),task:taskOf(r),rows:[]})).rows.push(r);
   const list=Object.values(ses).map(s=>{const ok=s.rows.filter(isOk);return {level:s.level,task:s.task,n:s.rows.length,ok:ok.length,okRt:ok.length?mean(ok.map(r=>Number(r.rt_ms))):Infinity}});
   return {rows,list,days:new Set(rows.map(r=>dayOf(r.timestamp)).filter(Boolean)).size};
@@ -345,7 +379,7 @@ const badgeHTML=(b,on,sel)=>`<button class="bd${on?'':' off'}" data-b="${b.id}" 
 function renderBadges(){
   const pid=shownPid(),got=earned(pid),S=statsFor(pid);
   $('#badges').innerHTML=BADGES.map(b=>badgeHTML(b,got.has(b.id),b.id===selBadge)).join('');
-  $('#bdSum').textContent=`${got.size} of ${BADGES.length} for ${pid}. `+(S.days?`Played on ${S.days} day${S.days===1?'':'s'}.`:'Not played yet.');
+  $('#bdSum').textContent=`${got.size} of ${BADGES.length} earned for ${pid}. `+(S.days?`Played on ${S.days} day${S.days===1?'':'s'}.`:'Not played yet.');
   showBadgeInfo($('#bdInfo'),selBadge,got);
 }
 let selBadge='';
@@ -381,7 +415,7 @@ function hud(on){
   $('#hStreak').hidden=G.streak<3;$('#hStreak').textContent=`Streak ${G.streak} · x2`;
 }
 function reviewPlan(pid){
-  const hist=ALL.filter(r=>r.player===pid&&taskOf(r)!=='which');
+  const hist=sinceReset(pid).filter(r=>taskOf(r)!=='which');
   const w=SIGNS.map(s=>{const rs=hist.filter(r=>r.sign_id===s.id);if(!rs.length)return 2;const ok=rs.filter(isOk),bad=1-ok.length/rs.length;const slow=ok.length&&mean(ok.map(r=>Number(r.rt_ms)))>3000;return 1+6*bad+(slow?1.5:0)});
   const plan=[],cnt=SIGNS.map(()=>0);let prev=-1;
   for(let t=0;t<10;t++){
@@ -443,7 +477,7 @@ function answer(idx,stamp){
   const row={player:G.player,session:G.session,level:L.n,trial:G.i+1,sign_id:T.s.id,sign_name:T.s.name,options_shown:T.opts.map(label).join(' | '),chosen:timedOut?'':label(T.opts[idx]),correct:correct?1:0,timed_out:timedOut?1:0,rt_ms:rt,points:pts,timestamp:new Date().toISOString(),device:coarse?'touch':'mouse',version:VERSION,task:L.task,design_version:T.variant};
   G.rows.push(row);ALL.push(row);storeOK=store.set('rtr_rows_v1',ALL);
   G.mode='lock';hud(true);
-  setTimeout(()=>feedback(row),correct?650:1100);
+  setTimeout(()=>{if(G.mode==='lock'&&G.trial===T)feedback(row)},correct?650:1100);
 }
 function feedback(r){
   const T=G.trial,s=T.s,red=T.variant==='redesign';G.mode='fb';G.signZ=0;$('#timer').hidden=true;
@@ -523,6 +557,42 @@ $('#dNo').addEventListener('click',()=>{$('#dConfirm').hidden=true});
 $('#dYes').addEventListener('click',()=>{ALL=[];storeOK=store.set('rtr_rows_v1',ALL);dataPanel();$('#dMsg').textContent='All saved answers were deleted.'});
 function home(){G.mode='idle';hud(false);$('#anim').classList.remove('on');$('#timer').hidden=true;renderLevels();renderBadges();show('pStart');window.scrollTo({top:0})}
 
+
+/* ---------- restart / reset menu (on every screen) ---------- */
+let sheetFrom='',toastT=0;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},3500)}
+function openSheet(){
+  sheetFrom=G.mode;
+  if(G.mode==='trial'){G.mode='paused';$('#opts').innerHTML='<p class="wait">Paused</p>';$('#timer').hidden=true}
+  const inLevel=['paused','lock','fb','res'].includes(sheetFrom==='trial'?'paused':sheetFrom);
+  $('#shLevel').hidden=!inLevel;$('#shHome').hidden=sheetFrom==='idle';
+  $('#shConfirm').hidden=true;$('#shReset').hidden=false;
+  $('#sheet').hidden=false;(inLevel?$('#shLevel'):sheetFrom==='idle'?$('#shReset'):$('#shHome')).focus();
+}
+function closeSheet(resume){
+  $('#sheet').hidden=true;$('#menuBtn').focus({preventScroll:true});
+  if(resume&&G.mode==='paused')startTrial();
+}
+$('#menuBtn').addEventListener('click',openSheet);
+$('#shCancel').addEventListener('click',()=>closeSheet(true));
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet(true)});
+$('#shLevel').addEventListener('click',()=>{closeSheet(false);startLevel(G.level)});
+$('#shHome').addEventListener('click',()=>{closeSheet(false);home()});
+$('#shReset').addEventListener('click',()=>{
+  const pid=G.mode==='idle'||G.mode==='data'?shownPid():(G.player||shownPid());
+  $('#shNote').textContent=`This clears the badges and best scores for player ${pid} on this device, so the game starts fresh. Answers already saved for the research stay in Researcher data.`;
+  $('#shResetYes').dataset.pid=pid;$('#shReset').hidden=true;$('#shConfirm').hidden=false;$('#shResetYes').focus();
+});
+$('#shResetYes').addEventListener('click',()=>{
+  const pid=$('#shResetYes').dataset.pid||shownPid(),m=store.get('rtr_reset_v1',{})||{};
+  m[pid]=new Date().toISOString();store.set('rtr_reset_v1',m);store.set('rtr_best_v1',{});
+  selBadge='';closeSheet(false);
+  if(G.mode==='paused'||G.mode==='lock'||G.mode==='fb'||G.mode==='res')G.before=earned(G.player);
+  if(G.mode==='paused')startTrial();
+  renderLevels();renderBadges();toast(`Badges and best scores reset for ${pid}. Research data is kept.`);
+});
+
 /* ---------- road scene ---------- */
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,dpr=1,hy=0,span=1,f=1;
@@ -574,7 +644,7 @@ function draw(){
   if(n){const r=ctx.createRadialGradient(W*.52,H,0,W*.52,H,H*.8);r.addColorStop(0,'rgba(255,238,190,.22)');r.addColorStop(1,'rgba(255,238,190,0)');ctx.fillStyle=r;ctx.fillRect(0,hy,W,span)}
   bars(P,speedNow);
 }
-function target(){return G.mode==='trial'?LV[G.level].speed:G.mode==='lock'?LV[G.level].speed*.6:G.mode==='fb'?3:8}
+function target(){return G.mode==='paused'?3:G.mode==='trial'?LV[G.level].speed:G.mode==='lock'?LV[G.level].speed*.6:G.mode==='fb'?3:8}
 function update(now,dt){
   if(G.mode==='idle'||G.mode==='res'||G.mode==='data'){G.signZ-=speedNow*dt*1.1;if(!(G.signZ>2.2)){G.signZ=70;idleSign=(idleSign+1)%SIGNS.length;G.signImg=IMG[idleSign]}}
   else if(G.mode==='trial'){
