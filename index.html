@@ -97,7 +97,10 @@ td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:middle;lin
 .bd i svg{width:24px;height:24px}
 .bd.off{color:var(--mute)}.bd.off i{background:var(--line);box-shadow:none}
 .bd.off i svg{opacity:.55}
-.bdinfo{font-size:14px;color:var(--mute);min-height:1.5em;margin:8px 0 0}
+.bd[aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:3px}
+.bd[aria-pressed=true]{font-weight:600;color:var(--ink)}
+.bdinfo{font-size:15px;color:var(--mute);margin:12px 0 0;background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px}
+.bdinfo b{color:var(--ink)}
 .newb{background:var(--okbg);border-radius:14px;padding:10px 12px 4px;margin:0 0 14px}
 .newb b{font-size:15px}
 .confirm{background:var(--card);border-radius:14px;padding:12px;margin-top:10px}
@@ -156,7 +159,7 @@ textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;
       <div class="stat"><b id="rRight">0 / 10</b><span>Correct</span></div>
       <div class="stat"><b id="rTime">-</b><span>Avg. time</span></div>
     </div>
-    <div class="newb" id="newB" hidden><b id="newBTitle">New badge</b><div class="badges" id="newBList"></div></div>
+    <div class="newb" id="newB" hidden><b id="newBTitle">New badge</b><div class="badges" id="newBList"></div><p class="bdinfo" id="newBInfo">Tap a badge to see what it's for.</p></div>
     <table><thead><tr><th>Sign</th><th>Result</th><th class="num">Time</th></tr></thead><tbody id="rRows"></tbody></table>
     <div class="row"><button class="btn" id="rNext">Next level</button><button class="btn alt" id="rAgain">Play again</button></div>
     <div class="row"><button class="btn alt" id="rHome">Back to start</button></div>
@@ -188,7 +191,7 @@ textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.2';
+const RED='#d42a2a',K='#111',VERSION='0.2.2';
 
 /* ---------- the ten signs (placeholders for IRC:67-2022 artwork; alt = draft redesign) ---------- */
 const SIGNS=[
@@ -338,11 +341,23 @@ function statsFor(pid){
   return {rows,list,days:new Set(rows.map(r=>dayOf(r.timestamp)).filter(Boolean)).size};
 }
 const earned=pid=>{const S=statsFor(pid);return new Set(BADGES.filter(b=>b.test(S)).map(b=>b.id))};
-const badgeHTML=(b,on)=>`<button class="bd${on?'':' off'}" data-b="${b.id}" aria-label="${esc(b.name)}${on?'':', not earned yet'}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[b.ic]}</svg></i>${esc(b.name)}</button>`;
+const badgeHTML=(b,on,sel)=>`<button class="bd${on?'':' off'}" data-b="${b.id}" aria-pressed="${sel?'true':'false'}" aria-label="${esc(b.name)}${on?'':', not earned yet'}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[b.ic]}</svg></i>${esc(b.name)}</button>`;
 function renderBadges(){
   const pid=shownPid(),got=earned(pid),S=statsFor(pid);
-  $('#badges').innerHTML=BADGES.map(b=>badgeHTML(b,got.has(b.id))).join('');
-  $('#bdSum').textContent=`${got.size} of ${BADGES.length} for ${pid}. Played on ${S.days} day${S.days===1?'':'s'}.`;
+  $('#badges').innerHTML=BADGES.map(b=>badgeHTML(b,got.has(b.id),b.id===selBadge)).join('');
+  $('#bdSum').textContent=`${got.size} of ${BADGES.length} for ${pid}. `+(S.days?`Played on ${S.days} day${S.days===1?'':'s'}.`:'Not played yet.');
+  showBadgeInfo($('#bdInfo'),selBadge,got);
+}
+let selBadge='';
+function showBadgeInfo(el,id,got){
+  const d=BADGES.find(x=>x.id===id);
+  if(!d){el.textContent='Tap a badge to see how to earn it.';return}
+  el.innerHTML=`<b>${esc(d.name)}</b>${got.has(d.id)?' (earned)':' (not earned yet)'}: ${esc(d.desc)}`;
+}
+function pickBadge(list,info,id,pid){
+  const got=earned(pid);
+  for(const b of list.querySelectorAll('.bd'))b.setAttribute('aria-pressed',b.dataset.b===id?'true':'false');
+  showBadgeInfo(info,id,got);
 }
 
 /* ---------- game state ---------- */
@@ -452,7 +467,7 @@ function results(){
   const best=store.get('rtr_best_v1',{})||{};if(G.score>(Number(best[L.n])||0)){best[L.n]=G.score;store.set('rtr_best_v1',best)}
   const fresh=BADGES.filter(b=>earned(G.player).has(b.id)&&!G.before.has(b.id));
   $('#newB').hidden=!fresh.length;$('#newBTitle').textContent=fresh.length>1?'New badges':'New badge';
-  $('#newBList').innerHTML=fresh.map(b=>badgeHTML(b,true)).join('');
+  $('#newBList').innerHTML=fresh.map(b=>badgeHTML(b,true,false)).join('');$('#newBInfo').textContent="Tap a badge to see what it's for.";
   $('#rNext').hidden=G.level>=2;
   show('pRes');hud(false);window.scrollTo({top:0});
 }
@@ -479,7 +494,8 @@ function caps(){try{if(!standalone()){window.claude.use('downloads').then(d=>{dl
 $('#levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;G.sel=+b.dataset.l;renderLevels()});
 $('#go').addEventListener('click',()=>startLevel(G.sel));
 $('#pid').addEventListener('input',renderBadges);
-$('#badges').addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;const d=BADGES.find(x=>x.id===b.dataset.b);if(d)$('#bdInfo').textContent=`${d.name}: ${d.desc}`});
+$('#badges').addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;selBadge=selBadge===b.dataset.b?'':b.dataset.b;pickBadge($('#badges'),$('#bdInfo'),selBadge,shownPid())});
+$('#newBList').addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;const id=b.getAttribute('aria-pressed')==='true'?'':b.dataset.b;pickBadge($('#newBList'),$('#newBInfo'),id,G.player)});
 $('#opts').addEventListener('pointerdown',e=>{const b=e.target.closest('.opt');if(b&&e.isPrimary)answer(+b.dataset.i,e.timeStamp)});
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i,e.timeStamp)});
 document.addEventListener('keydown',e=>{if(G.mode==='trial'&&G.trial&&G.trial.shown&&/^[1-4]$/.test(e.key))answer(+e.key-1,e.timeStamp)});
