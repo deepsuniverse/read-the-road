@@ -40,7 +40,7 @@ h2{font:800 30px/1.1 'Baloo 2',sans-serif;margin:2px 0 10px}
 h3{font:700 20px/1.2 'Baloo 2',sans-serif;margin:22px 0 4px}
 .lead{color:var(--mute);margin:0 0 16px;font-size:17px}
 label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
-label span{font-weight:400;color:var(--mute)}
+label span{font-weight:400;color:var(--mute)}label span:first-child{font-weight:600;color:inherit}.tick span{color:var(--ink);font-weight:500}
 input{width:100%;font:16px Hind,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
 input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .levels{display:grid;gap:8px;margin:14px 0}
@@ -106,6 +106,20 @@ td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:middle;lin
 .confirm{background:var(--card);border-radius:14px;padding:12px;margin-top:10px}
 textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;margin-top:8px}
 .msg{font-size:14px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card);margin:2px 0 10px}
+.lang button{border:0;background:none;color:var(--mute);font:600 15px Hind,sans-serif;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.opt.picked{border-color:var(--ink)}
+.cbody{font-size:16px;line-height:1.55;margin:0 0 6px}
+fieldset{border:0;padding:0;margin:16px 0 0}
+legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:500;font-size:15px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;min-height:44px}
+.choices input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--red)}
+.choices label:has(input:checked){border-color:var(--red)}
+.tick{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-weight:500;font-size:16px;cursor:pointer}
+.tick input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .bd i{position:relative}
 .bd:not(.off) i::after{content:'';position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;border:2px solid var(--bg);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
 .legend{font-size:13px;color:var(--mute);margin:4px 0 0}
@@ -129,30 +143,48 @@ textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <span class="chip" id="hProg" hidden></span>
     <span class="chip" id="hScore" hidden></span>
     <span class="chip hot" id="hStreak" hidden></span>
-    <button class="hbtn" id="menuBtn" aria-haspopup="dialog" aria-label="Restart or reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg><span>Restart</span></button>
+    <button class="hbtn" id="menuBtn" aria-haspopup="dialog" aria-label="Restart or reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg><span data-i18n="restartBtn">Restart</span></button>
   </div>
 
-  <div class="stage"><canvas id="cv" role="img" aria-label="Road ahead, seen over a two-wheeler's handlebars"></canvas><div class="anim" id="anim" aria-hidden="true"></div></div>
+  <div class="stage"><canvas id="cv" role="img" data-i18n-aria="canvasAria" aria-label="Road ahead, seen over a two-wheeler's handlebars"></canvas><div class="anim" id="anim" aria-hidden="true"></div></div>
   <div class="timer" id="timer" hidden><i id="tbar"></i></div>
 
   <section class="panel on" id="pStart">
-    <h1>Spot the sign. Make the right move.</h1>
-    <p class="lead">Ten Indian road signs, seen from your two-wheeler. Pick what you should do, as fast as you can. A short clip explains each sign after you answer.</p>
-    <label for="pid">Player code <span>(from the researcher, optional)</span></label>
-    <input id="pid" autocomplete="off" maxlength="20" placeholder="For example R014">
+    <div class="lang" role="group" data-i18n-aria="langGroup" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button></div>
+    <h1 data-i18n="h1">Spot the sign. Make the right move.</h1>
+    <p class="lead" data-i18n="lead"></p>
+    <label for="pid"><span data-i18n="pidLabel">Player code</span> <span data-i18n="pidNote">(from the researcher, optional)</span></label>
+    <input id="pid" autocomplete="off" maxlength="20" data-i18n-ph="pidPh" placeholder="For example R014">
     <div class="levels" id="levels"></div>
     <button class="btn wide" id="go">Start level 1</button>
-    <h3>Your badges</h3>
+    <h3 data-i18n="badgesH">Your badges</h3>
     <p class="small" id="bdSum" style="margin-top:0"></p>
-    <p class="legend">Red with a green tick means earned. Grey means not earned yet. Tap any badge to read about it.</p>
+    <p class="legend" data-i18n="legend"></p>
     <div class="badges" id="badges"></div>
-    <p class="bdinfo" id="bdInfo">Tap a badge to see how to earn it.</p>
-    <p class="small">Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. The sign drawings stand in for the official IRC:67-2022 artwork, and the Design test uses draft redesigns.</p>
-    <button class="linkbtn" id="toData">Researcher data</button>
+    <p class="bdinfo" id="bdInfo"></p>
+    <p class="small" data-i18n="smallPrint"></p>
+    <button class="linkbtn" id="toData" data-i18n="researcherLink">Researcher data</button>
+  </section>
+
+  <section class="panel" id="pConsent">
+    <div class="lang" role="group" data-i18n-aria="langGroup" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button></div>
+    <h2 data-i18n="cTitle">Before you start</h2>
+    <p class="cbody" data-i18n="cBody"></p>
+    <h3 data-i18n="cQs">A few questions about your riding</h3>
+    <form id="cForm" novalidate></form>
+    <label class="tick"><input type="checkbox" id="cTick"><span data-i18n="cTick"></span></label>
+    <p class="msg" id="cHint"></p>
+    <div class="row"><button class="btn" id="cAgree" disabled data-i18n="cAgree">Agree and start</button><button class="btn alt" id="cNo" data-i18n="cNotNow">Not now</button></div>
+  </section>
+
+  <section class="panel" id="pTestDone">
+    <h2 data-i18n="tdTitle">Test complete</h2>
+    <p class="lead" id="tdBody"></p>
+    <div class="row"><button class="btn" id="tdHome" data-i18n="backStart">Back to start</button></div>
   </section>
 
   <section class="panel" id="pPlay">
-    <p class="q"><span id="qText" style="font:inherit;color:inherit">What should you do?</span> <span id="lvName"></span></p>
+    <p class="q"><span id="qText" style="font:inherit;color:inherit"></span> <span id="lvName"></span></p>
     <p class="situ" id="situ" hidden></p>
     <div class="opts" id="opts"></div>
   </section>
@@ -163,20 +195,20 @@ textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <div class="signline"><span id="fbSign"></span><div><b id="fbName"></b><small id="fbRef"></small></div></div>
     <p id="fbMeaning" style="margin:0"></p>
     <p class="tip" id="fbTip"></p>
-    <button class="btn wide" id="next" style="margin-top:12px">Next sign</button>
+    <button class="btn wide" id="next" style="margin-top:12px"></button>
   </section>
 
   <section class="panel" id="pRes">
     <h2 id="resTitle">Level done</h2>
     <div class="stats">
-      <div class="stat"><b id="rScore">0</b><span>Score</span></div>
-      <div class="stat"><b id="rRight">0 / 10</b><span>Correct</span></div>
-      <div class="stat"><b id="rTime">-</b><span>Avg. time</span></div>
+      <div class="stat"><b id="rScore">0</b><span data-i18n="statScore">Score</span></div>
+      <div class="stat"><b id="rRight">0 / 10</b><span data-i18n="statCorrect">Correct</span></div>
+      <div class="stat"><b id="rTime">-</b><span data-i18n="statAvg">Avg. time</span></div>
     </div>
-    <div class="newb" id="newB" hidden><b id="newBTitle">New badge</b><div class="badges" id="newBList"></div><p class="bdinfo" id="newBInfo">Tap a badge to see what it's for.</p></div>
-    <table><thead><tr><th>Sign</th><th>Result</th><th class="num">Time</th></tr></thead><tbody id="rRows"></tbody></table>
-    <div class="row"><button class="btn" id="rNext">Next level</button><button class="btn alt" id="rAgain">Play again</button></div>
-    <div class="row"><button class="btn alt" id="rHome">Back to start</button></div>
+    <div class="newb" id="newB" hidden><b id="newBTitle">New badge</b><div class="badges" id="newBList"></div><p class="bdinfo" id="newBInfo"></p></div>
+    <table><thead><tr><th data-i18n="thSign">Sign</th><th data-i18n="thResult">Result</th><th class="num" data-i18n="thTime">Time</th></tr></thead><tbody id="rRows"></tbody></table>
+    <div class="row"><button class="btn" id="rNext" data-i18n="nextLevel">Next level</button><button class="btn alt" id="rAgain" data-i18n="playAgain">Play again</button></div>
+    <div class="row"><button class="btn alt" id="rHome" data-i18n="backStart">Back to start</button></div>
   </section>
 
   <section class="panel" id="pData">
@@ -188,13 +220,13 @@ textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <table><thead><tr><th>Sign</th><th class="num">Official</th><th class="num">Redesign</th></tr></thead><tbody id="dDesign"></tbody></table>
     <h3>By sign, all modes</h3>
     <table><thead><tr><th>Sign</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dRows"></tbody></table>
-    <p class="small">Avg. time counts correct answers only. Design cells show % correct, avg. time and number of answers. The CSV has one row per answer: player, session, level, trial, sign, options in the order shown, choice, correct, timed out, response time in ms, points, timestamp, device, version, task and design version.</p>
+    <p class="small">Avg. time counts correct answers only. Design cells show % correct, avg. time and number of answers. The CSV has one row per answer: player, session, level, trial, sign, options in the order shown, choice, correct, timed out, response time in ms, points, timestamp, device, version, task, design version, language, test round, consent time and the four riding answers. Options and choices are always saved in English, whatever language was shown.</p>
     <div class="row"><button class="btn" id="dDown" hidden>Download CSV</button><button class="btn alt" id="dCopy">Copy CSV</button></div>
     <p class="msg" id="dMsg"></p>
     <textarea id="dText" hidden readonly aria-label="CSV data"></textarea>
     <div class="row"><button class="btn alt" id="dClear">Clear all data</button><button class="btn alt" id="dBack">Back</button></div>
     <div class="confirm" id="dConfirm" hidden>
-      <p style="margin:0 0 4px">This deletes every saved answer in this browser. It can't be undone.</p>
+      <p style="margin:0 0 4px">This deletes every saved answer and consent record in this browser. It can't be undone.</p>
       <div class="row"><button class="btn" id="dYes">Delete everything</button><button class="btn alt" id="dNo">Keep data</button></div>
     </div>
   </section>
@@ -202,16 +234,16 @@ textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle">
   <div class="card">
-    <h3 id="shTitle">Restart or reset</h3>
+    <h3 id="shTitle" data-i18n="shTitle">Restart or reset</h3>
     <div class="shbtns">
       <button class="btn wide" id="shLevel">Restart this level</button>
-      <button class="btn alt wide" id="shHome">Back to start screen</button>
-      <button class="btn alt wide" id="shReset">Reset my badges and best scores</button>
+      <button class="btn alt wide" id="shHome" data-i18n="shHome">Back to start screen</button>
+      <button class="btn alt wide" id="shReset" data-i18n="shReset">Reset my badges and best scores</button>
       <div id="shConfirm" hidden>
         <p class="shnote" id="shNote"></p>
-        <button class="btn wide" id="shResetYes">Yes, reset</button>
+        <button class="btn wide" id="shResetYes" data-i18n="shYes">Yes, reset</button>
       </div>
-      <button class="linkbtn" id="shCancel">Cancel</button>
+      <button class="linkbtn" id="shCancel" data-i18n="shCancel">Cancel</button>
     </div>
   </div>
 </div>
@@ -222,29 +254,143 @@ textarea{width:100%;min-height:130px;font:13px/1.4 ui-monospace,Menlo,monospace;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.2.5';
+const RED='#d42a2a',K='#111',VERSION='0.3.0';
+/* ---------- language: English and Hindi ---------- */
+const I18N={
+en:{
+ restartBtn:'Restart',canvasAria:"Road ahead, seen over a two-wheeler's handlebars",langGroup:'Language',
+ h1:'Spot the sign. Make the right move.',
+ lead:'Ten Indian road signs, seen from your two-wheeler. Pick what you should do, as fast as you can. A short clip explains each sign after you answer.',
+ pidLabel:'Player code',pidNote:'(from the researcher, optional)',pidPh:'For example R014',
+ grpStudy:'For the study',grpMain:'Game levels',grpExtra:'Extra modes',best:'Best {n}',
+ startLevel:'Start level {n}',startTest:'Start the sign test',startMode:'Start: {name}',
+ badgesH:'Your badges',legend:'Red with a green tick means earned. Grey means not earned yet. Tap any badge to read about it.',
+ bdTap:'Tap a badge to see how to earn it.',bdTapNew:"Tap a badge to see what it's for.",earnedTag:' (earned)',notEarnedTag:' (not earned yet)',notEarnedAria:', not earned yet',
+ sumTyped:'{got} of {total} earned for player {pid}.',sumAnon:'{got} of {total} earned.',
+ playedDays:'Played on {d} days.',playedDay:'Played on 1 day.',notPlayed:'Not played yet.',anonNote:'No player code entered, so this device is saved as {pid}.',
+ smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022. The Design test uses draft redesigns.',
+ researcherLink:'Researcher data',
+ qWhat:'What should you do?',qWhich:'Which sign warns you about this?',lvLabel:'Level {n}: {name}',watch:'Watch the road...',paused:'Paused',
+ hudSign:'Sign {i}/{N}',hudScore:'Score {s}',hudStreak:'Streak {k} · x2',signOption:'Sign option {n}',
+ correctPts:'Correct, +{p}',timeUp:"Time's up",notQuite:'Not quite',took:'You took {t}.',ranOut:'You ran out of time on this one.',
+ tipPrefix:'Rider tip: ',nextSign:'Next sign',seeResults:'See results',draftRef:'Draft redesign. Official version: {ref}',sec:'{v} s',
+ lvDone:'Level {n} done',statScore:'Score',statCorrect:'Correct',statAvg:'Avg. time',thSign:'Sign',thResult:'Result',thTime:'Time',
+ resCorrect:'Correct',resWrong:'Wrong',resTimeUp:'Time up',tagRedesign:'Redesign',tagOfficial:'Official',newBadge:'New badge',newBadges:'New badges',
+ nextLevel:'Next level',playAgain:'Play again',backStart:'Back to start',
+ shTitle:'Restart or reset',shLevel:'Restart this level',shTest:'Restart this test',shHome:'Back to start screen',shReset:'Reset my badges and best scores',
+ shNote:'This clears the badges and best scores for player {pid} on this device, so the game starts fresh. Answers already saved for the research stay in Researcher data.',
+ shYes:'Yes, reset',shCancel:'Cancel',toastReset:'Badges and best scores reset for {pid}. Research data is kept.',
+ cTitle:'Before you start',
+ cBody:'This game is part of a PhD research study on road signs at the Department of Multimedia, Lovely Professional University. It records your answers and how fast you answer, under your player code. It does not ask for your name. Taking part is voluntary, and you can stop at any time without giving a reason. If you have questions, ask the researcher who gave you this link.',
+ cQs:'A few questions about your riding',cTick:'I have read the above and I agree to take part.',cAgree:'Agree and start',cNotNow:'Not now',
+ cHint:'Please answer all four questions and tick the box to continue.',
+ tdTitle:'Test complete',tdBody:'Thank you. This was test {n} for player {pid}. Your answers are saved.',you:'You'
+},
+hi:{
+ restartBtn:'फिर से',canvasAria:'दोपहिया के हैंडल के ऊपर से दिखती आगे की सड़क',langGroup:'भाषा',
+ h1:'संकेत पहचानें। सही कदम उठाएँ।',
+ lead:'अपने दोपहिया से दिखने वाले दस भारतीय सड़क संकेत। जितनी जल्दी हो सके, चुनें कि आपको क्या करना चाहिए। हर जवाब के बाद एक छोटी क्लिप संकेत का मतलब समझाती है।',
+ pidLabel:'प्लेयर कोड',pidNote:'(शोधकर्ता से, वैकल्पिक)',pidPh:'जैसे R014',
+ grpStudy:'अध्ययन के लिए',grpMain:'खेल के लेवल',grpExtra:'अतिरिक्त मोड',best:'सर्वश्रेष्ठ {n}',
+ startLevel:'लेवल {n} शुरू करें',startTest:'संकेत टेस्ट शुरू करें',startMode:'शुरू करें: {name}',
+ badgesH:'आपके बैज',legend:'हरे टिक वाला लाल बैज मतलब मिल गया। ग्रे मतलब अभी नहीं मिला। किसी भी बैज पर टैप करके उसके बारे में पढ़ें।',
+ bdTap:'बैज पर टैप करके देखें कि उसे कैसे पाएँ।',bdTapNew:'बैज पर टैप करके देखें कि यह किस लिए है।',earnedTag:' (मिल गया)',notEarnedTag:' (अभी नहीं मिला)',notEarnedAria:', अभी नहीं मिला',
+ sumTyped:'प्लेयर {pid} को {total} में से {got} बैज मिले।',sumAnon:'{total} में से {got} बैज मिले।',
+ playedDays:'{d} दिन खेला।',playedDay:'1 दिन खेला।',notPlayed:'अभी तक नहीं खेला।',anonNote:'कोई प्लेयर कोड नहीं डाला गया, इसलिए यह डिवाइस {pid} के नाम से सेव है।',
+ smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं। डिज़ाइन टेस्ट में ड्राफ़्ट नए डिज़ाइन हैं।',
+ researcherLink:'शोधकर्ता डेटा',
+ qWhat:'आपको क्या करना चाहिए?',qWhich:'कौन-सा संकेत इसकी चेतावनी देता है?',lvLabel:'लेवल {n}: {name}',watch:'सड़क पर नज़र रखें...',paused:'रुका हुआ',
+ hudSign:'संकेत {i}/{N}',hudScore:'स्कोर {s}',hudStreak:'लगातार {k} · x2',signOption:'संकेत विकल्प {n}',
+ correctPts:'सही, +{p}',timeUp:'समय खत्म',notQuite:'सही नहीं',took:'आपने {t} लिए।',ranOut:'इस बार समय खत्म हो गया।',
+ tipPrefix:'राइडर के लिए सुझाव: ',nextSign:'अगला संकेत',seeResults:'नतीजे देखें',draftRef:'ड्राफ़्ट नया डिज़ाइन। आधिकारिक: {ref}',sec:'{v} सेकंड',
+ lvDone:'लेवल {n} पूरा',statScore:'स्कोर',statCorrect:'सही',statAvg:'औसत समय',thSign:'संकेत',thResult:'नतीजा',thTime:'समय',
+ resCorrect:'सही',resWrong:'गलत',resTimeUp:'समय खत्म',tagRedesign:'नया डिज़ाइन',tagOfficial:'आधिकारिक',newBadge:'नया बैज',newBadges:'नए बैज',
+ nextLevel:'अगला लेवल',playAgain:'फिर से खेलें',backStart:'शुरुआत पर लौटें',
+ shTitle:'फिर से शुरू या रीसेट',shLevel:'यह लेवल फिर से शुरू करें',shTest:'यह टेस्ट फिर से शुरू करें',shHome:'शुरुआती स्क्रीन पर लौटें',shReset:'मेरे बैज और सर्वश्रेष्ठ स्कोर रीसेट करें',
+ shNote:'इससे इस डिवाइस पर प्लेयर {pid} के बैज और सर्वश्रेष्ठ स्कोर मिट जाएँगे और खेल नए सिरे से शुरू होगा। शोध के लिए सेव किए गए जवाब शोधकर्ता डेटा में बने रहेंगे।',
+ shYes:'हाँ, रीसेट करें',shCancel:'रद्द करें',toastReset:'{pid} के बैज और सर्वश्रेष्ठ स्कोर रीसेट हो गए। शोध डेटा सुरक्षित है।',
+ cTitle:'शुरू करने से पहले',
+ cBody:'यह खेल लवली प्रोफेशनल यूनिवर्सिटी के मल्टीमीडिया विभाग में सड़क संकेतों पर हो रहे एक पीएचडी शोध अध्ययन का हिस्सा है। यह आपके प्लेयर कोड के साथ आपके जवाब और जवाब देने की गति दर्ज करता है। यह आपका नाम नहीं पूछता। भाग लेना आपकी इच्छा पर है, और आप बिना कारण बताए कभी भी रुक सकते हैं। कोई सवाल हो तो उस शोधकर्ता से पूछें जिसने आपको यह लिंक दिया है।',
+ cQs:'आपकी सवारी के बारे में कुछ सवाल',cTick:'मैंने ऊपर लिखी बातें पढ़ ली हैं और मैं भाग लेने के लिए सहमत हूँ।',cAgree:'सहमत हूँ, शुरू करें',cNotNow:'अभी नहीं',
+ cHint:'आगे बढ़ने के लिए चारों सवालों के जवाब दें और बॉक्स पर टिक करें।',
+ tdTitle:'टेस्ट पूरा',tdBody:'धन्यवाद। यह प्लेयर {pid} का टेस्ट {n} था। आपके जवाब सेव हो गए हैं।',you:'आप'
+}};
+/* riding questions: codes are saved in the data, labels follow the language; no age questions */
+const QUESTIONS=[
+ {key:'ride_type',en:'What do you usually ride?',hi:'आप आमतौर पर क्या चलाते हैं?',opts:[
+  ['scooter','Scooter','स्कूटर'],['motorcycle','Motorcycle','मोटरसाइकिल'],['both','Both','दोनों'],['none',"I don't ride a two-wheeler",'मैं दोपहिया नहीं चलाता/चलाती'],['no_answer','Prefer not to say','बताना नहीं चाहते']]},
+ {key:'riding_years',en:'How long have you been riding a two-wheeler?',hi:'आप कितने समय से दोपहिया चला रहे हैं?',opts:[
+  ['lt1','Less than 1 year','1 साल से कम'],['1to3','1 to 3 years','1 से 3 साल'],['3to5','3 to 5 years','3 से 5 साल'],['gt5','More than 5 years','5 साल से ज़्यादा'],['none',"I don't ride",'मैं नहीं चलाता/चलाती'],['no_answer','Prefer not to say','बताना नहीं चाहते']]},
+ {key:'licence',en:'Do you have a driving licence for a two-wheeler?',hi:'क्या आपके पास दोपहिया का ड्राइविंग लाइसेंस है?',opts:[
+  ['yes','Yes','हाँ'],['learner',"Learner's licence",'लर्नर लाइसेंस'],['no','No','नहीं'],['no_answer','Prefer not to say','बताना नहीं चाहते']]},
+ {key:'ride_freq',en:'How often do you ride?',hi:'आप कितनी बार चलाते हैं?',opts:[
+  ['daily','Every day','रोज़'],['weekly','A few times a week','हफ़्ते में कुछ बार'],['monthly','A few times a month','महीने में कुछ बार'],['rarely','Rarely','कभी-कभार'],['no_answer','Prefer not to say','बताना नहीं चाहते']]}
+];
+const SIGN_HI={
+ t_junction:{name:'टी-तिराहा, आगे मुख्य सड़क',meaning:'आपकी सड़क आगे एक व्यस्त मुख्य सड़क से T-आकार में मिलकर खत्म होती है।',tip:'धीमे चलें, मुख्य सड़क के वाहनों को पहले जाने दें, फिर बाएँ या दाएँ मुड़ें।',situation:'आपकी सड़क आगे एक व्यस्त मुख्य सड़क पर खत्म होती है। आपको बाएँ या दाएँ मुड़ना होगा।',right:'धीमे चलें, रास्ता दें, फिर बाएँ या दाएँ मुड़ें',wrong:['आगे चौराहा है, सीधे चलें','आगे सड़क संकरी है','आगे रास्ता बंद है, वापस मुड़ें']},
+ right_hairpin:{name:'दाईं ओर हेयरपिन मोड़',meaning:'आगे दाईं ओर U-आकार का बहुत तीखा मोड़ है।',tip:'मोड़ से पहले ब्रेक लगाएँ, मोड़ के बीच में नहीं, और अपनी लेन में रहें।',situation:'आगे दाईं ओर U-आकार का बहुत तीखा मोड़ आने वाला है।',right:'दाईं ओर बहुत तीखे मोड़ के लिए धीमे चलें',wrong:['आगे यू-टर्न की अनुमति है','अगले चौराहे पर दाएँ मुड़ें','हल्का मोड़ है, रफ़्तार बनाए रखें']},
+ staggered:{name:'स्टैगर्ड चौराहा',meaning:'पहले दाईं ओर से और फिर थोड़ी दूरी पर बाईं ओर से सड़कें आकर मिलती हैं।',tip:'रफ़्तार कम करें और दोनों ओर से निकलने वाले वाहनों पर नज़र रखें।',situation:'एक सड़क दाईं ओर से मिलती है, फिर थोड़ा आगे दूसरी सड़क बाईं ओर से मिलती है।',right:'दोनों ओर से मिलने वाली सड़कों पर ध्यान दें',wrong:['आगे चौराहा है','आगे टेढ़ी-मेढ़ी सड़क है','आगे आपकी लेन खत्म होती है']},
+ ahead_or_right:{name:'अनिवार्य: सीधे या दाएँ मुड़ें',meaning:'यहाँ आप केवल सीधे जा सकते हैं या दाएँ मुड़ सकते हैं। बाएँ मुड़ना मना है।',tip:'अपनी लेन पहले से चुनें और कभी भी काटकर बाईं ओर न जाएँ।',situation:'इस चौराहे पर आप सीधे जा सकते हैं या दाएँ मुड़ सकते हैं, लेकिन बाएँ नहीं।',right:'केवल सीधे जाएँ या दाएँ मुड़ें',wrong:['दाएँ मुड़ना मना है','आगे एकतरफ़ा सड़क है','डिवाइडर के दाईं ओर चलें']},
+ restriction_end:{name:'प्रतिबंध समाप्त',meaning:'पिछले संकेतों पर दिखाई गई सभी सीमाएँ और पाबंदियाँ, जैसे गति सीमा, यहाँ खत्म होती हैं।',tip:'लगभग 100 मीटर के भीतर नई गति सीमा का संकेत होना चाहिए। तब तक सुरक्षित रफ़्तार से चलें।',situation:'जिस गति सीमा का आप पालन कर रहे थे, वह यहाँ खत्म होती है।',right:'पिछली सभी सीमाएँ और पाबंदियाँ यहाँ खत्म',wrong:['प्रवेश निषेध','पार्किंग निषेध','सड़क बंद है']},
+ dangerous_dip:{name:'खतरनाक गड्ढा',meaning:'आगे सड़क अचानक नीचे जाती है और फिर ऊपर उठती है।',tip:'गड्ढे से पहले धीमे हो जाएँ। नीचे अक्सर पानी जमा रहता है।',situation:'सड़क अचानक नीचे जाती है और फिर ऊपर आती है।',right:'धीमे चलें, आगे सड़क में गड्ढा है',wrong:['आगे स्पीड ब्रेकर है','आगे खड़ी चढ़ाई है','आगे संकरा पुल है']},
+ loose_gravel:{name:'ढीली बजरी',meaning:'आगे सड़क पर ढीले पत्थर (बजरी) पड़े हैं।',tip:'धीमे चलें, अचानक ब्रेक लगाने या झुकने से बचें, और दूरी बनाए रखें।',situation:'सड़क की सतह पर ढीले पत्थर पड़े हैं।',right:'आगे ढीली बजरी है, धीमे चलें',wrong:['गीली होने पर फिसलन','आगे सड़क निर्माण कार्य','आगे पत्थर गिरने का खतरा']},
+ sound_horn:{name:'हॉर्न बजाना अनिवार्य',meaning:'यहाँ हॉर्न बजाना अनिवार्य है, आमतौर पर किसी अंधे मोड़ से पहले।',tip:'एक बार हॉर्न बजाएँ, बाईं ओर रहें और सामने से आने वाले वाहनों के लिए तैयार रहें।',situation:'आगे अंधा मोड़ है और यहाँ हॉर्न बजाना ज़रूरी है।',right:'यहाँ हॉर्न बजाना अनिवार्य है',wrong:['हॉर्न बजाना मना है','आगे रेलवे फाटक है','आगे लाउडस्पीकर हैं']},
+ gap_in_median:{name:'डिवाइडर में खुला रास्ता',meaning:'आगे सड़क के डिवाइडर में खुला रास्ता है।',tip:'उस खुले रास्ते से पार होने या मुड़ने वाले वाहनों पर नज़र रखें।',situation:'डिवाइडर में एक खुला रास्ता है जहाँ से वाहन पार हो सकते हैं या मुड़ सकते हैं।',right:'आगे डिवाइडर में खुला रास्ता है',wrong:['आगे सड़क संकरी है','आगे दोतरफ़ा यातायात है','आगे लेन बंद है']},
+ width_limit:{name:'चौड़ाई सीमा',meaning:'दिखाई गई चौड़ाई से अधिक चौड़े वाहन इस जगह से आगे नहीं जा सकते।',tip:'आपका दोपहिया निकल जाएगा, लेकिन यहाँ चौड़े वाहन रुक या मुड़ सकते हैं।',situation:'चौड़े वाहन आगे की जगह से नहीं निकल सकते।',right:'2 मीटर से अधिक चौड़े वाहन नहीं जा सकते',wrong:['आगे सड़क संकरी है','ऊँचाई सीमा 2 मीटर','2 मीटर की दूरी रखें']}
+};
+const LV_HI={
+ 0:{name:'संकेत टेस्ट',desc:'अध्ययन के लिए। दस संकेत, बिना मदद और बिना स्कोर।'},
+ 1:{name:'संकेत सीखें',desc:'एक बार में एक संकेत, कोई टाइमर नहीं।'},
+ 2:{name:'सड़क पर',desc:'संकेत आपकी ओर आते हैं। चुनने के लिए छह सेकंड।'},
+ 3:{name:'भीड़ का समय',desc:'ट्रैफ़िक के साथ तेज़ सवारी। साढ़े तीन सेकंड।'},
+ 4:{name:'कौन-सा संकेत?',desc:'सड़क की स्थिति देखें, फिर वह संकेत चुनें जो उसकी चेतावनी देता है।',done:'संकेत पहचान पूरी'},
+ 5:{name:'डिज़ाइन टेस्ट',desc:'पाँच संकेत, कुछ नए डिज़ाइन में। हर एक का मतलब चुनें।',done:'डिज़ाइन टेस्ट पूरा'},
+ 6:{name:'स्मार्ट दोहराई',desc:'जो संकेत आपको सबसे कठिन लगते हैं, वे ज़्यादा बार आते हैं।',done:'दोहराई पूरी'}
+};
+const BADGE_HI={
+ first_ride:{name:'पहली सवारी',desc:'कोई भी लेवल पूरा करें।'},
+ sharp_eyes:{name:'तेज़ नज़र',desc:'एक लेवल में सभी दस सही करें।'},
+ quick_hands:{name:'फुर्तीले हाथ',desc:'लेवल 2 या 3 में 8 या ज़्यादा सही करें, औसतन 1.5 सेकंड से कम में।'},
+ rush_hero:{name:'भीड़ का हीरो',desc:"'भीड़ का समय' लेवल में 8 या ज़्यादा सही करें।"},
+ sign_spotter:{name:'संकेत पहचानकर्ता',desc:"'कौन-सा संकेत?' में 8 या ज़्यादा सही करें।"},
+ design_tester:{name:'डिज़ाइन टेस्टर',desc:'डिज़ाइन टेस्ट पूरा करें।'},
+ comeback:{name:'वापसी',desc:'स्मार्ट दोहराई में वह संकेत सही करें जो पहले गलत हुआ था।'},
+ sign_master:{name:'संकेत उस्ताद',desc:'हर संकेत कम से कम तीन बार सही करें।'},
+ daily_rider:{name:'रोज़ का राइडर',desc:'तीन अलग-अलग दिन खेलें।'}
+};
+let LANG=(()=>{try{const v=localStorage.getItem('rtr_lang');return v==='"hi"'?'hi':'en'}catch(e){return 'en'}})();
+const t=(k,v)=>{let s=(I18N[LANG]&&I18N[LANG][k])??I18N.en[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(String(v[x]));return s};
+const sx=(s,f)=>LANG==='hi'&&SIGN_HI[s.id]?SIGN_HI[s.id][f]:s[f];
+const lvName=L=>LANG==='hi'&&LV_HI[L.n]?LV_HI[L.n].name:L.name;
+const lvDesc=L=>LANG==='hi'&&LV_HI[L.n]?LV_HI[L.n].desc:L.desc;
+const lvDone=L=>LANG==='hi'&&LV_HI[L.n]&&LV_HI[L.n].done?LV_HI[L.n].done:L.done;
+const bName=b=>LANG==='hi'&&BADGE_HI[b.id]?BADGE_HI[b.id].name:b.name;
+const bDesc=b=>LANG==='hi'&&BADGE_HI[b.id]?BADGE_HI[b.id].desc:b.desc;
+const optText=(s,o)=>o===0?sx(s,'right'):sx(s,'wrong')[o-1];
+const optEN=(s,o)=>o===0?s.right:s.wrong[o-1];
 
-/* ---------- the ten signs (placeholders for IRC:67-2022 artwork; alt = draft redesign) ---------- */
+
+/* ---------- the ten signs, traced from IRC:67-2022 figures (alt = draft redesign) ---------- */
 const SIGNS=[
 {id:'t_junction',name:'T-Intersection, Major Road Ahead',ref:'IRC:67-2022, Fig. 15.18',shape:'tri',
- sym:`<path d="M34 50h32" stroke="${K}" stroke-width="10"/><path d="M50 55v24" stroke="${K}" stroke-width="6"/>`,
- alt:`<path d="M38 58h24" stroke="${K}" stroke-width="9"/><path d="M39 51 31 58l8 7zM61 51l8 7-8 7z" fill="${K}"/><path d="M50 63v17" stroke="${K}" stroke-width="6"/><path d="M43 71h14" stroke="${K}" stroke-width="3"/>`,
+ sym:`<path d="M31.5 52H68.7V66.9H53.8V79.5H46.4V66.9H31.5Z" fill="${K}" fill-rule="evenodd"/>`,
+ alt:`<path d="M31.5 52H68.7V66.9H53.8V79.5H46.4V66.9H31.5Z" fill="${K}" fill-rule="evenodd"/><path d="M34 59.5l7-4.6v9.2zM41 58.3h6v2.4h-6zM66.2 59.5l-7-4.6v9.2zM53 58.3h6.2v2.4H53z" fill="#fff"/>`,
  meaning:'Your road ends at a T-junction with a busier main road.',tip:'Slow down, give way to main-road traffic, then turn left or right.',
  situation:'Your road ends at a busier main road. You have to turn left or right.',
  right:'Slow down, give way, then turn left or right',wrong:['Crossroads ahead, go straight','Road narrows ahead','Dead end, turn back'],scene:'tjunc',confuse:['staggered','gap_in_median','ahead_or_right']},
 {id:'right_hairpin',name:'Right Hairpin Bend',ref:'IRC:67-2022, Fig. 15.03',shape:'tri',
- sym:`<path d="M41 80V56a9.5 9.5 0 0 1 19 0v7" fill="none" stroke="${K}" stroke-width="6"/><path d="M53 61h14l-7 12z" fill="${K}"/>`,
+ sym:`<path d="M32.4 77.7C32.2 77.5 32.3 76.8 32.6 75.1C32.9 73.8 33.2 72.2 33.4 71.4C33.5 70.7 33.7 69.6 33.9 68.9C34.0 68.2 34.3 67.1 34.4 66.3C34.6 65.5 34.8 64.3 35.0 63.6C35.1 63.0 35.4 61.6 35.6 60.6C36.0 58.8 36.4 56.6 37.0 54.2C37.1 53.5 37.4 52.4 37.5 51.5C38.8 45.6 40.3 43.3 44.4 41.3C47.9 39.6 52.1 39.8 55.6 41.8C57.9 43.1 59.9 46.0 61.5 50.5C61.8 51.2 62.5 53.1 63.2 54.8C63.8 56.5 64.7 58.8 65.1 59.9C65.5 61.0 66.0 62.3 66.2 62.9C66.9 64.6 67.2 64.8 68.5 64.4C69.2 64.1 69.8 64.3 69.7 64.8C69.7 64.9 69.5 65.6 69.4 66.3C69.2 66.9 69.0 68.0 68.8 68.5C68.3 70.6 68.0 72.0 67.8 72.7C66.9 76.6 66.7 77.4 66.2 77.3C66.1 77.3 63.9 75.3 61.4 72.8C56.4 67.7 56.4 67.8 58.1 67.4C59.4 67.1 59.4 66.9 58.9 65.0C56.8 57.9 53.9 50.8 52.4 49.1C51.7 48.4 50.4 48.0 48.9 48.1C46.8 48.3 45.9 49.2 45.3 51.6C45.2 52.2 45.0 53.3 44.8 54.0C44.7 54.7 44.3 56.4 44.0 57.8C43.7 59.2 43.2 61.6 42.9 63.1C42.6 64.6 42.3 66.2 42.2 66.8C42.1 67.3 41.9 68.1 41.8 68.5C41.7 68.9 41.3 70.6 41.0 72.4C40.6 74.1 40.3 75.8 40.2 76.1C40.1 76.5 40.0 76.9 40.0 77.0C40.0 77.6 39.5 77.7 36.1 77.8C33.2 77.9 32.5 77.9 32.4 77.7Z" fill="${K}" fill-rule="evenodd"/>`,
  meaning:'A very sharp U-shaped bend to the right is ahead.',tip:'Brake before the bend, not in it, and stay in your own lane.',
  situation:'A very sharp U-shaped bend to the right is coming up.',
  right:'Slow down for a very sharp right bend',wrong:['U-turn allowed ahead','Turn right at the next junction','Gentle curve, keep your speed'],scene:'hairpin',confuse:['ahead_or_right','dangerous_dip','staggered']},
 {id:'staggered',name:'Staggered Intersection',ref:'IRC:67-2022, Fig. 15.20',shape:'tri',
- sym:`<path d="M50 38v42M50 67H33M50 50h14" stroke="${K}" stroke-width="6" fill="none"/>`,
- alt:`<path d="M50 36v44" stroke="${K}" stroke-width="7"/><path d="M31 67h12M64 50h-7" stroke="${K}" stroke-width="5"/><path d="M42 61l8 6-8 6zM58 44l-8 6 8 6z" fill="${K}"/>`,
- meaning:'Side roads join from the left and then from the right, a short distance apart.',tip:'Ease off and watch for vehicles pulling out from both sides.',
- situation:'Side roads join from the left, then from the right a little further on.',
+ sym:`<path d="M43.6 42.3H58.6V66.3H68.3V73.1H58.6V80.6H43.6V56.6H33.9V49.8H43.6Z" fill="${K}" fill-rule="evenodd"/>`,
+ alt:`<path d="M43.6 42.3H58.6V66.3H68.3V73.1H58.6V80.6H43.6V56.6H33.9V49.8H43.6Z" fill="${K}" fill-rule="evenodd"/><path d="M42.6 53.2l-5-2.6v5.2zM59.6 69.7l5-2.6v5.2z" fill="#fff"/>`,
+ meaning:'Side roads join from the right and then from the left, a short distance apart.',tip:'Ease off and watch for vehicles pulling out from both sides.',
+ situation:'A side road joins from the right, then another from the left a little further on.',
  right:'Watch for side roads joining from both sides',wrong:['Crossroads ahead','Zig-zag road ahead','Your lane ends ahead'],scene:'stagger',confuse:['t_junction','gap_in_median','right_hairpin']},
-{id:'ahead_or_right',name:'Compulsory Ahead or Turn Right',ref:'IRC:67-2022, Fig. 14.44',shape:'circ',
- sym:`<path d="M42 78V37" stroke="${K}" stroke-width="7" fill="none"/><path d="M42 23 31 39h22z" fill="${K}"/><path d="M42 60q0-9 10-9h8" stroke="${K}" stroke-width="7" fill="none"/><path d="M75 51 60 40v22z" fill="${K}"/>`,
+{id:'ahead_or_right',name:'Compulsory Ahead or Turn Right',ref:'IRC:67-2022, Fig. 14.44',shape:'blue',
+ sym:`<path d="M29.4 83.8C29.2 83.6 29.2 83.0 29.3 81.4C29.5 80.3 29.7 77.9 29.8 76.1C29.9 74.4 30.1 72.5 30.2 72.0C30.3 71.4 30.4 70.4 30.4 69.7C30.4 68.9 30.5 67.0 30.7 65.5C30.9 63.9 31.2 61.1 31.3 59.1C32.0 51.4 32.3 48.4 32.5 46.5C32.6 45.5 32.8 43.3 32.9 41.6C33.0 40.0 33.2 38.0 33.3 37.2C33.6 35.4 33.6 33.0 33.3 32.7C33.2 32.5 32.5 32.4 31.7 32.4C29.9 32.4 29.8 32.2 31.0 30.1C31.5 29.1 32.7 27.0 33.6 25.4C36.2 20.8 38.1 17.7 38.4 17.4C38.8 17.1 39.3 17.6 40.8 20.2C42.2 22.5 46.8 30.4 47.2 31.1C47.6 32.0 47.3 32.2 45.8 32.2C44.9 32.2 44.4 32.3 44.2 32.5C43.9 32.9 44.1 35.6 44.6 39.0C44.7 40.1 44.9 41.5 44.9 42.1C44.9 43.0 45.0 43.4 45.3 43.8L45.8 44.3 58.4 44.2C72.4 44.1 71.5 44.2 71.5 42.5C71.5 41.4 71.8 40.8 72.3 40.8C72.5 40.8 73.5 41.3 74.5 41.9C75.6 42.5 78.0 44.0 79.9 45.1C82.3 46.5 83.4 47.3 83.4 47.5C83.4 47.6 82.7 48.2 81.9 48.7C81.1 49.1 78.7 50.6 76.6 51.9C74.4 53.1 72.6 54.2 72.4 54.2C72.0 54.2 71.7 53.5 71.7 52.4C71.7 51.9 71.6 51.4 71.4 51.2C70.9 50.9 46.9 51.1 46.4 51.5C46.1 51.8 46.0 53.9 46.3 55.4C46.4 55.9 46.6 57.4 46.7 58.7C46.9 59.9 47.1 62.3 47.3 63.8C47.4 65.4 47.7 67.6 47.8 68.8C47.9 70.0 48.2 72.1 48.3 73.3C49.0 78.5 49.4 83.1 49.1 83.4C48.9 83.7 48.3 83.8 44.2 83.9C35.0 84.2 29.6 84.1 29.4 83.8Z" fill="#fff" fill-rule="evenodd"/>`,
  meaning:'Here you may only go straight on or turn right. Turning left is not allowed.',tip:'Choose your lane early and never cut across to the left.',
  situation:'At this junction you may go straight or turn right, but not left.',
  right:'Go straight or turn right only',wrong:['No right turn','One-way road ahead','Keep right of the divider'],scene:'aheadRight',confuse:['t_junction','right_hairpin','width_limit']},
@@ -255,29 +401,29 @@ const SIGNS=[
  situation:'The speed limit you were following stops here.',
  right:'All earlier limits and bans end here',wrong:['No entry','No parking','Road closed'],scene:'restrEnd',confuse:['width_limit','sound_horn','gap_in_median']},
 {id:'dangerous_dip',name:'Dangerous Dip',ref:'IRC:67-2022, Fig. 15.48',shape:'tri',
- sym:`<path d="M32 56h6q12 22 24 0h6" fill="none" stroke="${K}" stroke-width="6"/>`,
+ sym:`<path d="M26.4 64.7H37.6A14.4 14.4 0 0 0 63.1 64.7H74.3V79.9H26.4Z" fill="${K}" fill-rule="evenodd"/>`,
  meaning:'The road drops sharply and rises again just ahead.',tip:'Slow down before the dip. Water often collects at the bottom.',
  situation:'The road drops sharply and comes back up again.',
  right:'Slow down, the road dips ahead',wrong:['Speed breaker ahead','Steep climb ahead','Narrow bridge ahead'],scene:'dip',confuse:['loose_gravel','right_hairpin','t_junction']},
 {id:'loose_gravel',name:'Loose Gravel',ref:'IRC:67-2022, Fig. 15.53',shape:'tri',
- sym:`<g fill="${K}"><path d="M46 70h26v-7l-4-6H55l-5 6h-4z"/><circle cx="51" cy="71" r="3.4"/><circle cx="67" cy="71" r="3.4"/><circle cx="38" cy="72" r="2"/><circle cx="33" cy="66" r="1.8"/><circle cx="40" cy="63" r="1.6"/><circle cx="30" cy="74" r="1.8"/><circle cx="36" cy="78" r="1.6"/></g>`,
+ sym:`<path d="M57.7 80.3C56.9 80.1 56.0 79.6 55.9 79.3C55.9 79.1 55.8 78.1 55.7 76.9C55.5 73.1 55.3 71.2 54.9 70.7C54.0 69.3 54.0 69.4 54.0 63.0C54.0 56.1 54.0 56.0 55.6 54.9C56.4 54.4 56.6 54.2 56.8 53.4C56.9 52.8 57.1 52.3 57.1 52.2C57.1 52.0 57.2 51.4 57.3 50.8C57.6 49.7 57.8 48.5 58.4 44.9C58.6 43.9 58.8 42.7 59.0 42.3C59.4 41.1 60.7 39.3 61.2 39.3C61.5 39.3 62.2 40.4 63.0 42.0L63.3 42.6 62.6 43.5C61.5 44.7 61.3 45.1 60.7 47.6C60.2 49.9 60.2 50.4 61.0 51.3L61.5 51.8 64.9 51.8C68.8 51.8 68.3 51.5 69.9 54.4C70.5 55.4 71.2 56.8 71.6 57.5C73.1 60.1 73.3 60.0 69.1 60.1C65.6 60.1 65.1 60.3 65.1 60.9C65.1 61.6 65.5 61.7 68.1 61.7C69.4 61.7 71.4 61.8 72.3 61.8L74.1 62.0 74.5 62.7C75.3 63.9 75.3 64.0 69.9 64.0C65.0 64.0 64.8 64.0 64.8 64.7C64.8 65.4 65.2 65.4 70.3 65.5C75.7 65.5 76.3 65.6 76.7 66.4C77.1 67.3 77.0 67.3 70.9 67.3C65.8 67.3 65.3 67.3 65.1 67.7C64.7 68.1 64.7 68.3 65.1 68.7C65.4 69.0 66.8 69.1 75.6 69.5C77.5 69.6 78.2 69.7 78.4 69.9C78.9 70.4 80.0 72.4 79.9 72.7C79.8 73.0 71.7 73.0 67.6 72.6C63.9 72.3 62.7 72.3 62.5 72.6C62.3 72.8 62.2 74.1 62.2 76.2L62.2 79.5 61.6 79.9C61.0 80.2 58.5 80.5 57.7 80.3ZM46.7 76.6C45.5 76.4 43.4 76.2 42.2 76.1C41.0 76.0 39.5 75.8 39.0 75.7C38.5 75.6 37.6 75.5 37.1 75.5C35.8 75.5 33.4 75.2 33.1 74.9C32.8 74.6 33.0 73.3 33.4 73.2C33.7 73.1 35.7 73.4 41.8 74.7C42.5 74.8 43.7 75.1 44.5 75.3C45.4 75.4 46.5 75.7 47.0 75.8C47.6 76.0 48.4 76.1 48.9 76.2C49.4 76.3 49.7 76.4 49.7 76.6C49.7 76.9 49.7 76.9 46.7 76.6ZM23.0 76.3C22.8 75.8 23.7 74.5 24.3 74.5C24.9 74.4 25.6 74.9 25.6 75.5C25.6 76.4 25.3 76.5 24.2 76.6C23.2 76.6 23.1 76.6 23.0 76.3ZM49.2 74.5C42.3 70.7 39.5 69.1 39.5 68.7C39.5 68.3 40.3 67.1 40.6 67.1C40.7 67.1 41.4 67.6 42.1 68.2C43.2 69.2 44.8 70.4 48.7 73.4C50.5 74.7 50.7 75.3 49.2 74.5ZM51.5 73.1C51.3 72.8 50.5 71.5 49.6 70.2C48.8 68.9 47.5 66.8 46.8 65.5C46.0 64.3 44.8 62.4 44.1 61.2C42.0 57.9 42.0 58.0 43.2 57.3C43.8 57.0 43.8 57.0 44.2 57.6C45.1 58.8 52.2 73.4 52.0 73.6C52.0 73.6 51.8 73.4 51.5 73.1ZM30.1 73.2C29.0 73.0 28.8 72.3 29.3 71.0C29.7 70.0 30.0 69.9 31.0 70.1C31.8 70.4 32.0 70.7 32.0 71.8C32.0 73.0 31.4 73.4 30.1 73.2ZM37.7 66.0C37.1 65.6 36.9 65.5 37.0 65.1C37.0 64.8 37.1 64.3 37.1 63.9C37.1 62.9 37.4 62.6 38.6 62.6C39.9 62.6 40.2 62.9 40.4 63.9C40.7 65.0 40.5 65.3 39.8 65.8C38.9 66.4 38.6 66.4 37.7 66.0ZM30.5 65.8C29.7 65.3 29.4 64.7 29.7 64.0C30.2 62.6 31.5 62.2 32.4 63.2C33.3 64.2 33.3 64.7 32.4 65.5C31.5 66.3 31.5 66.3 30.5 65.8ZM61.3 62.4C62.8 61.5 63.2 59.8 62.4 58.3C61.2 56.3 58.3 56.1 57.2 57.9C56.3 59.3 56.4 60.7 57.5 61.9C58.4 62.9 60.0 63.1 61.3 62.4ZM37.4 58.9C36.6 58.4 36.6 57.7 37.5 56.8C38.1 56.0 38.7 55.9 39.2 56.5C40.1 57.4 40.0 58.3 39.1 58.9C38.4 59.4 38.2 59.4 37.4 58.9ZM36.8 53.1L36.2 52.5 36.8 52.0C37.8 51.1 38.6 51.3 38.6 52.5C38.6 53.1 38.2 53.7 37.7 53.7C37.5 53.7 37.1 53.4 36.8 53.1ZM42.0 52.5C41.3 51.7 41.7 50.8 42.9 50.9C43.4 50.9 43.6 51.0 43.7 51.5C43.9 52.0 43.8 52.1 43.4 52.5C42.8 53.0 42.5 53.0 42.0 52.5Z" fill="${K}" fill-rule="evenodd"/>`,
  meaning:'There are loose stones on the road surface ahead.',tip:'Slow down, avoid sudden braking or leaning, and keep your distance.',
  situation:'Loose stones are lying on the road surface.',
  right:'Loose stones ahead, slow down',wrong:['Slippery when wet','Road works ahead','Falling rocks ahead'],scene:'gravel',confuse:['dangerous_dip','sound_horn','staggered']},
-{id:'sound_horn',name:'Compulsory Sound Horn',ref:'IRC:67-2022, Fig. 14.59',shape:'circ',
- sym:`<path d="M24 46h12l22-12v32L36 54H24z" fill="${K}"/><path d="M64 41q5 9 0 18M71 36q8 14 0 28" stroke="${K}" stroke-width="4" fill="none"/>`,
+{id:'sound_horn',name:'Compulsory Sound Horn',ref:'IRC:67-2022, Fig. 14.59',shape:'blue',
+ sym:`<path d="M31.9 63.8C29.8 62.9 28.8 61.3 28.8 59.3C28.8 57.6 29.3 56.4 30.5 55.3C32.1 53.8 31.1 53.9 47.5 53.8C60.2 53.7 62.1 53.6 62.3 53.4C62.5 53.0 62.5 52.9 61.8 51.5C61.1 50.2 60.5 49.5 59.0 48.9C58.0 48.5 58.0 48.5 48.8 48.5C41.4 48.5 39.2 48.6 37.6 48.8C35.4 49.1 33.3 49.5 32.5 49.8C32.2 49.9 31.7 50.0 31.4 50.1C30.6 50.3 27.3 51.8 26.1 52.6C23.6 54.1 21.3 56.1 19.9 58.0C19.2 59.0 18.3 58.8 17.2 57.5C13.1 52.8 12.6 44.3 16.0 38.4C16.8 37.0 18.4 35.4 19.0 35.4C19.1 35.4 20.0 36.2 20.9 37.1C25.0 41.2 29.0 43.5 33.9 44.6C34.6 44.7 35.7 45.0 36.2 45.1C37.0 45.4 39.0 45.4 48.0 45.5C54.0 45.6 59.2 45.7 59.7 45.8C61.7 46.3 64.0 48.2 65.1 50.4C65.4 51.1 65.9 52.4 65.9 52.8C65.9 53.5 66.5 53.8 68.3 53.8C69.3 53.8 70.2 53.7 70.3 53.6C70.4 53.6 70.7 53.1 71.0 52.5C73.2 48.3 78.2 46.7 82.4 49.0C85.3 50.5 87.0 53.7 86.5 56.7C86.0 59.7 84.2 61.9 81.3 63.1C76.9 64.8 72.0 62.5 70.6 57.9C70.3 57.0 70.1 56.9 68.3 56.8C66.2 56.7 66.0 56.8 65.4 58.3C64.3 61.1 62.0 63.0 58.9 63.9C57.7 64.3 57.2 64.3 45.3 64.3L32.8 64.2 31.9 63.8ZM56.1 61.2C57.8 61.2 57.9 61.2 59.4 60.4C60.5 59.9 61.0 59.5 61.4 59.0C62.0 58.2 62.1 57.2 61.6 56.9C61.4 56.9 55.4 56.8 47.6 56.8C32.6 56.8 33.2 56.8 32.5 57.8C31.9 58.7 32.2 60.5 33.1 61.0C33.7 61.3 48.1 61.5 56.1 61.2Z" fill="#fff" fill-rule="evenodd"/>`,
  meaning:'You must sound your horn here, usually before a blind bend.',tip:'Honk once, keep left and be ready for oncoming traffic.',
  situation:'There is a blind bend ahead and you must use your horn here.',
  right:'You must sound your horn here',wrong:['Horn not allowed','Railway crossing ahead','Loudspeakers ahead'],scene:'horn',confuse:['restriction_end','width_limit','right_hairpin']},
 {id:'gap_in_median',name:'Gap in Median',ref:'IRC:67-2022, Fig. 15.32',shape:'tri',
- sym:`<path d="M38 50v30M62 50v30" stroke="${K}" stroke-width="4"/><path d="M50 34v15M50 64v17" stroke="${K}" stroke-width="8"/>`,
- alt:`<path d="M38 50v30M62 50v30" stroke="${K}" stroke-width="4"/><path d="M50 34v13M50 66v15" stroke="${K}" stroke-width="8"/><path d="M38 56.5h24" stroke="${K}" stroke-width="3"/><path d="M33 56.5l7-5v10zM67 56.5l-7-5v10z" fill="${K}"/>`,
+ sym:`<path d="M33.0 82.9C32.8 82.7 32.7 79.5 32.7 64.1L32.7 45.5 33.7 43.9C34.3 42.9 35.0 41.6 35.5 40.8C37.5 37.1 37.5 37.1 37.9 37.5C38.2 37.8 38.2 82.7 37.9 83.0C37.6 83.4 33.3 83.3 33.0 82.9ZM44.6 82.9C44.3 82.7 44.3 81.7 44.4 73.3L44.4 64.0 44.9 63.0C46.2 60.3 47.7 59.3 50.3 59.3C52.2 59.3 53.5 59.9 54.6 61.3C56.1 63.0 56.1 63.0 56.2 73.3C56.2 81.9 56.2 82.5 55.9 82.9C55.6 83.2 55.3 83.2 50.3 83.2C45.6 83.2 44.8 83.2 44.6 82.9ZM62.6 82.8C62.4 82.5 62.2 37.1 62.5 37.1C62.9 37.1 63.7 38.2 64.6 40.1C64.9 40.7 65.4 41.7 65.9 42.4C66.3 43.1 66.9 44.1 67.1 44.6L67.6 45.5 67.7 64.0C67.8 78.7 67.7 82.6 67.5 82.8C67.3 83.1 62.9 83.2 62.6 82.8ZM47.8 51.3C46.4 50.6 45.0 49.0 44.6 47.7C44.4 47.0 44.3 45.0 44.2 36.0L44.1 25.1 44.7 24.0C45.0 23.4 45.6 22.3 46.1 21.5C46.5 20.8 47.1 19.6 47.5 19.0C47.9 18.4 48.2 17.8 48.2 17.6C48.2 17.5 48.8 16.5 49.6 15.3C50.2 14.4 50.7 14.9 52.5 18.4C52.9 19.2 53.9 21.0 54.6 22.3L56.0 24.8 56.0 35.6C56.0 46.9 56.0 47.6 55.3 48.7C53.7 51.4 50.4 52.6 47.8 51.3Z" fill="${K}" fill-rule="evenodd"/>`,
+ alt:`<path d="M33.0 82.9C32.8 82.7 32.7 79.5 32.7 64.1L32.7 45.5 33.7 43.9C34.3 42.9 35.0 41.6 35.5 40.8C37.5 37.1 37.5 37.1 37.9 37.5C38.2 37.8 38.2 82.7 37.9 83.0C37.6 83.4 33.3 83.3 33.0 82.9ZM44.6 82.9C44.3 82.7 44.3 81.7 44.4 73.3L44.4 64.0 44.9 63.0C46.2 60.3 47.7 59.3 50.3 59.3C52.2 59.3 53.5 59.9 54.6 61.3C56.1 63.0 56.1 63.0 56.2 73.3C56.2 81.9 56.2 82.5 55.9 82.9C55.6 83.2 55.3 83.2 50.3 83.2C45.6 83.2 44.8 83.2 44.6 82.9ZM62.6 82.8C62.4 82.5 62.2 37.1 62.5 37.1C62.9 37.1 63.7 38.2 64.6 40.1C64.9 40.7 65.4 41.7 65.9 42.4C66.3 43.1 66.9 44.1 67.1 44.6L67.6 45.5 67.7 64.0C67.8 78.7 67.7 82.6 67.5 82.8C67.3 83.1 62.9 83.2 62.6 82.8ZM47.8 51.3C46.4 50.6 45.0 49.0 44.6 47.7C44.4 47.0 44.3 45.0 44.2 36.0L44.1 25.1 44.7 24.0C45.0 23.4 45.6 22.3 46.1 21.5C46.5 20.8 47.1 19.6 47.5 19.0C47.9 18.4 48.2 17.8 48.2 17.6C48.2 17.5 48.8 16.5 49.6 15.3C50.2 14.4 50.7 14.9 52.5 18.4C52.9 19.2 53.9 21.0 54.6 22.3L56.0 24.8 56.0 35.6C56.0 46.9 56.0 47.6 55.3 48.7C53.7 51.4 50.4 52.6 47.8 51.3Z" fill="${K}" fill-rule="evenodd"/><path d="M42 56h16" stroke="${K}" stroke-width="2.2"/><path d="M39.4 56l3.6-2.6v5.2zM60.6 56 57 53.4v5.2z" fill="${K}"/>`,
  meaning:'There is an opening in the road divider ahead.',tip:'Watch for vehicles crossing or turning through the gap.',
  situation:'There is an opening in the divider where vehicles can cross or turn.',
  right:'There is an opening in the divider ahead',wrong:['Road narrows ahead','Two-way traffic ahead','Lane closed ahead'],scene:'median',confuse:['staggered','t_junction','width_limit']},
 {id:'width_limit',name:'Width Limit',ref:'IRC:67-2022, Fig. 14.38',shape:'circ',
- sym:`<path d="M31 50 18 41v18zM69 50l13-9v18z" fill="${K}"/><text x="50" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="${K}">2 m</text>`,
- alt:`<path d="M31 46 19 38v16zM69 46l12-8v16z" fill="${K}"/><g fill="${K}"><path d="M36 53V37h18v16zM55 42h7l4 6v5H55z"/><circle cx="42" cy="55" r="3.2"/><circle cx="60" cy="55" r="3.2"/></g><text x="50" y="77" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" fill="${K}">2 m</text>`,
+ sym:`<path d="M30.4 67.6C29.9 67.2 29.9 66.6 30.2 65.4C31.7 59.4 33.7 56.2 39.1 50.9C45.2 45.0 45.6 44.5 46.4 42.3C46.9 40.8 46.9 40.2 46.4 39.0C45.4 36.3 42.7 35.6 40.9 37.6C39.9 38.6 39.8 38.7 39.5 40.2C39.3 41.0 39.1 41.7 39.0 41.8C38.8 42.1 36.1 41.9 32.9 41.4L30.8 41.1 30.9 39.8C31.0 37.3 32.2 34.3 33.7 32.6C35.9 30.1 38.2 29.3 43.1 29.3C47.8 29.3 50.4 30.2 52.4 32.4C54.4 34.7 55.1 36.6 55.1 40.1C55.1 45.8 53.0 49.2 45.9 55.3C43.9 57.1 42.6 58.5 42.9 58.8C43.0 58.9 45.7 59.0 49.0 59.1C52.4 59.1 55.0 59.3 55.2 59.4C55.5 59.6 55.5 67.3 55.2 67.6C54.8 68.0 30.9 67.9 30.4 67.6ZM59.8 67.6C59.5 67.3 59.5 58.6 59.8 58.3C60.2 57.9 61.9 58.0 62.4 58.4L62.9 58.8 63.7 58.3C64.8 57.7 65.6 57.7 66.7 58.5L67.6 59.1 68.6 58.5C70.2 57.4 71.7 57.8 72.4 59.5C72.8 60.2 72.8 60.8 72.9 63.8C73.0 66.4 72.9 67.4 72.7 67.6C72.5 67.9 70.4 68.0 70.0 67.6C69.9 67.5 69.8 66.5 69.8 64.5C69.8 61.9 69.8 61.6 69.5 61.3C69.0 60.9 68.3 61.0 68.0 61.5C67.9 61.7 67.8 63.1 67.7 64.6C67.6 66.1 67.5 67.5 67.4 67.6C67.2 67.9 65.2 67.9 64.9 67.6C64.8 67.5 64.7 66.5 64.7 64.6C64.7 61.6 64.6 61.0 63.7 61.0C62.9 61.0 62.7 61.6 62.7 64.6C62.7 66.5 62.6 67.5 62.5 67.6C62.2 67.9 60.1 67.9 59.8 67.6ZM84.8 55.4C84.1 54.9 82.6 54.1 81.6 53.5C80.6 52.9 79.0 52.0 78.1 51.5C77.2 51.0 76.5 50.4 76.4 50.3C76.4 50.0 77.0 49.6 78.4 48.8C79.4 48.2 81.7 47.0 83.3 46.0C85.0 45.1 86.4 44.4 86.6 44.4C86.9 44.6 86.9 55.6 86.6 56.0C86.3 56.3 86.4 56.3 84.8 55.4ZM13.8 55.5C13.7 55.2 13.6 50.3 13.7 46.1C13.7 44.7 13.8 44.1 14.0 44.1C14.2 44.0 15.5 44.6 21.0 47.9C23.9 49.5 24.2 49.8 24.1 50.1C24.1 50.3 23.1 50.9 22.0 51.5C20.9 52.1 19.7 52.7 19.4 53.0C18.1 53.8 14.3 55.8 14.1 55.8C14.0 55.8 13.9 55.7 13.8 55.5Z" fill="${K}" fill-rule="evenodd"/>`,
+ alt:`<g transform="translate(50 59) scale(.72) translate(-50 -50)"><path d="M30.4 67.6C29.9 67.2 29.9 66.6 30.2 65.4C31.7 59.4 33.7 56.2 39.1 50.9C45.2 45.0 45.6 44.5 46.4 42.3C46.9 40.8 46.9 40.2 46.4 39.0C45.4 36.3 42.7 35.6 40.9 37.6C39.9 38.6 39.8 38.7 39.5 40.2C39.3 41.0 39.1 41.7 39.0 41.8C38.8 42.1 36.1 41.9 32.9 41.4L30.8 41.1 30.9 39.8C31.0 37.3 32.2 34.3 33.7 32.6C35.9 30.1 38.2 29.3 43.1 29.3C47.8 29.3 50.4 30.2 52.4 32.4C54.4 34.7 55.1 36.6 55.1 40.1C55.1 45.8 53.0 49.2 45.9 55.3C43.9 57.1 42.6 58.5 42.9 58.8C43.0 58.9 45.7 59.0 49.0 59.1C52.4 59.1 55.0 59.3 55.2 59.4C55.5 59.6 55.5 67.3 55.2 67.6C54.8 68.0 30.9 67.9 30.4 67.6ZM59.8 67.6C59.5 67.3 59.5 58.6 59.8 58.3C60.2 57.9 61.9 58.0 62.4 58.4L62.9 58.8 63.7 58.3C64.8 57.7 65.6 57.7 66.7 58.5L67.6 59.1 68.6 58.5C70.2 57.4 71.7 57.8 72.4 59.5C72.8 60.2 72.8 60.8 72.9 63.8C73.0 66.4 72.9 67.4 72.7 67.6C72.5 67.9 70.4 68.0 70.0 67.6C69.9 67.5 69.8 66.5 69.8 64.5C69.8 61.9 69.8 61.6 69.5 61.3C69.0 60.9 68.3 61.0 68.0 61.5C67.9 61.7 67.8 63.1 67.7 64.6C67.6 66.1 67.5 67.5 67.4 67.6C67.2 67.9 65.2 67.9 64.9 67.6C64.8 67.5 64.7 66.5 64.7 64.6C64.7 61.6 64.6 61.0 63.7 61.0C62.9 61.0 62.7 61.6 62.7 64.6C62.7 66.5 62.6 67.5 62.5 67.6C62.2 67.9 60.1 67.9 59.8 67.6ZM84.8 55.4C84.1 54.9 82.6 54.1 81.6 53.5C80.6 52.9 79.0 52.0 78.1 51.5C77.2 51.0 76.5 50.4 76.4 50.3C76.4 50.0 77.0 49.6 78.4 48.8C79.4 48.2 81.7 47.0 83.3 46.0C85.0 45.1 86.4 44.4 86.6 44.4C86.9 44.6 86.9 55.6 86.6 56.0C86.3 56.3 86.4 56.3 84.8 55.4ZM13.8 55.5C13.7 55.2 13.6 50.3 13.7 46.1C13.7 44.7 13.8 44.1 14.0 44.1C14.2 44.0 15.5 44.6 21.0 47.9C23.9 49.5 24.2 49.8 24.1 50.1C24.1 50.3 23.1 50.9 22.0 51.5C20.9 52.1 19.7 52.7 19.4 53.0C18.1 53.8 14.3 55.8 14.1 55.8C14.0 55.8 13.9 55.7 13.8 55.5Z" fill="${K}" fill-rule="evenodd"/></g><g fill="${K}"><path d="M38 38V25.5h16.5V38zM55.5 29.5h6l4 5V38h-10z"/><circle cx="43" cy="39.6" r="2.6"/><circle cx="60.5" cy="39.6" r="2.6"/></g>`,
  meaning:'Vehicles wider than the width shown cannot go past this point.',tip:'Your two-wheeler fits, but expect wide vehicles to stop or turn here.',
  situation:'Wide vehicles cannot fit through the gap ahead.',
  right:'Vehicles wider than 2 m cannot pass',wrong:['Road narrows ahead','Height limit 2 m','Keep a 2 m gap'],scene:'width',confuse:['gap_in_median','restriction_end','ahead_or_right']}
@@ -289,6 +435,7 @@ const DESIGN=SIGNS.map((s,i)=>s.alt?i:-1).filter(i=>i>=0);
 function signSVG(s,forImg,alt){
   const base=s.shape==='tri'?`<path d="M50 9 93 86H7Z" fill="#fff" stroke="${RED}" stroke-width="9" stroke-linejoin="round"/>`
     :s.shape==='circ'?`<circle cx="50" cy="50" r="42" fill="#fff" stroke="${RED}" stroke-width="9"/>`
+    :s.shape==='blue'?`<circle cx="50" cy="50" r="46" fill="#fff" stroke="#9aa0a8" stroke-width=".8"/><circle cx="50" cy="50" r="43.5" fill="#24419a"/>`
     :`<circle cx="50" cy="50" r="45" fill="#fff" stroke="#555" stroke-width="1.2"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"${forImg?' width="200" height="200"':' aria-hidden="true"'}>${base}${alt&&s.alt?s.alt:s.sym}</svg>`;
 }
@@ -306,7 +453,7 @@ const SLOW='keyPoints="0;0.3;0.7;1" keyTimes="0;0.2;0.8;1" calcMode="linear"';
 const SC={
   tjunc:()=>road('M100 125V30')+road('M-5 26H205',26)+mover(car('#3d6fd1'),'M-12 21H212','3.2')+mover(BIKE,'M95 125V40Q95 31 86 31H-12','3.8',SLOW),
   hairpin:()=>road('M70 125V55a30 30 0 0 1 60 0v70')+mover(BIKE,'M65 125V55a35 35 0 0 1 70 0v70','4.2',SLOW),
-  stagger:()=>road('M100 125V-5')+road('M-5 84H100')+road('M100 40H205')+mover(car('#3d6fd1'),'M-12 89H86','3')+mover(car('#e0a530'),'M212 35H114','3','begin="-1.4s"')+mover(BIKE,'M95 125V-12','3.6',SLOW),
+  stagger:()=>road('M100 125V-5')+road('M100 84H205')+road('M-5 40H100')+mover(car('#e0a530'),'M212 79H114','3')+mover(car('#3d6fd1'),'M-12 45H86','3','begin="-1.4s"')+mover(BIKE,'M95 125V-12','3.6',SLOW),
   aheadRight:()=>road('M100 125V-5')+road('M100 50H205')+road('M-5 50H100')+`<path d="M36 40l16 16M52 40 36 56" stroke="${RED}" stroke-width="4" stroke-linecap="round"/>`+mover(BIKE,'M95 125V-12','3.2')+mover(BIKE,'M95 125V64Q95 55 104 55H212','3.2','begin="-1.6s"'),
   restrEnd:q=>road('M100 125V-5')+`<circle cx="76" cy="92" r="9" fill="#fff" stroke="${RED}" stroke-width="3"/><text x="76" y="95.5" font-size="9" font-weight="700" text-anchor="middle" font-family="Arial">30</text>`+(q?'':`<circle cx="76" cy="38" r="9" fill="#fff" stroke="#555" stroke-width=".6"/><path d="M82.36 31.64 69.64 44.36" stroke="${K}" stroke-width="1.6"/>`)+mover(BIKE,'M95 125V-12','4','keyPoints="0;0.62;1" keyTimes="0;0.8;1" calcMode="linear"'),
   dip:()=>`<rect width="200" height="120" fill="#dbeaf6"/><path d="M0 56H60Q100 101 140 56H200V120H0Z" fill="#a5c184"/><ellipse cx="100" cy="78" rx="12" ry="2.5" fill="#6aa6d8"/><path d="M0 56H60Q100 101 140 56H200" fill="none" stroke="${RD}" stroke-width="5"/>`+mover(BIKE,'M-12 51H60Q100 96 140 51H212','4',SLOW),
@@ -315,8 +462,8 @@ const SC={
   median:()=>road('M78 125V-5')+road('M122 125V-5')+`<rect x="89" y="-5" width="22" height="55" fill="#8db36b"/><rect x="89" y="72" width="22" height="55" fill="#8db36b"/><rect x="89" y="50" width="22" height="22" fill="${RD}"/>`+mover(BIKE,'M73 125V-12','3.6')+mover(car('#3d6fd1'),'M117 -12V52Q117 62 107 62H93Q83 62 83 52V-12','3.6','begin="-0.5s"'),
   width:q=>road('M100 125V-5',46)+`<rect x="80" y="44" width="5" height="10" rx="1" fill="#333"/><rect x="115" y="44" width="5" height="10" rx="1" fill="#333"/>`+(q?'':`<text x="100" y="40" font-size="8" text-anchor="middle" font-family="Arial" font-weight="700" fill="#222">2 m</text>`)+`<rect x="77" y="80" width="30" height="26" rx="3" fill="#e0a530" stroke="#fff"/><path d="M86 68l12 8M98 68l-12 8" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`+mover(BIKE,'M116 125V96Q116 74 100 64V-12','3.6')
 };
-const LEGEND='<g transform="translate(8 8)"><rect width="36" height="14" rx="7" fill="#fff" opacity=".92"/><path d="M6 4 14 7 6 10Z" fill="#ff7a1a"/><text x="17" y="10.5" font-size="8" font-family="Arial" fill="#222">You</text></g>';
-const sceneSVG=(s,q)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><defs><clipPath id="cl"><rect width="200" height="120" rx="10"/></clipPath></defs><g clip-path="url(#cl)"><rect width="200" height="120" fill="${GR}"/>${SC[s.scene](q)}</g>${LEGEND}</svg>`;
+const legend=()=>`<g transform="translate(8 8)"><rect width="36" height="14" rx="7" fill="#fff" opacity=".92"/><path d="M6 4 14 7 6 10Z" fill="#ff7a1a"/><text x="17" y="10.5" font-size="8" font-family="Hind,Arial" fill="#222">${esc(t('you'))}</text></g>`;
+const sceneSVG=(s,q)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><defs><clipPath id="cl"><rect width="200" height="120" rx="10"/></clipPath></defs><g clip-path="url(#cl)"><rect width="200" height="120" fill="${GR}"/>${SC[s.scene](q)}</g>${legend()}</svg>`;
 
 /* ---------- levels: 1 to 3 main, 4 to 6 extra modes, each saved under its own level number and task ---------- */
 const LV=[
@@ -325,15 +472,19 @@ const LV=[
  {n:3,group:'main',task:'action',name:'Rush hour',desc:'Faster ride with traffic. Three and a half seconds.',speed:18,mode:'approach',zStart:55,zReady:15,zEnd:2.8,approachMs:900,limit:3500,traffic:true},
  {n:4,group:'extra',task:'which',name:'Which sign is it?',done:'Sign spotting done',desc:'Watch a road situation, then pick the sign that warns you about it.',speed:4,mode:'static',limit:0},
  {n:5,group:'extra',task:'design',name:'Design test',done:'Design test done',desc:'Five signs, some in a new design. Pick what each one means.',speed:4,mode:'static',limit:0},
- {n:6,group:'extra',task:'review',name:'Smart review',done:'Review done',desc:'The signs you find hardest come back more often.',speed:4,mode:'static',limit:0}
+ {n:6,group:'extra',task:'review',name:'Smart review',done:'Review done',desc:'The signs you find hardest come back more often.',speed:4,mode:'static',limit:0},
+ {n:0,group:'study',task:'test',name:'Sign test',desc:'For the study. Ten signs, no hints and no scores.',speed:4,mode:'static',limit:0}
 ];
+const TEST_IDX=LV.findIndex(L=>L.task==='test');
 const LVBYN=Object.fromEntries(LV.map(L=>[L.n,L]));
 
 /* ---------- storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 let ALL=store.get('rtr_rows_v1',[]);if(!Array.isArray(ALL))ALL=[];
 let storeOK=true;
-const COLS=['player','session','level','trial','sign_id','sign_name','options_shown','chosen','correct','timed_out','rt_ms','points','timestamp','device','version','task','design_version'];
+const COLS=['player','session','level','trial','sign_id','sign_name','options_shown','chosen','correct','timed_out','rt_ms','points','timestamp','device','version','task','design_version','lang','test_round','consent_at','ride_type','riding_years','licence','ride_freq'];
+const profiles=()=>store.get('rtr_profile_v1',{})||{};
+const profileFor=pid=>{const p=profiles()[pid];return p&&p.consent_at?p:null};
 const cell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 const toCSV=rows=>[COLS.join(','),...rows.map(r=>COLS.map(c=>cell(r[c])).join(','))].join('\n');
 const coarse=matchMedia('(pointer: coarse)').matches;
@@ -368,25 +519,25 @@ const dayOf=t=>{const d=new Date(t);return isNaN(d)?'':d.getFullYear()+'-'+(d.ge
 const resetAt=pid=>{const m=store.get('rtr_reset_v1',{})||{};return typeof m[pid]==='string'?m[pid]:''};
 const sinceReset=pid=>{const c=resetAt(pid);return ALL.filter(r=>r.player===pid&&String(r.timestamp)>c)};
 function statsFor(pid){
-  const rows=sinceReset(pid),ses={};
+  const rows=sinceReset(pid).filter(r=>taskOf(r)!=='test'),ses={};
   for(const r of rows)(ses[r.session]||(ses[r.session]={level:Number(r.level),task:taskOf(r),rows:[]})).rows.push(r);
   const list=Object.values(ses).map(s=>{const ok=s.rows.filter(isOk);return {level:s.level,task:s.task,n:s.rows.length,ok:ok.length,okRt:ok.length?mean(ok.map(r=>Number(r.rt_ms))):Infinity}});
   return {rows,list,days:new Set(rows.map(r=>dayOf(r.timestamp)).filter(Boolean)).size};
 }
 const earned=pid=>{const S=statsFor(pid);return new Set(BADGES.filter(b=>b.test(S)).map(b=>b.id))};
-const badgeHTML=(b,on,sel)=>`<button class="bd${on?'':' off'}" data-b="${b.id}" aria-pressed="${sel?'true':'false'}" aria-label="${esc(b.name)}${on?'':', not earned yet'}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[b.ic]}</svg></i>${esc(b.name)}</button>`;
+const badgeHTML=(b,on,sel)=>`<button class="bd${on?'':' off'}" data-b="${b.id}" aria-pressed="${sel?'true':'false'}" aria-label="${esc(bName(b))}${on?'':esc(t('notEarnedAria'))}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[b.ic]}</svg></i>${esc(bName(b))}</button>`;
 function renderBadges(){
   const pid=shownPid(),got=earned(pid),S=statsFor(pid);
   $('#badges').innerHTML=BADGES.map(b=>badgeHTML(b,got.has(b.id),b.id===selBadge)).join('');
-  const typed=cleanPid($('#pid').value),played=S.days?`Played on ${S.days} day${S.days===1?'':'s'}.`:'Not played yet.';
-  $('#bdSum').textContent=typed?`${got.size} of ${BADGES.length} earned for player ${pid}. ${played}`:`${got.size} of ${BADGES.length} earned. ${played} No player code entered, so this device is saved as ${pid}.`;
+  const typed=cleanPid($('#pid').value),played=S.days?(S.days===1?t('playedDay'):t('playedDays',{d:S.days})):t('notPlayed'),v={got:got.size,total:BADGES.length,pid};
+  $('#bdSum').textContent=typed?`${t('sumTyped',v)} ${played}`:`${t('sumAnon',v)} ${played} ${t('anonNote',v)}`;
   showBadgeInfo($('#bdInfo'),selBadge,got);
 }
 let selBadge='';
 function showBadgeInfo(el,id,got){
   const d=BADGES.find(x=>x.id===id);
-  if(!d){el.textContent='Tap a badge to see how to earn it.';return}
-  el.innerHTML=`<b>${esc(d.name)}</b>${got.has(d.id)?' (earned)':' (not earned yet)'}: ${esc(d.desc)}`;
+  if(!d){el.textContent=el.id==='newBInfo'?t('bdTapNew'):t('bdTap');return}
+  el.innerHTML=`<b>${esc(bName(d))}</b>${esc(got.has(d.id)?t('earnedTag'):t('notEarnedTag'))}: ${esc(bDesc(d))}`;
 }
 function pickBadge(list,info,id,pid){
   const got=earned(pid);
@@ -398,24 +549,26 @@ function pickBadge(list,info,id,pid){
 const G={mode:'idle',sel:0,level:0,plan:[],N:10,i:0,score:0,streak:0,rows:[],trial:null,signZ:60,signImg:IMG[0],player:'',session:'',before:new Set()};
 let idleSign=0,aheadZ=15,oncZ=70;
 const show=id=>{for(const p of document.querySelectorAll('.panel'))p.classList.toggle('on',p.id===id)};
-const fmtS=ms=>(ms/1000).toFixed(1)+' s';
+const fmtS=ms=>t('sec',{v:(ms/1000).toFixed(1)});
 
 function renderLevels(){
   const best=store.get('rtr_best_v1',{})||{};
-  const item=(L,i)=>{const b=Number(best[L.n])||0;return `<button class="lv" data-l="${i}" aria-pressed="${i===G.sel}"><span class="n">${L.n}</span><span><span class="t">${esc(L.name)}</span><span class="d">${esc(L.desc)}</span></span><span class="best">${b?'Best '+b:''}</span></button>`};
-  $('#levels').innerHTML=LV.map((L,i)=>(L.n===4?'<p class="group">Extra modes</p>':'')+item(L,i)).join('');
-  $('#go').textContent=G.sel<3?'Start level '+LV[G.sel].n:'Start: '+LV[G.sel].name;
+  const item=(L,i)=>{const b=Number(best[L.n])||0;return `<button class="lv" data-l="${i}" aria-pressed="${i===G.sel}"><span class="n">${L.task==='test'?'T':L.n}</span><span><span class="t">${esc(lvName(L))}</span><span class="d">${esc(lvDesc(L))}</span></span><span class="best">${b&&L.task!=='test'?esc(t('best',{n:b})):''}</span></button>`};
+  const order=[TEST_IDX,0,1,2,3,4,5],head={[TEST_IDX]:'grpStudy',0:'grpMain',3:'grpExtra'};
+  $('#levels').innerHTML=order.map(i=>(head[i]?`<p class="group">${esc(t(head[i]))}</p>`:'')+item(LV[i],i)).join('');
+  const L=LV[G.sel];$('#go').textContent=L.task==='test'?t('startTest'):G.sel<3?t('startLevel',{n:L.n}):t('startMode',{name:lvName(L)});
 }
 function hud(on){
   for(const id of ['#hProg','#hScore'])$(id).hidden=!on;
   $('.hud').classList.toggle('play',on);
   if(!on){$('#hStreak').hidden=true;return}
-  $('#hProg').textContent=`Sign ${Math.min(G.i+1,G.N)}/${G.N}`;
-  $('#hScore').textContent=`Score ${G.score}`;
-  $('#hStreak').hidden=G.streak<3;$('#hStreak').textContent=`Streak ${G.streak} · x2`;
+  const test=LV[G.level].task==='test';
+  $('#hProg').textContent=t('hudSign',{i:Math.min(G.i+1,G.N),N:G.N});
+  $('#hScore').hidden=test;$('#hScore').textContent=t('hudScore',{s:G.score});
+  $('#hStreak').hidden=test||G.streak<3;$('#hStreak').textContent=t('hudStreak',{k:G.streak});
 }
 function reviewPlan(pid){
-  const hist=sinceReset(pid).filter(r=>taskOf(r)!=='which');
+  const hist=sinceReset(pid).filter(r=>taskOf(r)!=='which');/* includes Sign test answers, so a weak pre-test sign gets more practice */
   const w=SIGNS.map(s=>{const rs=hist.filter(r=>r.sign_id===s.id);if(!rs.length)return 2;const ok=rs.filter(isOk),bad=1-ok.length/rs.length;const slow=ok.length&&mean(ok.map(r=>Number(r.rt_ms)))>3000;return 1+6*bad+(slow?1.5:0)});
   const plan=[],cnt=SIGNS.map(()=>0);let prev=-1;
   for(let t=0;t<10;t++){
@@ -435,22 +588,24 @@ function startLevel(li){
   const L=LV[li];G.level=li;G.player=getPid();G.plan=buildPlan(L,G.player);G.N=G.plan.length;
   G.i=0;G.score=0;G.streak=0;G.rows=[];G.before=earned(G.player);
   G.session=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  $('#lvName').textContent=L.n<4?`Level ${L.n}: ${L.name}`:L.task==='which'?'':L.name;
+  G.testRound=L.task==='test'?new Set(ALL.filter(r=>r.player===G.player&&taskOf(r)==='test').map(r=>r.session)).size+1:'';
+  G.profile=profileFor(G.player)||{};G.lang=LANG;
+  $('#lvName').textContent=L.task==='test'||L.task==='which'?'':L.n<4?t('lvLabel',{n:L.n,name:lvName(L)}):lvName(L);
   window.scrollTo({top:0});startTrial();
 }
 function startTrial(){
   const L=LV[G.level],spec=G.plan[G.i],s=SIGNS[spec.si],which=L.task==='which',red=spec.variant==='redesign';
   G.trial={s,si:spec.si,variant:spec.variant||'',kind:which?'sign':'text',
-    opts:which?shuffle([spec.si,...s.confuse.map(id=>IDX[id])]):shuffle([s.right,...s.wrong]),
+    opts:which?shuffle([spec.si,...s.confuse.map(id=>IDX[id])]):shuffle([0,1,2,3]),
     tStart:performance.now(),t0:0,shown:false,done:false};
   G.signImg=red?IMGR[spec.si]:IMG[spec.si];
   G.signZ=which?0:L.mode==='static'?5.2:L.zStart;G.mode='trial';
   const a=$('#anim');
   if(which){a.innerHTML=sceneSVG(s,true);a.classList.add('on');stillIfReduced(a)}else{a.classList.remove('on');a.innerHTML=''}
-  $('#qText').textContent=which?'Which sign warns you about this?':'What should you do?';
-  $('#situ').hidden=!which;$('#situ').textContent=which?s.situation:'';
+  $('#qText').textContent=which?t('qWhich'):t('qWhat');
+  $('#situ').hidden=!which;$('#situ').textContent=which?sx(s,'situation'):'';
   $('#opts').className='opts'+(which?' signs':'');
-  $('#opts').innerHTML='<p class="wait">Watch the road...</p>';
+  $('#opts').innerHTML=`<p class="wait">${esc(t('watch'))}</p>`;
   $('#timer').hidden=!L.limit;setTimer(1);
   show('pPlay');hud(true);
 }
@@ -458,8 +613,8 @@ function stillIfReduced(a){if(matchMedia('(prefers-reduced-motion: reduce)').mat
 function showOpts(){
   const T=G.trial,kb=i=>coarse?'':`<kbd>${i+1}</kbd>`;
   $('#opts').innerHTML=T.kind==='sign'
-    ?T.opts.map((si,i)=>`<button class="opt sgn" data-i="${i}" aria-label="Sign option ${i+1}">${kb(i)}${signSVG(SIGNS[si])}</button>`).join('')
-    :T.opts.map((o,i)=>`<button class="opt" data-i="${i}">${kb(i)}<span>${esc(o)}</span></button>`).join('');
+    ?T.opts.map((si,i)=>`<button class="opt sgn" data-i="${i}" aria-label="${esc(t('signOption',{n:i+1}))}">${kb(i)}${signSVG(SIGNS[si])}</button>`).join('')
+    :T.opts.map((o,i)=>`<button class="opt" data-i="${i}">${kb(i)}<span>${esc(optText(T.s,o))}</span></button>`).join('');
   T.shown=true;T.t0=performance.now();
 }
 function setTimer(fr){const b=$('#tbar');fr=Math.max(0,Math.min(1,fr));b.style.transform=`scaleX(${fr})`;b.classList.toggle('low',fr<.3)}
@@ -469,39 +624,41 @@ function answer(idx,stamp){
   const L=LV[G.level],now=performance.now();
   const t=(typeof stamp==='number'&&stamp>T.t0-50&&stamp<=now+50)?stamp:now;
   const timedOut=idx<0,rt=timedOut?L.limit:Math.max(0,Math.round(t-T.t0));
-  const target=T.kind==='sign'?T.si:T.s.right,correct=!timedOut&&T.opts[idx]===target;
+  const target=T.kind==='sign'?T.si:0,correct=!timedOut&&T.opts[idx]===target,test=L.task==='test';
   let pts=0;
-  if(correct){G.streak++;const lim=L.limit||8000;pts=(100+Math.round(100*Math.max(0,1-rt/lim)))*(G.streak>=3?2:1);G.score+=pts}else G.streak=0;
-  document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(T.opts[i]===target)b.classList.add('right');else if(i===idx)b.classList.add('wrong')});
-  const label=o=>T.kind==='sign'?SIGNS[o].id:o;
-  const row={player:G.player,session:G.session,level:L.n,trial:G.i+1,sign_id:T.s.id,sign_name:T.s.name,options_shown:T.opts.map(label).join(' | '),chosen:timedOut?'':label(T.opts[idx]),correct:correct?1:0,timed_out:timedOut?1:0,rt_ms:rt,points:pts,timestamp:new Date().toISOString(),device:coarse?'touch':'mouse',version:VERSION,task:L.task,design_version:T.variant};
+  if(!test){if(correct){G.streak++;const lim=L.limit||8000;pts=(100+Math.round(100*Math.max(0,1-rt/lim)))*(G.streak>=3?2:1);G.score+=pts}else G.streak=0}
+  document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(test){if(i===idx)b.classList.add('picked')}else if(T.opts[i]===target)b.classList.add('right');else if(i===idx)b.classList.add('wrong')});
+  const label=o=>T.kind==='sign'?SIGNS[o].id:optEN(T.s,o),P=G.profile||{};
+  const row={player:G.player,session:G.session,level:L.n,trial:G.i+1,sign_id:T.s.id,sign_name:T.s.name,options_shown:T.opts.map(label).join(' | '),chosen:timedOut?'':label(T.opts[idx]),correct:correct?1:0,timed_out:timedOut?1:0,rt_ms:rt,points:pts,timestamp:new Date().toISOString(),device:coarse?'touch':'mouse',version:VERSION,task:L.task,design_version:T.variant,
+    lang:G.lang,test_round:G.testRound,consent_at:P.consent_at||'',ride_type:P.ride_type||'',riding_years:P.riding_years||'',licence:P.licence||'',ride_freq:P.ride_freq||''};
   G.rows.push(row);ALL.push(row);storeOK=store.set('rtr_rows_v1',ALL);
   G.mode='lock';hud(true);
+  if(test){setTimeout(()=>{if(G.mode==='lock'&&G.trial===T){G.i++;if(G.i<G.N)startTrial();else testDone()}},350);return}
   setTimeout(()=>{if(G.mode==='lock'&&G.trial===T)feedback(row)},correct?650:1100);
 }
 function feedback(r){
   const T=G.trial,s=T.s,red=T.variant==='redesign';G.mode='fb';G.signZ=0;$('#timer').hidden=true;
   const v=$('#verdict');v.className='verdict '+(r.correct?'ok':'no');
-  v.textContent=r.correct?`Correct, +${r.points}`:r.timed_out?"Time's up":'Not quite';
-  $('#fbTime').textContent=r.timed_out?'You ran out of time on this one.':`You took ${fmtS(r.rt_ms)}.`;
-  $('#fbSign').innerHTML=signSVG(s,false,red);$('#fbName').textContent=s.name;
-  $('#fbRef').textContent=red?'Draft redesign. Official version: '+s.ref:s.ref;
-  $('#fbMeaning').textContent=s.meaning;$('#fbTip').textContent='Rider tip: '+s.tip;
-  $('#next').textContent=G.i<G.N-1?'Next sign':'See results';
+  v.textContent=r.correct?t('correctPts',{p:r.points}):r.timed_out?t('timeUp'):t('notQuite');
+  $('#fbTime').textContent=r.timed_out?t('ranOut'):t('took',{t:fmtS(r.rt_ms)});
+  $('#fbSign').innerHTML=signSVG(s,false,red);$('#fbName').textContent=sx(s,'name');
+  $('#fbRef').textContent=red?t('draftRef',{ref:s.ref}):s.ref;
+  $('#fbMeaning').textContent=sx(s,'meaning');$('#fbTip').textContent=t('tipPrefix')+sx(s,'tip');
+  $('#next').textContent=G.i<G.N-1?t('nextSign'):t('seeResults');
   const a=$('#anim');a.innerHTML=sceneSVG(s,false);a.classList.add('on');stillIfReduced(a);
   show('pFb');$('#next').focus({preventScroll:true});
 }
 function results(){
   G.mode='res';$('#anim').classList.remove('on');$('#timer').hidden=true;
   const L=LV[G.level],ok=G.rows.filter(isOk).length,ans=G.rows.filter(r=>!r.timed_out);
-  $('#resTitle').textContent=L.n<4?`Level ${L.n} done`:L.done;
+  $('#resTitle').textContent=L.n<4?t('lvDone',{n:L.n}):lvDone(L);
   $('#rScore').textContent=G.score;$('#rRight').textContent=`${ok} / ${G.N}`;
   $('#rTime').textContent=ans.length?fmtS(mean(ans.map(r=>r.rt_ms))):'-';
-  $('#rRows').innerHTML=G.rows.map(r=>{const s=BYID[r.sign_id],red=r.design_version==='redesign';return `<tr><td><span class="sg">${signSVG(s,false,red)}<span>${esc(s.name)}${r.design_version?` <span class="tag">${red?'Redesign':'Official'}</span>`:''}</span></span></td><td class="${r.correct?'res-ok':'res-no'}">${r.correct?'Correct':r.timed_out?'Time up':'Wrong'}</td><td class="num">${r.timed_out?'':fmtS(r.rt_ms)}</td></tr>`}).join('');
+  $('#rRows').innerHTML=G.rows.map(r=>{const s=BYID[r.sign_id],red=r.design_version==='redesign';return `<tr><td><span class="sg">${signSVG(s,false,red)}<span>${esc(sx(s,'name'))}${r.design_version?` <span class="tag">${esc(red?t('tagRedesign'):t('tagOfficial'))}</span>`:''}</span></span></td><td class="${r.correct?'res-ok':'res-no'}">${esc(r.correct?t('resCorrect'):r.timed_out?t('resTimeUp'):t('resWrong'))}</td><td class="num">${r.timed_out?'':fmtS(r.rt_ms)}</td></tr>`}).join('');
   const best=store.get('rtr_best_v1',{})||{};if(G.score>(Number(best[L.n])||0)){best[L.n]=G.score;store.set('rtr_best_v1',best)}
   const fresh=BADGES.filter(b=>earned(G.player).has(b.id)&&!G.before.has(b.id));
-  $('#newB').hidden=!fresh.length;$('#newBTitle').textContent=fresh.length>1?'New badges':'New badge';
-  $('#newBList').innerHTML=fresh.map(b=>badgeHTML(b,true,false)).join('');$('#newBInfo').textContent="Tap a badge to see what it's for.";
+  $('#newB').hidden=!fresh.length;$('#newBTitle').textContent=fresh.length>1?t('newBadges'):t('newBadge');
+  $('#newBList').innerHTML=fresh.map(b=>badgeHTML(b,true,false)).join('');$('#newBInfo').textContent=t('bdTapNew');
   $('#rNext').hidden=G.level>=2;
   show('pRes');hud(false);window.scrollTo({top:0});
 }
@@ -514,7 +671,7 @@ function dataPanel(){
   G.mode='data';hud(false);
   const ses=new Set(ALL.map(r=>r.session)).size;
   $('#dCount').textContent=`${ALL.length} answer${ALL.length===1?'':'s'} from ${ses} session${ses===1?'':'s'} saved in this browser.`+(storeOK?'':' Saving is blocked here, so data lasts only until this page closes.');
-  $('#dModes').innerHTML=LV.map(L=>{const rs=ALL.filter(r=>Number(r.level)===L.n);return `<tr><td>${L.n}. ${esc(L.name)}</td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
+  $('#dModes').innerHTML=[LV[TEST_IDX],...LV.filter(L=>L.task!=='test')].map(L=>{const rs=ALL.filter(r=>Number(r.level)===L.n);return `<tr><td>${L.n}. ${esc(L.name)}</td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
   const dcell=rs=>rs.length?`${pct(rs.filter(isOk).length,rs.length)}<br>${okTime(rs)||'-'}<br><span class="tag">n = ${rs.length}</span>`:'';
   $('#dDesign').innerHTML=DESIGN.map(si=>{const s=SIGNS[si],rs=ALL.filter(r=>taskOf(r)==='design'&&r.sign_id===s.id);return `<tr><td><span class="sg">${signSVG(s,false,true)}${esc(s.name)}</span></td><td class="num dc">${dcell(rs.filter(r=>r.design_version==='official'))}</td><td class="num dc">${dcell(rs.filter(r=>r.design_version==='redesign'))}</td></tr>`}).join('');
   $('#dRows').innerHTML=SIGNS.map(s=>{const rs=ALL.filter(r=>r.sign_id===s.id);return `<tr><td><span class="sg">${signSVG(s)}${esc(s.name)}</span></td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
@@ -526,7 +683,7 @@ function caps(){try{if(!standalone()){window.claude.use('downloads').then(d=>{dl
 
 /* ---------- events ---------- */
 $('#levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;G.sel=+b.dataset.l;renderLevels()});
-$('#go').addEventListener('click',()=>startLevel(G.sel));
+$('#go').addEventListener('click',()=>requestStart(G.sel));
 $('#pid').addEventListener('input',renderBadges);
 $('#badges').addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;selBadge=selBadge===b.dataset.b?'':b.dataset.b;pickBadge($('#badges'),$('#bdInfo'),selBadge,shownPid())});
 $('#newBList').addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;const id=b.getAttribute('aria-pressed')==='true'?'':b.dataset.b;pickBadge($('#newBList'),$('#newBInfo'),id,G.player)});
@@ -554,7 +711,7 @@ $('#dDown').addEventListener('click',async()=>{
 });
 $('#dClear').addEventListener('click',()=>{$('#dConfirm').hidden=false});
 $('#dNo').addEventListener('click',()=>{$('#dConfirm').hidden=true});
-$('#dYes').addEventListener('click',()=>{ALL=[];storeOK=store.set('rtr_rows_v1',ALL);dataPanel();$('#dMsg').textContent='All saved answers were deleted.'});
+$('#dYes').addEventListener('click',()=>{ALL=[];storeOK=store.set('rtr_rows_v1',ALL);store.set('rtr_profile_v1',{});dataPanel();$('#dMsg').textContent='All saved answers and consent records were deleted.'});
 function home(){G.mode='idle';hud(false);$('#anim').classList.remove('on');$('#timer').hidden=true;renderLevels();renderBadges();show('pStart');window.scrollTo({top:0})}
 
 
@@ -564,8 +721,8 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTi
 function openSheet(){
   sheetFrom=G.mode;
   if(G.mode==='trial'){G.mode='paused';$('#opts').innerHTML='<p class="wait">Paused</p>';$('#timer').hidden=true}
-  const inLevel=['paused','lock','fb','res'].includes(sheetFrom==='trial'?'paused':sheetFrom);
-  $('#shLevel').hidden=!inLevel;$('#shHome').hidden=sheetFrom==='idle';
+  const inLevel=['paused','lock','fb','res','done'].includes(sheetFrom==='trial'?'paused':sheetFrom);
+  $('#shLevel').hidden=!inLevel;$('#shLevel').textContent=LV[G.level].task==='test'?t('shTest'):t('shLevel');$('#shHome').hidden=sheetFrom==='idle';
   $('#shConfirm').hidden=true;$('#shReset').hidden=false;
   $('#sheet').hidden=false;(inLevel?$('#shLevel'):sheetFrom==='idle'?$('#shReset'):$('#shHome')).focus();
 }
@@ -580,8 +737,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 $('#shLevel').addEventListener('click',()=>{closeSheet(false);startLevel(G.level)});
 $('#shHome').addEventListener('click',()=>{closeSheet(false);home()});
 $('#shReset').addEventListener('click',()=>{
-  const pid=G.mode==='idle'||G.mode==='data'?shownPid():(G.player||shownPid());
-  $('#shNote').textContent=`This clears the badges and best scores for player ${pid} on this device, so the game starts fresh. Answers already saved for the research stay in Researcher data.`;
+  const pid=['idle','data','consent'].includes(G.mode)?shownPid():(G.player||shownPid());
+  $('#shNote').textContent=t('shNote',{pid});
   $('#shResetYes').dataset.pid=pid;$('#shReset').hidden=true;$('#shConfirm').hidden=false;$('#shResetYes').focus();
 });
 $('#shResetYes').addEventListener('click',()=>{
@@ -590,8 +747,48 @@ $('#shResetYes').addEventListener('click',()=>{
   selBadge='';closeSheet(false);
   if(G.mode==='paused'||G.mode==='lock'||G.mode==='fb'||G.mode==='res')G.before=earned(G.player);
   if(G.mode==='paused')startTrial();
-  renderLevels();renderBadges();toast(`Badges and best scores reset for ${pid}. Research data is kept.`);
+  renderLevels();renderBadges();toast(t('toastReset',{pid}));
 });
+
+
+/* ---------- language switch, consent and the study test ---------- */
+function applyLang(){
+  document.documentElement.lang=LANG==='hi'?'hi':'en';
+  for(const el of document.querySelectorAll('[data-i18n]'))el.textContent=t(el.dataset.i18n);
+  for(const el of document.querySelectorAll('[data-i18n-ph]'))el.placeholder=t(el.dataset.i18nPh);
+  for(const el of document.querySelectorAll('[data-i18n-aria]'))el.setAttribute('aria-label',t(el.dataset.i18nAria));
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false');
+  renderLevels();renderBadges();if(G.mode==='consent')buildConsent(true);
+}
+function setLang(l){LANG=l==='hi'?'hi':'en';store.set('rtr_lang',LANG);applyLang()}
+for(const g of document.querySelectorAll('.lang'))g.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
+let pendingLevel=0;
+function requestStart(li){
+  const pid=getPid();
+  if(profileFor(pid)){startLevel(li);return}
+  pendingLevel=li;G.mode='consent';hud(false);$('#cTick').checked=false;buildConsent(false);show('pConsent');window.scrollTo({top:0});
+}
+function buildConsent(keep){
+  const prev={};if(keep)for(const q of QUESTIONS){const c=document.querySelector(`input[name="${q.key}"]:checked`);if(c)prev[q.key]=c.value}
+  $('#cForm').innerHTML=QUESTIONS.map(q=>`<fieldset><legend class="ql">${esc(LANG==='hi'?q.hi:q.en)}</legend><div class="choices">${q.opts.map(o=>`<label><input type="radio" name="${q.key}" value="${o[0]}"${prev[q.key]===o[0]?' checked':''}>${esc(LANG==='hi'?o[2]:o[1])}</label>`).join('')}</div></fieldset>`).join('');
+  checkConsent();
+}
+function consentAnswers(){const a={};for(const q of QUESTIONS){const c=document.querySelector(`input[name="${q.key}"]:checked`);if(c)a[q.key]=c.value}return a}
+function checkConsent(){const a=consentAnswers(),ok=Object.keys(a).length===QUESTIONS.length&&$('#cTick').checked;$('#cAgree').disabled=!ok;$('#cHint').textContent=ok?'':t('cHint');return ok}
+$('#cForm').addEventListener('change',checkConsent);
+$('#cTick').addEventListener('change',checkConsent);
+$('#cAgree').addEventListener('click',()=>{
+  if(!checkConsent())return;
+  const pid=getPid(),all=profiles();all[pid]={consent_at:new Date().toISOString(),...consentAnswers()};store.set('rtr_profile_v1',all);
+  startLevel(pendingLevel);
+});
+$('#cNo').addEventListener('click',home);
+function testDone(){
+  G.mode='done';$('#anim').classList.remove('on');$('#timer').hidden=true;hud(false);
+  $('#tdBody').textContent=t('tdBody',{n:G.testRound,pid:G.player});
+  show('pTestDone');window.scrollTo({top:0});
+}
+$('#tdHome').addEventListener('click',home);
 
 /* ---------- road scene ---------- */
 const cv=$('#cv'),ctx=cv.getContext('2d');
@@ -691,7 +888,7 @@ function draw(){
 }
 function target(){return G.mode==='paused'?3:G.mode==='trial'?LV[G.level].speed:G.mode==='lock'?LV[G.level].speed*.6:G.mode==='fb'?3:8}
 function update(now,dt){
-  if(G.mode==='idle'||G.mode==='res'||G.mode==='data'){G.signZ-=speedNow*dt*1.1;if(!(G.signZ>2.2)){G.signZ=70;idleSign=(idleSign+1)%SIGNS.length;G.signImg=IMG[idleSign]}}
+  if(['idle','res','data','consent','done'].includes(G.mode)){G.signZ-=speedNow*dt*1.1;if(!(G.signZ>2.2)){G.signZ=70;idleSign=(idleSign+1)%SIGNS.length;G.signImg=IMG[idleSign]}}
   else if(G.mode==='trial'){
     const L=LV[G.level],T=G.trial,e=now-T.tStart;
     if(L.task==='which'){G.signZ=0;if(!T.shown)showOpts()}
@@ -706,7 +903,7 @@ let last=performance.now();
 function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;clock+=dt;
   speedNow+=(target()-speedNow)*Math.min(1,dt*2.5);dist+=speedNow*dt;
   update(performance.now(),dt);if(W>0&&H>0)draw();requestAnimationFrame(frame)}
-renderLevels();renderBadges();requestAnimationFrame(frame);
+applyLang();requestAnimationFrame(frame);
 caps();window.addEventListener('load',caps);
 }
 </script>
