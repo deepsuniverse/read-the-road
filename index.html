@@ -281,7 +281,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <table><thead><tr><th>Sign</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dRows"></tbody></table>
     <h3>Road markings (Read the lines)</h3>
     <table><thead><tr><th>Marking</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dMarks"></tbody></table>
-    <p class="small">Avg. time counts correct answers only. The CSV has one row per answer: player, session, level, trial, sign, options in the order shown, choice, correct, timed out, response time in ms, points, timestamp, device, version, task, design version, language, test round, consent time and the four riding answers. Options and choices are always saved in English, whatever language was shown. In Read the lines (task marking, level 10, eight markings), sign_id and sign_name hold the road marking.</p>
+    <p class="small">Avg. time counts correct answers only. The CSV has one row per answer: player, session, level, trial, sign, options in the order shown, choice, correct, timed out, response time in ms, points, timestamp, device, version, task, design version, language, test round, consent time and the four riding answers. Options and choices are always saved in English, whatever language was shown. In Read the lines (task marking, level 7, eight markings), sign_id and sign_name hold the road marking.</p>
     <div class="row"><button class="btn" id="dDown" hidden>Download CSV</button><button class="btn alt" id="dCopy">Copy CSV</button></div>
     <p class="msg" id="dMsg"></p>
     <textarea id="dText" hidden readonly aria-label="CSV data"></textarea>
@@ -316,7 +316,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.7.1';
+const RED='#d42a2a',K='#111',VERSION='0.7.3';
 /* ---------- language: English and Hindi ---------- */
 const I18N={
 en:{
@@ -427,13 +427,13 @@ const LV_HI={
  1:{name:'संकेत सीखें',desc:'एक बार में एक संकेत, कोई टाइमर नहीं।'},
  2:{name:'सड़क पर',desc:'संकेत आपकी ओर आते हैं। चुनने के लिए छह सेकंड।'},
  3:{name:'भीड़ का समय',desc:'ट्रैफ़िक के साथ तेज़ सवारी। साढ़े तीन सेकंड।'},
- 4:{name:'कौन-सा संकेत?',desc:'सड़क की स्थिति देखें, फिर वह संकेत चुनें जो उसकी चेतावनी देता है।',done:'संकेत पहचान पूरी'},
- 5:{name:'डिज़ाइन टेस्ट',desc:'पाँच संकेत, कुछ नए डिज़ाइन में। हर एक का मतलब चुनें।',done:'डिज़ाइन टेस्ट पूरा'},
- 7:{name:'रात की सवारी',desc:'अंधेरे में लेवल 2। संकेत केवल आपकी हेडलाइट में दिखते हैं।',done:'रात की सवारी पूरी'},
- 8:{name:'मानसून की बारिश',desc:'तेज़ बारिश में लेवल 2। गीली सड़क, कम दिखाई देता है।',done:'बारिश की सवारी पूरी'},
- 9:{name:'सर्दियों का कोहरा',desc:'घने कोहरे में लेवल 2। संकेत देर से दिखते हैं।',done:'कोहरे की सवारी पूरी'},
- 10:{name:'लाइनें पढ़ें',desc:'सड़क की मार्किंग: ओवरटेक, लेन और चौराहे। चुनने के लिए आठ सेकंड।',done:'लाइनें पढ़ना पूरा'},
- 6:{name:'स्मार्ट दोहराई',desc:'जो संकेत आपको सबसे कठिन लगते हैं, वे ज़्यादा बार आते हैं।',done:'दोहराई पूरी'}
+ 8:{name:'कौन-सा संकेत?',desc:'सड़क की स्थिति देखें, फिर वह संकेत चुनें जो उसकी चेतावनी देता है।',done:'संकेत पहचान पूरी'},
+ 99:{name:'डिज़ाइन टेस्ट',desc:'पाँच संकेत, कुछ नए डिज़ाइन में। हर एक का मतलब चुनें।',done:'डिज़ाइन टेस्ट पूरा'},
+ 4:{name:'रात की सवारी',desc:'अंधेरे में लेवल 2। संकेत केवल आपकी हेडलाइट में दिखते हैं।',done:'रात की सवारी पूरी'},
+ 5:{name:'मानसून की बारिश',desc:'तेज़ बारिश में लेवल 2। गीली सड़क, कम दिखाई देता है।',done:'बारिश की सवारी पूरी'},
+ 6:{name:'सर्दियों का कोहरा',desc:'घने कोहरे में लेवल 2। संकेत देर से दिखते हैं।',done:'कोहरे की सवारी पूरी'},
+ 7:{name:'लाइनें पढ़ें',desc:'सड़क की मार्किंग: ओवरटेक, लेन और चौराहे। चुनने के लिए आठ सेकंड।',done:'लाइनें पढ़ना पूरा'},
+ 9:{name:'स्मार्ट दोहराई',desc:'जो संकेत आपको सबसे कठिन लगते हैं, वे ज़्यादा बार आते हैं।',done:'दोहराई पूरी'}
 };
 const BADGE_HI={
  first_ride:{name:'पहली सवारी',desc:'कोई भी लेवल पूरा करें।'},
@@ -683,14 +683,14 @@ const LV=[
  {n:1,group:'main',task:'action',name:'Learn the signs',desc:'One sign at a time, no timer.',speed:4,mode:'static',limit:0},
  {n:2,group:'main',task:'action',name:'On the road',desc:'Signs come towards you. Six seconds to choose.',speed:12,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
  {n:3,group:'main',task:'action',name:'Rush hour',desc:'Faster ride with traffic. Three and a half seconds.',speed:18,mode:'approach',zStart:55,zReady:15,zEnd:2.8,approachMs:900,limit:3500,traffic:true},
- {n:4,group:'extra',task:'which',name:'Which sign is it?',done:'Sign spotting done',desc:'Watch a road situation, then pick the sign that warns you about it.',speed:4,mode:'static',limit:0},
- {n:5,group:'extra',task:'design',name:'Design test',done:'Design test done',desc:'Five signs, some in a new design. Pick what each one means.',speed:4,mode:'static',limit:0},
- {n:6,group:'extra',task:'review',name:'Smart review',done:'Review done',desc:'The signs you find hardest come back more often.',speed:4,mode:'static',limit:0},
+ {n:8,group:'extra',task:'which',name:'Which sign is it?',done:'Sign spotting done',desc:'Watch a road situation, then pick the sign that warns you about it.',speed:4,mode:'static',limit:0},
+ {n:99,group:'extra',task:'design',name:'Design test',done:'Design test done',desc:'Five signs, some in a new design. Pick what each one means.',speed:4,mode:'static',limit:0},
+ {n:9,group:'extra',task:'review',name:'Smart review',done:'Review done',desc:'The signs you find hardest come back more often.',speed:4,mode:'static',limit:0},
  {n:0,group:'study',task:'test',name:'Sign test',desc:'For the study. Ten signs, no hints and no scores.',speed:4,mode:'static',limit:0},
- {n:7,group:'cond',task:'action',cond:'night',name:'Night ride',done:'Night ride done',desc:'Level 2 after dark. Signs show up only in your headlight.',speed:11,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
- {n:8,group:'cond',task:'action',cond:'rain',name:'Monsoon rain',done:'Monsoon ride done',desc:'Level 2 in heavy rain. Wet road, poor visibility.',speed:11,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
- {n:9,group:'cond',task:'action',cond:'fog',name:'Winter fog',done:'Fog ride done',desc:'Level 2 in thick fog. Signs appear late.',speed:10,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
- {n:10,group:'marks',task:'marking',name:'Read the lines',done:'Read the lines done',desc:'Road markings: overtaking, lanes and junctions. Eight seconds to choose.',speed:11,mode:'approach',zStart:30,zReady:3.6,zEnd:2.4,approachMs:1800,limit:8000}
+ {n:4,group:'cond',task:'action',cond:'night',name:'Night ride',done:'Night ride done',desc:'Level 2 after dark. Signs show up only in your headlight.',speed:11,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
+ {n:5,group:'cond',task:'action',cond:'rain',name:'Monsoon rain',done:'Monsoon ride done',desc:'Level 2 in heavy rain. Wet road, poor visibility.',speed:11,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
+ {n:6,group:'cond',task:'action',cond:'fog',name:'Winter fog',done:'Fog ride done',desc:'Level 2 in thick fog. Signs appear late.',speed:10,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
+ {n:7,group:'marks',task:'marking',name:'Read the lines',done:'Read the lines done',desc:'Road markings: overtaking, lanes and junctions. Eight seconds to choose.',speed:11,mode:'approach',zStart:30,zReady:3.6,zEnd:2.4,approachMs:1800,limit:8000}
 ];
 const TEST_IDX=LV.findIndex(L=>L.task==='test');
 const LVBYN=Object.fromEntries(LV.map(L=>[L.n,L]));
@@ -778,7 +778,7 @@ function statsFor(pid){
 const earned=pid=>{const S=statsFor(pid);return new Set(BADGES.filter(b=>b.test(S)).map(b=>b.id))};
 /* stars per stop: best complete round (10 answers) since the last reset; Sign test excluded */
 function starsFor(pid,n){const N=LVBYN[n]&&LVBYN[n].task==='marking'?MARKS.length:10;let best=-1;for(const x of statsFor(pid).list)if(x.level===n&&x.n>=N)best=Math.max(best,x.ok);return best>=N?3:best>=Math.ceil(N*.8)?2:best>=Math.ceil(N*.5)?1:0}
-const COND_CHAIN={7:2,8:7,9:8};
+const COND_CHAIN={4:2,5:4,6:5};
 function unlockedL(L,pid){const need=COND_CHAIN[L.n];return !need||starsFor(pid,need)>=1}
 const unlockSet=pid=>new Set(LV.filter(L=>COND_CHAIN[L.n]&&unlockedL(L,pid)).map(L=>L.n));
 const RIDE_COLORS=[['red','#c8312b',0],['blue','#2f62c9',0],['black','#2a2c31',0],['white','#e6e9ec',0],['yellow','#eeb02a',0],['chrome','#b4bec9',3],['gold','#d4a537',6]];
@@ -973,7 +973,7 @@ function dataPanel(){
   G.mode='data';hud(false);
   const ses=new Set(ALL.map(r=>r.session)).size;
   $('#dCount').textContent=`${ALL.length} answer${ALL.length===1?'':'s'} from ${ses} session${ses===1?'':'s'} saved in this browser.`+(storeOK?'':' Saving is blocked here, so data lasts only until this page closes.');
-  $('#dModes').innerHTML=[LV[TEST_IDX],...LV.filter(L=>L.task!=='test'&&L.task!=='design')].map(L=>{const rs=ALL.filter(r=>Number(r.level)===L.n);return `<tr><td>${L.n}. ${esc(L.name)}</td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
+  $('#dModes').innerHTML=[LV[TEST_IDX],...LV.filter(L=>L.task!=='test'&&L.task!=='design').sort((a,b)=>a.n-b.n)].map(L=>{const rs=ALL.filter(r=>Number(r.level)===L.n);return `<tr><td>${L.n}. ${esc(L.name)}</td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
   const dcell=rs=>rs.length?`${pct(rs.filter(isOk).length,rs.length)}<br>${okTime(rs)||'-'}<br><span class="tag">n = ${rs.length}</span>`:'';
   $('#dRows').innerHTML=SIGNS.map(s=>{const rs=ALL.filter(r=>r.sign_id===s.id);return `<tr><td><span class="sg">${signSVG(s)}${esc(s.name)}</span></td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
   $('#dMarks').innerHTML=MARKS.map(m=>{const rs=ALL.filter(r=>r.sign_id===m.id);return `<tr><td><span class="sg">${mkIcon(m)}${esc(m.name)}</span></td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
@@ -1330,13 +1330,75 @@ function markObjs(M,obj,n){
   if(M.mk==='stop'&&Z>1.5){obj.push({z:Z+4.6,d:()=>signalPost(Z+4.6,0,n)});const u=((clock*.55)%6)-3,u2=3-((clock*.42+1.7)%6);obj.push({z:Z+7.4,d:()=>sideCar(u2,Z+7.4,'#e0a530')});obj.push({z:Z+11,d:()=>sideCar(u,Z+11,'#3d6fd1')})}
   if(M.mk==='box'&&Z>1.5){obj.push({z:Z-.4,d:()=>signalPost(Z-.4,2,n)});for(const d of [10.5,16])obj.push({z:Z+d,d:()=>vehicle(Z+d,-.52,false,n)})}
 }
+/* ---------- night sky, rain and fog: textures are drawn once and cached, then moved each frame ---------- */
+const WX={},uh=i=>hsh(i)>>>0;
+function cached(key,w,h,paint){const k=Math.round(w)+'x'+Math.round(h)+'@'+dpr;if(WX[key]&&WX[key].k===k)return WX[key].c;
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w*dpr));c.height=Math.max(1,Math.ceil(h*dpr));const g=c.getContext('2d');g.scale(dpr,dpr);paint(g,w,h);WX[key]={k,c};return c}
+function nightSky(full){
+  const st=cached('stars',W,hy,(g,w,h)=>{const r=rng(7919);
+    const mb=g.createLinearGradient(w*.1,0,w*.9,h);mb.addColorStop(0,'rgba(160,170,230,0)');mb.addColorStop(.48,'rgba(170,175,230,.07)');mb.addColorStop(.56,'rgba(190,185,230,.09)');mb.addColorStop(1,'rgba(160,170,230,0)');g.fillStyle=mb;g.fillRect(0,0,w,h);
+    const n=Math.round(w*h/240);
+    for(let i=0;i<n;i++){const x=r()*w,y=Math.pow(r(),1.3)*h*.97,big=r()<.06,rad=big?.75+r()*.6:.28+r()*.42,a=(big?.9:.3+r()*.55)*(1-.6*y/h),t=r(),col=t<.14?'190,210,255':t<.24?'255,228,196':'255,255,255';
+      if(big){const gl=g.createRadialGradient(x,y,0,x,y,rad*4.5);gl.addColorStop(0,`rgba(${col},${a*.45})`);gl.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gl;g.fillRect(x-rad*5,y-rad*5,rad*10,rad*10)}
+      g.fillStyle=`rgba(${col},${a})`;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}});
+  ctx.drawImage(st,0,0,W,hy);
+  const r=rng(31);for(let i=0;i<16;i++){const x=r()*W,y=Math.pow(r(),1.4)*hy*.85,ph=r()*6.28,sp=1.4+r()*2.6,a=.25+.6*(.5+.5*Math.sin(clock*sp+ph));ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.beginPath();ctx.arc(x,y,.8,0,7);ctx.fill()}
+  const mr=Math.max(6,H*.034),mx=W*.79,my=hy*.3;
+  const gl=ctx.createRadialGradient(mx,my,mr*.9,mx,my,mr*5.5);gl.addColorStop(0,'rgba(215,222,255,.2)');gl.addColorStop(1,'rgba(215,222,255,0)');ctx.fillStyle=gl;ctx.fillRect(mx-mr*6,my-mr*6,mr*12,mr*12);
+  const moon=cached('moon',mr*2+4,mr*2+4,(g,w)=>{const c=w/2,R=mr;g.fillStyle='#efede3';g.beginPath();g.arc(c,c,R,0,7);g.fill();
+    g.fillStyle='rgba(185,182,168,.5)';for(const [dx,dy,rr] of [[-.35,-.15,.24],[.1,.35,.15],[-.1,-.45,.11],[-.45,.3,.1]]){g.beginPath();g.arc(c+dx*R,c+dy*R,rr*R,0,7);g.fill()}
+    g.globalCompositeOperation='destination-out';g.beginPath();g.arc(c+R*.62,c-R*.18,R*1.02,0,7);g.fill()});
+  ctx.drawImage(moon,mx-mr-2,my-mr-2,mr*2+4,mr*2+4);
+  if(full){const hg=ctx.createLinearGradient(0,hy-H*.13,0,hy);hg.addColorStop(0,'rgba(255,150,80,0)');hg.addColorStop(1,'rgba(255,150,80,.17)');ctx.fillStyle=hg;ctx.fillRect(0,hy-H*.13,W,H*.13)}
+}
+function headBeam(full){const a=full?.2:.12,y0=yAt(24),g=ctx.createLinearGradient(0,H,0,y0);g.addColorStop(0,`rgba(255,240,200,${a})`);g.addColorStop(.65,`rgba(255,240,200,${a*.45})`);g.addColorStop(1,'rgba(255,240,200,0)');
+  ctx.fillStyle=g;ctx.beginPath();[[-.97,1.1],[.3,1.1],[.03,24],[-.64,24]].forEach(([u,z],i)=>{const [x,y]=gp(u,z);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill()}
+function cloudLayer(key,seed,w,h,col,blobs){return cached(key,w,h,(g)=>{const r=rng(seed);for(let i=0;i<blobs;i++){const x=r()*w,y=h*(.3+r()*.45),rx=w*(.06+r()*.09),ry=h*(.18+r()*.22);
+  for(const ox of [-w,0,w]){const gr=g.createRadialGradient(x+ox,y,0,x+ox,y,rx);gr.addColorStop(0,`rgba(${col},.55)`);gr.addColorStop(.6,`rgba(${col},.28)`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.save();g.translate(x+ox,y);g.scale(1,ry/rx);g.translate(-(x+ox),-y);g.beginPath();g.arc(x+ox,y,rx,0,7);g.fill();g.restore()}}})}
+function rainClouds(){
+  for(const [key,seed,col,yy,hh,sp,bl] of [['cl1',11,'92,99,108',-.05,.75,5,16],['cl2',23,'62,68,77',.25,.65,9,14]]){
+    const tw=W*1.6,th=hy*hh,c=cloudLayer(key,seed,tw,th,col,bl),ox=-((clock*sp)%tw);
+    ctx.drawImage(c,ox,hy*yy,tw,th);ctx.drawImage(c,ox+tw,hy*yy,tw,th)}
+  const mg=ctx.createLinearGradient(0,hy-H*.1,0,hy);mg.addColorStop(0,'rgba(150,158,168,0)');mg.addColorStop(1,'rgba(150,158,168,.45)');ctx.fillStyle=mg;ctx.fillRect(0,hy-H*.1,W,H*.1)
+}
+function wetRoad(){
+  const sh=ctx.createLinearGradient(0,hy,0,hy+span*.6);sh.addColorStop(0,'rgba(178,188,198,.32)');sh.addColorStop(1,'rgba(178,188,198,0)');quad(1,sh);
+  ctx.lineWidth=.8;
+  for(let i=0;i<26;i++){const T=.42+(i%5)*.07,ph=(clock+i*.37)/T,cyc=Math.floor(ph),t=ph-cyc,h1=uh(i*131+cyc*7919),u=((h1%1000)/1000)*1.9-.95,z=1.6+((h1>>>10)%1000)/1000*12,[x,y]=gp(u,z),rx=hw(y)*.035*(.3+t);
+    ctx.strokeStyle=`rgba(222,230,238,${.55*(1-t)})`;ctx.beginPath();ctx.ellipse(x,y,rx,rx*.28,0,0,7);ctx.stroke()}
+}
+function rainFront(){
+  for(const [cnt,len,a,lw,sp] of [[90,7,.2,.7,1.3],[60,14,.3,1,1.75],[22,28,.4,1.5,2.5]]){ctx.strokeStyle=`rgba(222,230,240,${a})`;ctx.lineWidth=lw;ctx.beginPath();
+    for(let i=0;i<cnt;i++){const h1=uh(i*7+len*1000),x0=(h1%1000)/1000*(W+60),y0=((h1>>>10)%1000)/1000*(H+len),y=(y0+clock*H*sp)%(H+len)-len,x=((x0-clock*W*.12*sp)%(W+60)+(W+60))%(W+60)-30;ctx.moveTo(x,y);ctx.lineTo(x-len*.22,y+len)}ctx.stroke()}
+  for(let i=0;i<13;i++){const h1=uh(i*977+3),r=2.4+(h1%70)/10,sl=(h1>>>7)%3===0?.05+((h1>>>9)%10)/100:0,x=((h1>>>3)%1000)/1000*W,y0=((h1>>>13)%1000)/1000*H*.85,y=sl?(y0+clock*H*sl)%(H*1.05)-r:y0;
+    if(sl){ctx.strokeStyle='rgba(235,242,250,.13)';ctx.lineWidth=r*.55;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x,y-r-H*.07);ctx.stroke();ctx.lineCap='butt'}
+    ctx.fillStyle='rgba(235,242,250,.12)';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(40,52,64,.3)';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(x,y,r,.15*Math.PI,1.05*Math.PI);ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.arc(x-r*.35,y-r*.35,r*.22,0,7);ctx.fill()}
+  ctx.fillStyle='rgba(190,200,212,.1)';ctx.fillRect(0,0,W,H)
+}
+let FOGT=null;
+function fogTex(){if(FOGT)return FOGT;const w=256,h=96,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),r=rng(4242);
+  const mk=(gx,gy)=>{const a=[];for(let j=0;j<=gy;j++){a.push([]);for(let i=0;i<gx;i++)a[j].push(r())}return a};
+  const sm=t=>t*t*(3-2*t),G1=mk(6,3),G2=mk(14,6);
+  const vn=(gr,gx,gy,x,y)=>{const fx=x/w*gx,fy=y/h*gy,i0=Math.floor(fx),j0=Math.min(gy-1,Math.floor(fy)),tx=sm(fx-i0),ty=sm(fy-j0),a=gr[j0][i0%gx],b=gr[j0][(i0+1)%gx],c2=gr[j0+1][i0%gx],d=gr[j0+1][(i0+1)%gx];return (a*(1-tx)+b*tx)*(1-ty)+(c2*(1-tx)+d*tx)*ty};
+  for(let y=0;y<h;y++){const prof=Math.pow(Math.sin(Math.PI*y/h),.9);for(let x=0;x<w;x++){const v=.65*vn(G1,6,3,x,y)+.35*vn(G2,14,6,x,y),al=Math.max(0,Math.min(1,(v-.3)*1.9))*prof,p=(y*w+x)*4;im.data[p]=236;im.data[p+1]=239;im.data[p+2]=241;im.data[p+3]=Math.round(al*255)}}
+  g.putImageData(im,0,0);FOGT=c;return c}
+function fogSun(){const x=W*.7,y=hy*.45,R=H*.2,g=ctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(255,255,248,.6)');g.addColorStop(.18,'rgba(255,255,248,.35)');g.addColorStop(1,'rgba(255,255,248,0)');ctx.fillStyle=g;ctx.fillRect(x-R,y-R,R*2,R*2);
+  ctx.fillStyle='rgba(255,255,250,.55)';ctx.beginPath();ctx.arc(x,y,H*.033,0,7);ctx.fill()}
+function fogBanks(){const t=fogTex();
+  for(const [y0,hh,a,sp,sc] of [[hy-H*.1,span*.42,.75,5,1.9],[hy+span*.1,span*.42,.42,9,1.5],[hy+span*.42,span*.5,.15,14,1.3]]){
+    const tw=W*sc,ox=-((clock*sp)%tw);ctx.globalAlpha=a;ctx.drawImage(t,ox,y0,tw,hh);ctx.drawImage(t,ox+tw,y0,tw,hh)}
+  ctx.globalAlpha=1;ctx.fillStyle='rgba(226,230,233,.14)';ctx.fillRect(0,0,W,H)
+}
 function draw(){
   const cond=sceneCond(),n=cond==='night'||(cond==='theme'&&isDark()),P=cond==='night'?NIGHT:cond==='rain'?RAIN:cond==='fog'?FOG:n?NIGHT:DAY,HZ=HAZE[cond]||null;ctx.setTransform(dpr,0,0,dpr,0,0);
   hy=H*.42;span=H-hy;f=span*2;
   const g=ctx.createLinearGradient(0,0,0,hy);g.addColorStop(0,P.sky0);g.addColorStop(1,P.sky1);ctx.fillStyle=g;ctx.fillRect(0,0,W,hy+1);
-  if(n){ctx.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<26;i++)ctx.fillRect((i*97%100)/100*W,(i*53%100)/100*hy*.8,1.3,1.3)}
-  else if(cond==='rain'){ctx.fillStyle='rgba(70,78,88,.35)';for(let i=0;i<5;i++){ctx.beginPath();ctx.ellipse(((i*173+clock*6)%(W+160))-80,hy*(.18+.12*(i%3)),W*.22,hy*.09,0,0,7);ctx.fill()}}
-  else if(cond!=='fog'){ctx.fillStyle='rgba(255,247,214,.95)';ctx.beginPath();ctx.arc(W*.8,hy*.36,H*.05,0,7);ctx.fill()}
+  if(n)nightSky(cond==='night');
+  else if(cond==='rain')rainClouds();
+  else if(cond==='fog')fogSun();
+  else{ctx.fillStyle='rgba(255,247,214,.95)';ctx.beginPath();ctx.arc(W*.8,hy*.36,H*.05,0,7);ctx.fill()}
   ctx.fillStyle=P.hill;ctx.beginPath();ctx.moveTo(0,hy);for(let i=0;i<=24;i++)ctx.lineTo(i/24*W,hy-H*(.035+.025*Math.sin(i*.9+1.3)+.012*Math.sin(i*2.3)));ctx.lineTo(W,hy);ctx.fill();
   ctx.fillStyle=P.ground;ctx.fillRect(0,hy,W,span);
   quad(1.22,P.shoulder);quad(1,P.road);edge(-1,P.line);edge(1,P.line);
@@ -1344,6 +1406,8 @@ function draw(){
   const MK=curMark();
   if(MK)markGround(MK,P);else{ctx.fillStyle=P.line;const off=dist%9;
   for(let k=0;k<16;k++){const z1=k*9+9-off;if(z1<1.3)continue;const z2=z1+3.2,y1=yAt(z1),y2=yAt(z2),w1=hw(y1)*.022,w2=hw(y2)*.022;ctx.beginPath();ctx.moveTo(cx(y1)-w1,y1);ctx.lineTo(cx(y1)+w1,y1);ctx.lineTo(cx(y2)+w2,y2);ctx.lineTo(cx(y2)-w2,y2);ctx.fill()}}
+  if(cond==='rain')wetRoad();
+  if(n)headBeam(cond==='night');
   const obj=[];
   const b12=Math.floor(dist/12),b17=Math.floor(dist/17),b7=Math.floor(dist/7);
   for(let k=0;k<11;k++){const z=k*12+14-dist%12,id=k+b12;if(hsh(id+77)%7===0)continue;obj.push({z,d:()=>tree(z,id,1,n)})}
@@ -1355,9 +1419,8 @@ function draw(){
   else if(G.signZ>1.5){const z=G.signZ,im=G.signImg;obj.push({z,d:()=>drawSign(z,im,n)})}
   obj.sort((a,b)=>b.z-a.z).forEach(o=>{ctx.globalAlpha=HZ?1-HZ.f(o.z):1;o.d()});ctx.globalAlpha=1;
   if(n){const r=ctx.createRadialGradient(W*.52,H,0,W*.52,H,H*.8),a=cond==='night'?.3:.22;r.addColorStop(0,`rgba(255,238,190,${a})`);r.addColorStop(1,'rgba(255,238,190,0)');ctx.fillStyle=r;ctx.fillRect(0,hy,W,span)}
-  if(cond==='rain'){ctx.strokeStyle='rgba(215,225,235,.55)';ctx.lineWidth=1.1;ctx.beginPath();for(let i=0;i<120;i++){const sp=1+(i%4)*.25,x=((i*97.3)%W+W-((clock*40*sp)%W))%W,y=((i*53.7)%(H+30)+clock*H*1.6*sp)%(H+30)-30;ctx.moveTo(x,y);ctx.lineTo(x-3,y+15)}ctx.stroke();
-    ctx.fillStyle='rgba(200,210,220,.12)';ctx.fillRect(0,0,W,H)}
-  if(cond==='fog'){ctx.fillStyle='rgba(226,230,233,.18)';ctx.fillRect(0,0,W,H)}
+  if(cond==='rain')rainFront();
+  if(cond==='fog')fogBanks();
   bars(P,speedNow,n);
 }
 function target(){return G.mode==='paused'||G.mode==='conseq'?3:G.mode==='trial'?LV[G.level].speed:G.mode==='lock'?LV[G.level].speed*.6:G.mode==='fb'?3:8}
