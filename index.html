@@ -277,11 +277,11 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <div class="row" id="dSendRow" hidden><button class="btn alt" id="dSend">Send waiting answers now</button></div>
     <h3>By mode</h3>
     <table><thead><tr><th>Mode</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dModes"></tbody></table>
-    <h3>Design test: official vs redesign</h3>
-    <table><thead><tr><th>Sign</th><th class="num">Official</th><th class="num">Redesign</th></tr></thead><tbody id="dDesign"></tbody></table>
     <h3>By sign, all modes</h3>
     <table><thead><tr><th>Sign</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dRows"></tbody></table>
-    <p class="small">Avg. time counts correct answers only. Design cells show % correct, avg. time and number of answers. The CSV has one row per answer: player, session, level, trial, sign, options in the order shown, choice, correct, timed out, response time in ms, points, timestamp, device, version, task, design version, language, test round, consent time and the four riding answers. Options and choices are always saved in English, whatever language was shown.</p>
+    <h3>Road markings (Read the lines)</h3>
+    <table><thead><tr><th>Marking</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dMarks"></tbody></table>
+    <p class="small">Avg. time counts correct answers only. The CSV has one row per answer: player, session, level, trial, sign, options in the order shown, choice, correct, timed out, response time in ms, points, timestamp, device, version, task, design version, language, test round, consent time and the four riding answers. Options and choices are always saved in English, whatever language was shown. In Read the lines (task marking, level 10, eight markings), sign_id and sign_name hold the road marking.</p>
     <div class="row"><button class="btn" id="dDown" hidden>Download CSV</button><button class="btn alt" id="dCopy">Copy CSV</button></div>
     <p class="msg" id="dMsg"></p>
     <textarea id="dText" hidden readonly aria-label="CSV data"></textarea>
@@ -316,7 +316,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.6.0';
+const RED='#d42a2a',K='#111',VERSION='0.7.1';
 /* ---------- language: English and Hindi ---------- */
 const I18N={
 en:{
@@ -324,21 +324,21 @@ en:{
  h1:'Spot the sign. Make the right move.',
  lead:'Ten Indian road signs, seen from your two-wheeler. Pick what you should do, as fast as you can. A short clip explains each sign after you answer.',
  pidLabel:'Player code',pidNote:'(from the researcher, optional)',pidPh:'For example R014',
- grpStudy:'For the study',grpMain:'Game levels',grpExtra:'Extra modes',best:'Best {n}',
+ grpStudy:'For the study',grpMain:'Game levels',grpExtra:'Extra modes',grpMarks:'Road markings',best:'Best {n}',
  startLevel:'Start level {n}',startTest:'Start the sign test',startMode:'Start: {name}',
  badgesH:'Your badges',legend:'Red with a green tick means earned. Grey means not earned yet. Tap any badge to read about it.',
  bdTap:'Tap a badge to see how to earn it.',bdTapNew:"Tap a badge to see what it's for.",earnedTag:' (earned)',notEarnedTag:' (not earned yet)',notEarnedAria:', not earned yet',
  sumTyped:'{got} of {total} earned for player {pid}.',sumAnon:'{got} of {total} earned.',
  playedDays:'Played on {d} days.',playedDay:'Played on 1 day.',notPlayed:'Not played yet.',anonNote:'No player code entered, so this device is saved as {pid}.',
- smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022. The Design test uses draft redesigns.',
- smallSync:'Research prototype. Answers and response times are saved in this browser and sent to the researcher\'s Google Sheet, under the player code, with no names. Signs follow IRC:67-2022. The Design test uses draft redesigns.',
+ smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022.',
+ smallSync:'Research prototype. Answers and response times are saved in this browser and sent to the researcher\'s Google Sheet, under the player code, with no names. Signs follow IRC:67-2022.',
  cSync:'Your answers are sent to the researcher\'s Google Sheet for this study, with your player code or a random ID. Your name is never sent.',
  researcherLink:'Researcher data',
  qWhat:'What should you do?',qWhich:'Which sign warns you about this?',lvLabel:'Level {n}: {name}',watch:'Watch the road...',paused:'Paused',
- hudSign:'Sign {i}/{N}',hudScore:'Score {s}',hudStreak:'Streak {k} · x2',signOption:'Sign option {n}',
+ hudSign:'Sign {i}/{N}',hudQ:'Q {i}/{N}',hudScore:'Score {s}',hudStreak:'Streak {k} · x2',signOption:'Sign option {n}',
  correctPts:'Correct, +{p}',timeUp:"Time's up",notQuite:'Not quite',took:'You took {t}.',ranOut:'You ran out of time on this one.',
- tipPrefix:'Rider tip: ',nextSign:'Next sign',seeResults:'See results',draftRef:'Draft redesign. Official version: {ref}',sec:'{v} s',
- lvDone:'Level {n} done',statScore:'Score',statCorrect:'Correct',statAvg:'Avg. time',thSign:'Sign',thResult:'Result',thTime:'Time',
+ tipPrefix:'Rider tip: ',nextSign:'Next sign',nextQ:'Next question',seeResults:'See results',draftRef:'Draft redesign. Official version: {ref}',sec:'{v} s',
+ lvDone:'Level {n} done',statScore:'Score',statCorrect:'Correct',statAvg:'Avg. time',thSign:'Sign',thMark:'Marking',thResult:'Result',thTime:'Time',
  resCorrect:'Correct',resWrong:'Wrong',resTimeUp:'Time up',tagRedesign:'Redesign',tagOfficial:'Official',newBadge:'New badge',newBadges:'New badges',
  nextLevel:'Next level',playAgain:'Play again',backStart:'Back to start',
  shTitle:'Restart or reset',shLevel:'Restart this level',shTest:'Restart this test',shHome:'Back to start screen',shReset:'Reset my badges, album and best scores',
@@ -355,7 +355,7 @@ en:{
  whatTitle:'What could happen',tapContinue:'Tap to continue',
  grpCond:'Ride conditions',locked:'Locked',unlockHint:'Get 5 or more right in {name} to unlock.',newUnlock:'New ride unlocked',
  journeyH:'Your journey',journeyLead:'Earn up to three stars at each stop: 5 right for one, 8 for two, all 10 for three. Tap a stop to pick it.',
- stop1:'Campus',stop2:'Phagwara town',stop3:'GT Road',stop4:'Night ride',stop5:'Monsoon',stop6:'Winter fog',starsAria:'{n} of 3 stars',
+ stop1:'Campus',stop2:'Phagwara town',stop3:'GT Road',stop4:'Night ride',stop5:'Monsoon',stop6:'Winter fog',stop7:'City junction',starsAria:'{n} of 3 stars',
  rideH:'Your ride',scooter:'Scooter',motorcycle:'Motorcycle',rideNote:'Chrome unlocks with 3 badges and gold with 6.',colLocked:'{c}, needs {n} badges',
  c_red:'Red',c_blue:'Blue',c_black:'Black',c_white:'White',c_yellow:'Yellow',c_chrome:'Chrome',c_gold:'Gold'
 },
@@ -364,21 +364,21 @@ hi:{
  h1:'संकेत पहचानें। सही कदम उठाएँ।',
  lead:'अपने दोपहिया से दिखने वाले दस भारतीय सड़क संकेत। जितनी जल्दी हो सके, चुनें कि आपको क्या करना चाहिए। हर जवाब के बाद एक छोटी क्लिप संकेत का मतलब समझाती है।',
  pidLabel:'प्लेयर कोड',pidNote:'(शोधकर्ता से, वैकल्पिक)',pidPh:'जैसे R014',
- grpStudy:'अध्ययन के लिए',grpMain:'खेल के लेवल',grpExtra:'अतिरिक्त मोड',best:'सर्वश्रेष्ठ {n}',
+ grpStudy:'अध्ययन के लिए',grpMain:'खेल के लेवल',grpExtra:'अतिरिक्त मोड',grpMarks:'सड़क की मार्किंग',best:'सर्वश्रेष्ठ {n}',
  startLevel:'लेवल {n} शुरू करें',startTest:'संकेत टेस्ट शुरू करें',startMode:'शुरू करें: {name}',
  badgesH:'आपके बैज',legend:'हरे टिक वाला लाल बैज मतलब मिल गया। ग्रे मतलब अभी नहीं मिला। किसी भी बैज पर टैप करके उसके बारे में पढ़ें।',
  bdTap:'बैज पर टैप करके देखें कि उसे कैसे पाएँ।',bdTapNew:'बैज पर टैप करके देखें कि यह किस लिए है।',earnedTag:' (मिल गया)',notEarnedTag:' (अभी नहीं मिला)',notEarnedAria:', अभी नहीं मिला',
  sumTyped:'प्लेयर {pid} को {total} में से {got} बैज मिले।',sumAnon:'{total} में से {got} बैज मिले।',
  playedDays:'{d} दिन खेला।',playedDay:'1 दिन खेला।',notPlayed:'अभी तक नहीं खेला।',anonNote:'कोई प्लेयर कोड नहीं डाला गया, इसलिए यह डिवाइस {pid} के नाम से सेव है।',
- smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं। डिज़ाइन टेस्ट में ड्राफ़्ट नए डिज़ाइन हैं।',
- smallSync:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय इसी ब्राउज़र में सेव होते हैं और शोधकर्ता की Google शीट में भेजे जाते हैं, प्लेयर कोड के साथ, बिना नाम के। संकेत IRC:67-2022 के अनुसार हैं। डिज़ाइन टेस्ट में ड्राफ़्ट नए डिज़ाइन हैं।',
+ smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं।',
+ smallSync:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय इसी ब्राउज़र में सेव होते हैं और शोधकर्ता की Google शीट में भेजे जाते हैं, प्लेयर कोड के साथ, बिना नाम के। संकेत IRC:67-2022 के अनुसार हैं।',
  cSync:'आपके जवाब इस अध्ययन के लिए शोधकर्ता की Google शीट में भेजे जाते हैं, आपके प्लेयर कोड या एक रैंडम आईडी के साथ। आपका नाम कभी नहीं भेजा जाता।',
  researcherLink:'शोधकर्ता डेटा',
  qWhat:'आपको क्या करना चाहिए?',qWhich:'कौन-सा संकेत इसकी चेतावनी देता है?',lvLabel:'लेवल {n}: {name}',watch:'सड़क पर नज़र रखें...',paused:'रुका हुआ',
- hudSign:'संकेत {i}/{N}',hudScore:'स्कोर {s}',hudStreak:'लगातार {k} · x2',signOption:'संकेत विकल्प {n}',
+ hudSign:'संकेत {i}/{N}',hudQ:'सवाल {i}/{N}',hudScore:'स्कोर {s}',hudStreak:'लगातार {k} · x2',signOption:'संकेत विकल्प {n}',
  correctPts:'सही, +{p}',timeUp:'समय खत्म',notQuite:'सही नहीं',took:'आपने {t} लिए।',ranOut:'इस बार समय खत्म हो गया।',
- tipPrefix:'राइडर के लिए सुझाव: ',nextSign:'अगला संकेत',seeResults:'नतीजे देखें',draftRef:'ड्राफ़्ट नया डिज़ाइन। आधिकारिक: {ref}',sec:'{v} सेकंड',
- lvDone:'लेवल {n} पूरा',statScore:'स्कोर',statCorrect:'सही',statAvg:'औसत समय',thSign:'संकेत',thResult:'नतीजा',thTime:'समय',
+ tipPrefix:'राइडर के लिए सुझाव: ',nextSign:'अगला संकेत',nextQ:'अगला सवाल',seeResults:'नतीजे देखें',draftRef:'ड्राफ़्ट नया डिज़ाइन। आधिकारिक: {ref}',sec:'{v} सेकंड',
+ lvDone:'लेवल {n} पूरा',statScore:'स्कोर',statCorrect:'सही',statAvg:'औसत समय',thSign:'संकेत',thMark:'मार्किंग',thResult:'नतीजा',thTime:'समय',
  resCorrect:'सही',resWrong:'गलत',resTimeUp:'समय खत्म',tagRedesign:'नया डिज़ाइन',tagOfficial:'आधिकारिक',newBadge:'नया बैज',newBadges:'नए बैज',
  nextLevel:'अगला लेवल',playAgain:'फिर से खेलें',backStart:'शुरुआत पर लौटें',
  shTitle:'फिर से शुरू या रीसेट',shLevel:'यह लेवल फिर से शुरू करें',shTest:'यह टेस्ट फिर से शुरू करें',shHome:'शुरुआती स्क्रीन पर लौटें',shReset:'मेरे बैज, एल्बम और सर्वश्रेष्ठ स्कोर रीसेट करें',
@@ -395,7 +395,7 @@ hi:{
  whatTitle:'क्या हो सकता है',tapContinue:'आगे बढ़ने के लिए टैप करें',
  grpCond:'सवारी की स्थितियाँ',locked:'बंद',unlockHint:'खोलने के लिए {name} में 5 या ज़्यादा सही करें।',newUnlock:'नई सवारी खुली',
  journeyH:'आपका सफ़र',journeyLead:'हर पड़ाव पर तीन तक सितारे पाएँ: 5 सही पर एक, 8 पर दो, सभी 10 पर तीन। चुनने के लिए पड़ाव पर टैप करें।',
- stop1:'कैंपस',stop2:'फगवाड़ा शहर',stop3:'जीटी रोड',stop4:'रात की सवारी',stop5:'मानसून',stop6:'सर्दियों का कोहरा',starsAria:'3 में से {n} सितारे',
+ stop1:'कैंपस',stop2:'फगवाड़ा शहर',stop3:'जीटी रोड',stop4:'रात की सवारी',stop5:'मानसून',stop6:'सर्दियों का कोहरा',stop7:'शहर का चौराहा',starsAria:'3 में से {n} सितारे',
  rideH:'आपकी सवारी',scooter:'स्कूटर',motorcycle:'मोटरसाइकिल',rideNote:'क्रोम 3 बैज पर और गोल्ड 6 बैज पर खुलता है।',colLocked:'{c}, {n} बैज चाहिए',
  c_red:'लाल',c_blue:'नीला',c_black:'काला',c_white:'सफ़ेद',c_yellow:'पीला',c_chrome:'क्रोम',c_gold:'गोल्ड'
 }};
@@ -432,6 +432,7 @@ const LV_HI={
  7:{name:'रात की सवारी',desc:'अंधेरे में लेवल 2। संकेत केवल आपकी हेडलाइट में दिखते हैं।',done:'रात की सवारी पूरी'},
  8:{name:'मानसून की बारिश',desc:'तेज़ बारिश में लेवल 2। गीली सड़क, कम दिखाई देता है।',done:'बारिश की सवारी पूरी'},
  9:{name:'सर्दियों का कोहरा',desc:'घने कोहरे में लेवल 2। संकेत देर से दिखते हैं।',done:'कोहरे की सवारी पूरी'},
+ 10:{name:'लाइनें पढ़ें',desc:'सड़क की मार्किंग: ओवरटेक, लेन और चौराहे। चुनने के लिए आठ सेकंड।',done:'लाइनें पढ़ना पूरा'},
  6:{name:'स्मार्ट दोहराई',desc:'जो संकेत आपको सबसे कठिन लगते हैं, वे ज़्यादा बार आते हैं।',done:'दोहराई पूरी'}
 };
 const BADGE_HI={
@@ -440,9 +441,9 @@ const BADGE_HI={
  quick_hands:{name:'फुर्तीले हाथ',desc:'लेवल 2 या 3 में 8 या ज़्यादा सही करें, औसतन 1.5 सेकंड से कम में।'},
  rush_hero:{name:'भीड़ का हीरो',desc:"'भीड़ का समय' लेवल में 8 या ज़्यादा सही करें।"},
  sign_spotter:{name:'संकेत पहचानकर्ता',desc:"'कौन-सा संकेत?' में 8 या ज़्यादा सही करें।"},
- design_tester:{name:'डिज़ाइन टेस्टर',desc:'डिज़ाइन टेस्ट पूरा करें।'},
  comeback:{name:'वापसी',desc:'स्मार्ट दोहराई में वह संकेत सही करें जो पहले गलत हुआ था।'},
  sign_master:{name:'संकेत उस्ताद',desc:'हर संकेत कम से कम तीन बार सही करें।'},
+ line_reader:{name:'लाइन पारखी',desc:"'लाइनें पढ़ें' में 7 या ज़्यादा सही करें।"},
  daily_rider:{name:'रोज़ का राइडर',desc:'तीन अलग-अलग दिन खेलें।'}
 };
 let LANG=(()=>{try{const v=localStorage.getItem('rtr_lang');return v==='"hi"'?'hi':'en'}catch(e){return 'en'}})();
@@ -461,7 +462,6 @@ const optEN=(s,o)=>o===0?s.right:s.wrong[o-1];
 const SIGNS=[
 {id:'t_junction',name:'T-Intersection, Major Road Ahead',ref:'IRC:67-2022, Fig. 15.18',shape:'tri',
  sym:`<path d="M31.5 52H68.7V66.9H53.8V79.5H46.4V66.9H31.5Z" fill="${K}" fill-rule="evenodd"/>`,
- alt:`<path d="M31.5 52H68.7V66.9H53.8V79.5H46.4V66.9H31.5Z" fill="${K}" fill-rule="evenodd"/><path d="M34 59.5l7-4.6v9.2zM41 58.3h6v2.4h-6zM66.2 59.5l-7-4.6v9.2zM53 58.3h6.2v2.4H53z" fill="#fff"/>`,
  meaning:'Your road ends at a T-junction with a busier main road.',tip:'Slow down, give way to main-road traffic, then turn left or right.',
  situation:'Your road ends at a busier main road. You have to turn left or right.',
  right:'Slow down, give way, then turn left or right',wrong:['Crossroads ahead, go straight','Road narrows ahead','Dead end, turn back'],scene:'tjunc',confuse:['staggered','gap_in_median','ahead_or_right']},
@@ -472,7 +472,6 @@ const SIGNS=[
  right:'Slow down for a very sharp right bend',wrong:['U-turn allowed ahead','Turn right at the next junction','Gentle curve, keep your speed'],scene:'hairpin',confuse:['ahead_or_right','dangerous_dip','staggered']},
 {id:'staggered',name:'Staggered Intersection',ref:'IRC:67-2022, Fig. 15.20',shape:'tri',
  sym:`<path d="M43.6 42.3H58.6V66.3H68.3V73.1H58.6V80.6H43.6V56.6H33.9V49.8H43.6Z" fill="${K}" fill-rule="evenodd"/>`,
- alt:`<path d="M43.6 42.3H58.6V66.3H68.3V73.1H58.6V80.6H43.6V56.6H33.9V49.8H43.6Z" fill="${K}" fill-rule="evenodd"/><path d="M42.6 53.2l-5-2.6v5.2zM59.6 69.7l5-2.6v5.2z" fill="#fff"/>`,
  meaning:'Side roads join from the right and then from the left, a short distance apart.',tip:'Ease off and watch for vehicles pulling out from both sides.',
  situation:'A side road joins from the right, then another from the left a little further on.',
  right:'Watch for side roads joining from both sides',wrong:['Crossroads ahead','Zig-zag road ahead','Your lane ends ahead'],scene:'stagger',confuse:['t_junction','gap_in_median','right_hairpin']},
@@ -483,7 +482,6 @@ const SIGNS=[
  right:'Go straight or turn right only',wrong:['No right turn','One-way road ahead','Keep right of the divider'],scene:'aheadRight',confuse:['t_junction','right_hairpin','width_limit']},
 {id:'restriction_end',name:'Restriction Ends',ref:'IRC:67-2022, Fig. 14.42',shape:'end',
  sym:`<path d="M79.06 15.64A45 45 0 0 1 84.36 20.95L20.95 84.36A45 45 0 0 1 15.64 79.06Z" fill="${K}"/>`,
- alt:`<text x="50" y="50" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" fill="#a0a6ae">30</text><path d="M79.06 15.64A45 45 0 0 1 84.36 20.95L20.95 84.36A45 45 0 0 1 15.64 79.06Z" fill="${K}"/><text x="56" y="82" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13" fill="${K}">END</text>`,
  meaning:'All the limits and bans shown on earlier signs for moving vehicles, such as a speed limit, end here.',tip:'A new speed limit sign should follow within about 100 m. Until then, ride at a safe speed.',
  situation:'The speed limit you were following stops here.',
  right:'All earlier limits and bans end here',wrong:['No entry','No parking','Road closed'],scene:'restrEnd',confuse:['width_limit','sound_horn','gap_in_median']},
@@ -504,13 +502,11 @@ const SIGNS=[
  right:'You must sound your horn here',wrong:['Horn not allowed','Railway crossing ahead','Loudspeakers ahead'],scene:'horn',confuse:['restriction_end','width_limit','right_hairpin']},
 {id:'gap_in_median',name:'Gap in Median',ref:'IRC:67-2022, Fig. 15.32',shape:'tri',
  sym:`<path d="M33.0 82.9C32.8 82.7 32.7 79.5 32.7 64.1L32.7 45.5 33.7 43.9C34.3 42.9 35.0 41.6 35.5 40.8C37.5 37.1 37.5 37.1 37.9 37.5C38.2 37.8 38.2 82.7 37.9 83.0C37.6 83.4 33.3 83.3 33.0 82.9ZM44.6 82.9C44.3 82.7 44.3 81.7 44.4 73.3L44.4 64.0 44.9 63.0C46.2 60.3 47.7 59.3 50.3 59.3C52.2 59.3 53.5 59.9 54.6 61.3C56.1 63.0 56.1 63.0 56.2 73.3C56.2 81.9 56.2 82.5 55.9 82.9C55.6 83.2 55.3 83.2 50.3 83.2C45.6 83.2 44.8 83.2 44.6 82.9ZM62.6 82.8C62.4 82.5 62.2 37.1 62.5 37.1C62.9 37.1 63.7 38.2 64.6 40.1C64.9 40.7 65.4 41.7 65.9 42.4C66.3 43.1 66.9 44.1 67.1 44.6L67.6 45.5 67.7 64.0C67.8 78.7 67.7 82.6 67.5 82.8C67.3 83.1 62.9 83.2 62.6 82.8ZM47.8 51.3C46.4 50.6 45.0 49.0 44.6 47.7C44.4 47.0 44.3 45.0 44.2 36.0L44.1 25.1 44.7 24.0C45.0 23.4 45.6 22.3 46.1 21.5C46.5 20.8 47.1 19.6 47.5 19.0C47.9 18.4 48.2 17.8 48.2 17.6C48.2 17.5 48.8 16.5 49.6 15.3C50.2 14.4 50.7 14.9 52.5 18.4C52.9 19.2 53.9 21.0 54.6 22.3L56.0 24.8 56.0 35.6C56.0 46.9 56.0 47.6 55.3 48.7C53.7 51.4 50.4 52.6 47.8 51.3Z" fill="${K}" fill-rule="evenodd"/>`,
- alt:`<path d="M33.0 82.9C32.8 82.7 32.7 79.5 32.7 64.1L32.7 45.5 33.7 43.9C34.3 42.9 35.0 41.6 35.5 40.8C37.5 37.1 37.5 37.1 37.9 37.5C38.2 37.8 38.2 82.7 37.9 83.0C37.6 83.4 33.3 83.3 33.0 82.9ZM44.6 82.9C44.3 82.7 44.3 81.7 44.4 73.3L44.4 64.0 44.9 63.0C46.2 60.3 47.7 59.3 50.3 59.3C52.2 59.3 53.5 59.9 54.6 61.3C56.1 63.0 56.1 63.0 56.2 73.3C56.2 81.9 56.2 82.5 55.9 82.9C55.6 83.2 55.3 83.2 50.3 83.2C45.6 83.2 44.8 83.2 44.6 82.9ZM62.6 82.8C62.4 82.5 62.2 37.1 62.5 37.1C62.9 37.1 63.7 38.2 64.6 40.1C64.9 40.7 65.4 41.7 65.9 42.4C66.3 43.1 66.9 44.1 67.1 44.6L67.6 45.5 67.7 64.0C67.8 78.7 67.7 82.6 67.5 82.8C67.3 83.1 62.9 83.2 62.6 82.8ZM47.8 51.3C46.4 50.6 45.0 49.0 44.6 47.7C44.4 47.0 44.3 45.0 44.2 36.0L44.1 25.1 44.7 24.0C45.0 23.4 45.6 22.3 46.1 21.5C46.5 20.8 47.1 19.6 47.5 19.0C47.9 18.4 48.2 17.8 48.2 17.6C48.2 17.5 48.8 16.5 49.6 15.3C50.2 14.4 50.7 14.9 52.5 18.4C52.9 19.2 53.9 21.0 54.6 22.3L56.0 24.8 56.0 35.6C56.0 46.9 56.0 47.6 55.3 48.7C53.7 51.4 50.4 52.6 47.8 51.3Z" fill="${K}" fill-rule="evenodd"/><path d="M42 56h16" stroke="${K}" stroke-width="2.2"/><path d="M39.4 56l3.6-2.6v5.2zM60.6 56 57 53.4v5.2z" fill="${K}"/>`,
  meaning:'There is an opening in the road divider ahead.',tip:'Watch for vehicles crossing or turning through the gap.',
  situation:'There is an opening in the divider where vehicles can cross or turn.',
  right:'There is an opening in the divider ahead',wrong:['Road narrows ahead','Two-way traffic ahead','Lane closed ahead'],scene:'median',confuse:['staggered','t_junction','width_limit']},
 {id:'width_limit',name:'Width Limit',ref:'IRC:67-2022, Fig. 14.38',shape:'circ',
  sym:`<path d="M30.4 67.6C29.9 67.2 29.9 66.6 30.2 65.4C31.7 59.4 33.7 56.2 39.1 50.9C45.2 45.0 45.6 44.5 46.4 42.3C46.9 40.8 46.9 40.2 46.4 39.0C45.4 36.3 42.7 35.6 40.9 37.6C39.9 38.6 39.8 38.7 39.5 40.2C39.3 41.0 39.1 41.7 39.0 41.8C38.8 42.1 36.1 41.9 32.9 41.4L30.8 41.1 30.9 39.8C31.0 37.3 32.2 34.3 33.7 32.6C35.9 30.1 38.2 29.3 43.1 29.3C47.8 29.3 50.4 30.2 52.4 32.4C54.4 34.7 55.1 36.6 55.1 40.1C55.1 45.8 53.0 49.2 45.9 55.3C43.9 57.1 42.6 58.5 42.9 58.8C43.0 58.9 45.7 59.0 49.0 59.1C52.4 59.1 55.0 59.3 55.2 59.4C55.5 59.6 55.5 67.3 55.2 67.6C54.8 68.0 30.9 67.9 30.4 67.6ZM59.8 67.6C59.5 67.3 59.5 58.6 59.8 58.3C60.2 57.9 61.9 58.0 62.4 58.4L62.9 58.8 63.7 58.3C64.8 57.7 65.6 57.7 66.7 58.5L67.6 59.1 68.6 58.5C70.2 57.4 71.7 57.8 72.4 59.5C72.8 60.2 72.8 60.8 72.9 63.8C73.0 66.4 72.9 67.4 72.7 67.6C72.5 67.9 70.4 68.0 70.0 67.6C69.9 67.5 69.8 66.5 69.8 64.5C69.8 61.9 69.8 61.6 69.5 61.3C69.0 60.9 68.3 61.0 68.0 61.5C67.9 61.7 67.8 63.1 67.7 64.6C67.6 66.1 67.5 67.5 67.4 67.6C67.2 67.9 65.2 67.9 64.9 67.6C64.8 67.5 64.7 66.5 64.7 64.6C64.7 61.6 64.6 61.0 63.7 61.0C62.9 61.0 62.7 61.6 62.7 64.6C62.7 66.5 62.6 67.5 62.5 67.6C62.2 67.9 60.1 67.9 59.8 67.6ZM84.8 55.4C84.1 54.9 82.6 54.1 81.6 53.5C80.6 52.9 79.0 52.0 78.1 51.5C77.2 51.0 76.5 50.4 76.4 50.3C76.4 50.0 77.0 49.6 78.4 48.8C79.4 48.2 81.7 47.0 83.3 46.0C85.0 45.1 86.4 44.4 86.6 44.4C86.9 44.6 86.9 55.6 86.6 56.0C86.3 56.3 86.4 56.3 84.8 55.4ZM13.8 55.5C13.7 55.2 13.6 50.3 13.7 46.1C13.7 44.7 13.8 44.1 14.0 44.1C14.2 44.0 15.5 44.6 21.0 47.9C23.9 49.5 24.2 49.8 24.1 50.1C24.1 50.3 23.1 50.9 22.0 51.5C20.9 52.1 19.7 52.7 19.4 53.0C18.1 53.8 14.3 55.8 14.1 55.8C14.0 55.8 13.9 55.7 13.8 55.5Z" fill="${K}" fill-rule="evenodd"/>`,
- alt:`<g transform="translate(50 59) scale(.72) translate(-50 -50)"><path d="M30.4 67.6C29.9 67.2 29.9 66.6 30.2 65.4C31.7 59.4 33.7 56.2 39.1 50.9C45.2 45.0 45.6 44.5 46.4 42.3C46.9 40.8 46.9 40.2 46.4 39.0C45.4 36.3 42.7 35.6 40.9 37.6C39.9 38.6 39.8 38.7 39.5 40.2C39.3 41.0 39.1 41.7 39.0 41.8C38.8 42.1 36.1 41.9 32.9 41.4L30.8 41.1 30.9 39.8C31.0 37.3 32.2 34.3 33.7 32.6C35.9 30.1 38.2 29.3 43.1 29.3C47.8 29.3 50.4 30.2 52.4 32.4C54.4 34.7 55.1 36.6 55.1 40.1C55.1 45.8 53.0 49.2 45.9 55.3C43.9 57.1 42.6 58.5 42.9 58.8C43.0 58.9 45.7 59.0 49.0 59.1C52.4 59.1 55.0 59.3 55.2 59.4C55.5 59.6 55.5 67.3 55.2 67.6C54.8 68.0 30.9 67.9 30.4 67.6ZM59.8 67.6C59.5 67.3 59.5 58.6 59.8 58.3C60.2 57.9 61.9 58.0 62.4 58.4L62.9 58.8 63.7 58.3C64.8 57.7 65.6 57.7 66.7 58.5L67.6 59.1 68.6 58.5C70.2 57.4 71.7 57.8 72.4 59.5C72.8 60.2 72.8 60.8 72.9 63.8C73.0 66.4 72.9 67.4 72.7 67.6C72.5 67.9 70.4 68.0 70.0 67.6C69.9 67.5 69.8 66.5 69.8 64.5C69.8 61.9 69.8 61.6 69.5 61.3C69.0 60.9 68.3 61.0 68.0 61.5C67.9 61.7 67.8 63.1 67.7 64.6C67.6 66.1 67.5 67.5 67.4 67.6C67.2 67.9 65.2 67.9 64.9 67.6C64.8 67.5 64.7 66.5 64.7 64.6C64.7 61.6 64.6 61.0 63.7 61.0C62.9 61.0 62.7 61.6 62.7 64.6C62.7 66.5 62.6 67.5 62.5 67.6C62.2 67.9 60.1 67.9 59.8 67.6ZM84.8 55.4C84.1 54.9 82.6 54.1 81.6 53.5C80.6 52.9 79.0 52.0 78.1 51.5C77.2 51.0 76.5 50.4 76.4 50.3C76.4 50.0 77.0 49.6 78.4 48.8C79.4 48.2 81.7 47.0 83.3 46.0C85.0 45.1 86.4 44.4 86.6 44.4C86.9 44.6 86.9 55.6 86.6 56.0C86.3 56.3 86.4 56.3 84.8 55.4ZM13.8 55.5C13.7 55.2 13.6 50.3 13.7 46.1C13.7 44.7 13.8 44.1 14.0 44.1C14.2 44.0 15.5 44.6 21.0 47.9C23.9 49.5 24.2 49.8 24.1 50.1C24.1 50.3 23.1 50.9 22.0 51.5C20.9 52.1 19.7 52.7 19.4 53.0C18.1 53.8 14.3 55.8 14.1 55.8C14.0 55.8 13.9 55.7 13.8 55.5Z" fill="${K}" fill-rule="evenodd"/></g><g fill="${K}"><path d="M38 38V25.5h16.5V38zM55.5 29.5h6l4 5V38h-10z"/><circle cx="43" cy="39.6" r="2.6"/><circle cx="60.5" cy="39.6" r="2.6"/></g>`,
  meaning:'Vehicles wider than the width shown cannot go past this point.',tip:'Your two-wheeler fits, but expect wide vehicles to stop or turn here.',
  situation:'Wide vehicles cannot fit through the gap ahead.',
  right:'Vehicles wider than 2 m cannot pass',wrong:['Road narrows ahead','Height limit 2 m','Keep a 2 m gap'],scene:'width',confuse:['gap_in_median','restriction_end','ahead_or_right']}
@@ -520,6 +516,7 @@ const IDX=Object.fromEntries(SIGNS.map((s,i)=>[s.id,i]));
 const DESIGN=SIGNS.map((s,i)=>s.alt?i:-1).filter(i=>i>=0);
 
 function signSVG(s,forImg,alt){
+  if(s.mk)return mkIcon(s);
   const base=s.shape==='tri'?`<path d="M50 9 93 86H7Z" fill="#fff" stroke="${RED}" stroke-width="9" stroke-linejoin="round"/>`
     :s.shape==='circ'?`<circle cx="50" cy="50" r="42" fill="#fff" stroke="${RED}" stroke-width="9"/>`
     :s.shape==='blue'?`<circle cx="50" cy="50" r="46" fill="#fff" stroke="#9aa0a8" stroke-width=".8"/><circle cx="50" cy="50" r="43.5" fill="#24419a"/>`
@@ -532,6 +529,132 @@ const IMGR=SIGNS.map(s=>s.alt?toImg(signSVG(s,true,true)):null);
 const WHAT_EN={t_junction:'Riding straight on puts you in the path of main-road traffic.',right_hairpin:'Too fast into the hairpin, and the bike runs wide off the road.',staggered:'A car pulls out of the side road right in front of you.',ahead_or_right:'Turning left here takes you into traffic coming the other way.',restriction_end:'Braking hard for no reason, and the vehicle behind nearly hits you.',dangerous_dip:'Hit the dip fast, and the bike bounces and loses balance.',loose_gravel:'Brake hard on loose gravel, and the wheels slide out.',sound_horn:"No horn before the blind bend, and the car coming round can't hear you.",gap_in_median:'A car turning through the gap cuts into your lane.',width_limit:'A wide truck stops suddenly at the narrow gap, right in front of you.'};
 const WHAT_HI={t_junction:'सीधे चलते रहने पर आप मुख्य सड़क के ट्रैफ़िक के रास्ते में आ जाते हैं।',right_hairpin:'हेयरपिन मोड़ पर तेज़ी से जाने पर बाइक सड़क से बाहर निकल जाती है।',staggered:'साइड रोड से एक कार ठीक आपके सामने निकल आती है।',ahead_or_right:'यहाँ बाएँ मुड़ने पर आप सामने से आते ट्रैफ़िक में पहुँच जाते हैं।',restriction_end:'बिना वजह ज़ोर से ब्रेक लगाने पर पीछे वाला वाहन लगभग टकरा जाता है।',dangerous_dip:'गड्ढे में तेज़ी से जाने पर बाइक उछलती है और संतुलन बिगड़ जाता है।',loose_gravel:'ढीली बजरी पर ज़ोर से ब्रेक लगाने पर पहिए फिसल जाते हैं।',sound_horn:'अंधे मोड़ से पहले हॉर्न न बजाने पर सामने से आने वाली कार को पता नहीं चलता।',gap_in_median:'डिवाइडर के खुले रास्ते से मुड़ती कार आपकी लेन में आ जाती है।',width_limit:'संकरी जगह पर एक चौड़ा ट्रक अचानक ठीक आपके सामने रुक जाता है।'};
 SIGNS.forEach(s=>{s.what=WHAT_EN[s.id];if(SIGN_HI[s.id])SIGN_HI[s.id].what=WHAT_HI[s.id]});
+/* ---------- road markings for Level 10 "Read the lines" (checked against IRC:35-2015) ----------
+   mk = how the road is drawn; ahead = vehicle in front; what/cqAt/cqSnd = 'What could happen' scene (only where the usual wrong choice is risky) */
+const MARKS=[
+{id:'mk_broken_centre',name:"Broken centre line",ref:"IRC:35-2015, cl. 3.1.1, Table 4.3",mk:'broken',ahead:'truck',
+ situation:"A slow truck is ahead of you.",
+ right:"Overtake only when the road ahead is clear",wrong:["No overtaking on this stretch","Overtake from the left side","It marks a lane for two-wheelers"],
+ meaning:"A broken line in the centre separates the two directions of traffic. You may cross it to overtake, but only when you can see the road ahead is clear.",
+ tip:"Overtake on the right, and get back into your lane well before any oncoming vehicle."},
+{id:'mk_solid_centre',name:"Solid centre line (no overtaking)",ref:"IRC:35-2015, cl. 4.3.2",mk:'solid',ahead:'truck',
+ situation:"A slow truck is ahead of you.",
+ right:"Stay behind it and don't cross the line",wrong:["Overtake quickly if nothing is coming","Overtake from the left side","Only cars must stay behind, not two-wheelers"],
+ meaning:"A solid centre line marks a no-overtaking stretch, usually on bends, hills and other places where you can't see far ahead. It must not be crossed.",
+ tip:"The rule covers two-wheelers too. Wait until the line turns broken.",
+ what:"You cross the solid line where you can't see far, and an oncoming car appears right in front of you.",cqAt:1.4,cqSnd:'honk'},
+{id:'mk_double_solid',name:"Double solid centre line",ref:"IRC:35-2015, cl. 4.3.2",mk:'double',ahead:'truck',
+ situation:"A slow truck is ahead of you.",
+ right:"Never cross it, stay in your lane",wrong:["Cross it only to overtake","Cross it only to turn right","It marks the edge of the road"],
+ meaning:"Two solid lines in the centre must not be crossed by traffic from either side.",
+ tip:"Turn right only where the lines break, at a junction or a gap in the median.",
+ what:"Crossing the double line puts you head-on with traffic that never expects anyone there.",cqAt:1.4,cqSnd:'honk'},
+{id:'mk_combo_broken',name:"Solid and broken line, broken on your side",ref:"IRC:35-2015, cl. 4.3.5",mk:'comboBroken',ahead:'truck',
+ situation:"A slow truck is ahead of you.",
+ right:"You may overtake if the road ahead is clear",wrong:["No overtaking for you here","Only traffic from the other side may overtake","Overtake from the left side"],
+ meaning:"When a solid line and a broken line run side by side, the line nearer to you decides. The broken line is on your side, so you may cross it to overtake when it is safe.",
+ tip:"Traffic on the other side faces the solid line and may not overtake."},
+{id:'mk_combo_solid',name:"Solid and broken line, solid on your side",ref:"IRC:35-2015, cl. 4.3.5",mk:'comboSolid',ahead:'truck',
+ situation:"A slow truck is ahead of you.",
+ right:"Stay behind, you may not cross",wrong:["You may cross because one line is broken","Overtake if the road ahead is clear","Overtake from the left side"],
+ meaning:"When a solid line and a broken line run side by side, the line nearer to you decides. The solid line is on your side, so you may not overtake.",
+ tip:"The broken line is for traffic coming the other way, which can see further ahead.",
+ what:"You pull out across the solid line, and an oncoming car appears from the stretch you couldn't see.",cqAt:1.4,cqSnd:'honk'},
+{id:'mk_stop_line',name:"Stop line at a signal",ref:"IRC:35-2015, cl. 6.1.3, 11.3.2",mk:'stop',
+ situation:"The signal ahead is red.",
+ right:"Stop behind the solid white line",wrong:["Stop next to the signal pole","Stop on the zebra if there is space","Slow down, and go if no one is crossing"],
+ meaning:"At a signal, the solid white line across your lane is where you must stop. The zebra crossing beyond it belongs to people on foot.",
+ tip:"Stop behind the line even when other riders creep onto the zebra.",
+ what:"Going on red takes you straight into cross traffic that has the green.",cqAt:1.4,cqSnd:'honk'},
+{id:'mk_hatched',name:"Hatched area (diagonal stripes)",ref:"IRC:35-2015, cl. 7.2.1",mk:'hatch',ahead:'queue',
+ situation:"Traffic is slow, and the striped area beside you is empty.",
+ right:"Keep out of it and stay in your lane",wrong:["Use it to get past the slow traffic","It is a parking area for two-wheelers","Ride on it only when turning right"],
+ meaning:"Diagonal or chevron stripes mark an area set aside that traffic should keep out of, often before a traffic island or where lanes split.",
+ tip:"Don't use it to skip a queue. Nobody expects a vehicle there.",
+ what:"The striped area ends at a raised island, and you have to cut back into the queue at the last moment.",cqAt:1.4,cqSnd:'skid'},
+{id:'mk_box_junction',name:"Yellow box junction",ref:"IRC:35-2015, cl. 9.1.11, Fig. 9.2",mk:'box',ahead:'queue',
+ situation:"Your signal is green, but traffic beyond the junction isn't moving.",
+ right:"Wait before the box until your exit is clear",wrong:["Go in, the signal is green","Stop inside the box so you are ready","Only cars must keep out, not two-wheelers"],
+ meaning:"No vehicle may stop inside a yellow box junction. Enter it only when there is room for you to get out on the other side.",
+ tip:"A green signal is not enough. If you would end up stuck in the box, wait.",
+ what:"You get stuck in the box when the signals change, and cross traffic can't get past you.",cqAt:1.5,cqSnd:'honk'}
+];
+Object.assign(SIGN_HI,{
+ mk_broken_centre:{name:"बीच की टूटी लाइन",situation:"आपके आगे एक धीमा ट्रक है।",right:"आगे सड़क साफ़ हो तभी ओवरटेक करें",wrong:["इस हिस्से में ओवरटेक मना है","बाईं ओर से ओवरटेक करें","यह दोपहिया वाहनों की लेन है"],
+  meaning:"बीच की टूटी लाइन दोनों दिशाओं के ट्रैफ़िक को अलग करती है। ओवरटेक के लिए आप इसे पार कर सकते हैं, लेकिन तभी जब आगे सड़क साफ़ दिखे।",tip:"दाईं ओर से ओवरटेक करें और सामने से आते किसी भी वाहन से काफ़ी पहले अपनी लेन में लौट आएँ।"},
+ mk_solid_centre:{name:"बीच की सीधी लाइन (ओवरटेक मना)",situation:"आपके आगे एक धीमा ट्रक है।",right:"उसके पीछे रहें, लाइन पार न करें",wrong:["सामने कुछ न आ रहा हो तो जल्दी ओवरटेक करें","बाईं ओर से ओवरटेक करें","सिर्फ़ कारें पीछे रहें, दोपहिया नहीं"],
+  meaning:"बीच की सीधी लाइन ओवरटेक-मना वाला हिस्सा बताती है, आमतौर पर मोड़, चढ़ाई और ऐसी जगहों पर जहाँ आगे दूर तक नहीं दिखता। इसे पार नहीं करना चाहिए।",tip:"यह नियम दोपहिया पर भी लागू है। लाइन के टूटी होने तक इंतज़ार करें।",
+  what:"आप वहाँ सीधी लाइन पार करते हैं जहाँ दूर तक नहीं दिखता, और सामने से एक कार ठीक आपके आगे आ जाती है।"},
+ mk_double_solid:{name:"बीच की दोहरी सीधी लाइन",situation:"आपके आगे एक धीमा ट्रक है।",right:"इसे कभी पार न करें, अपनी लेन में रहें",wrong:["सिर्फ़ ओवरटेक करने के लिए पार करें","सिर्फ़ दाएँ मुड़ने के लिए पार करें","यह सड़क का किनारा बताती है"],
+  meaning:"बीच की दो सीधी लाइनों को किसी भी ओर का ट्रैफ़िक पार नहीं कर सकता।",tip:"दाएँ सिर्फ़ वहीं मुड़ें जहाँ लाइनें टूटती हैं, किसी चौराहे या डिवाइडर के खुले रास्ते पर।",
+  what:"दोहरी लाइन पार करने पर आप सीधे उस ट्रैफ़िक के सामने आ जाते हैं जिसे वहाँ किसी के होने की उम्मीद नहीं होती।"},
+ mk_combo_broken:{name:"सीधी और टूटी लाइन, टूटी आपकी ओर",situation:"आपके आगे एक धीमा ट्रक है।",right:"आगे सड़क साफ़ हो तो ओवरटेक कर सकते हैं",wrong:["यहाँ आपके लिए ओवरटेक मना है","सिर्फ़ दूसरी ओर का ट्रैफ़िक ओवरटेक कर सकता है","बाईं ओर से ओवरटेक करें"],
+  meaning:"जब सीधी और टूटी लाइन साथ-साथ चलती हैं, तो आपके पास वाली लाइन तय करती है। टूटी लाइन आपकी ओर है, इसलिए सुरक्षित होने पर आप ओवरटेक के लिए इसे पार कर सकते हैं।",tip:"दूसरी ओर के ट्रैफ़िक के सामने सीधी लाइन है, वे ओवरटेक नहीं कर सकते।"},
+ mk_combo_solid:{name:"सीधी और टूटी लाइन, सीधी आपकी ओर",situation:"आपके आगे एक धीमा ट्रक है।",right:"पीछे रहें, आप लाइन पार नहीं कर सकते",wrong:["एक लाइन टूटी है, इसलिए पार कर सकते हैं","आगे सड़क साफ़ हो तो ओवरटेक करें","बाईं ओर से ओवरटेक करें"],
+  meaning:"जब सीधी और टूटी लाइन साथ-साथ चलती हैं, तो आपके पास वाली लाइन तय करती है। सीधी लाइन आपकी ओर है, इसलिए आप ओवरटेक नहीं कर सकते।",tip:"टूटी लाइन सामने से आने वाले ट्रैफ़िक के लिए है, जिन्हें आगे दूर तक दिखता है।",
+  what:"आप सीधी लाइन पार करके निकलते हैं, और जो हिस्सा आपको दिख नहीं रहा था वहाँ से सामने से एक कार आ जाती है।"},
+ mk_stop_line:{name:"सिग्नल पर स्टॉप लाइन",situation:"आगे सिग्नल लाल है।",right:"सफ़ेद सीधी लाइन के पीछे रुकें",wrong:["सिग्नल के खंभे के पास रुकें","जगह हो तो ज़ेबरा पर रुकें","धीमे हों, कोई पार न कर रहा हो तो चले जाएँ"],
+  meaning:"सिग्नल पर आपकी लेन के आर-पार बनी सफ़ेद सीधी लाइन वह जगह है जहाँ आपको रुकना है। उसके आगे का ज़ेबरा क्रॉसिंग पैदल चलने वालों का है।",tip:"दूसरे राइडर ज़ेबरा पर चढ़ जाएँ, तब भी आप लाइन के पीछे ही रुकें।",
+  what:"लाल बत्ती पर आगे बढ़ने से आप सीधे उस ट्रैफ़िक में पहुँच जाते हैं जिसकी बत्ती हरी है।"},
+ mk_hatched:{name:"तिरछी धारियों वाला हिस्सा",situation:"ट्रैफ़िक धीमा है और आपके बगल में धारियों वाला हिस्सा खाली है।",right:"इससे दूर रहें और अपनी लेन में रहें",wrong:["धीमे ट्रैफ़िक से आगे निकलने के लिए इस पर चलें","यह दोपहिया की पार्किंग की जगह है","इस पर सिर्फ़ दाएँ मुड़ते समय चलें"],
+  meaning:"तिरछी या शेवरॉन धारियाँ ऐसा हिस्सा बताती हैं जिससे ट्रैफ़िक को दूर रहना है, अक्सर किसी ट्रैफ़िक आइलैंड से पहले या जहाँ लेनें अलग होती हैं।",tip:"कतार से आगे निकलने के लिए इसका इस्तेमाल न करें। वहाँ किसी वाहन की उम्मीद कोई नहीं करता।",
+  what:"धारियों वाला हिस्सा एक ऊँचे आइलैंड पर खत्म होता है, और आपको आखिरी पल में कतार में वापस घुसना पड़ता है।"},
+ mk_box_junction:{name:"पीला बॉक्स जंक्शन",situation:"आपकी बत्ती हरी है, लेकिन चौराहे के आगे ट्रैफ़िक रुका हुआ है।",right:"निकलने की जगह होने तक बॉक्स से पहले रुकें",wrong:["अंदर जाएँ, बत्ती हरी है","तैयार रहने के लिए बॉक्स के अंदर रुकें","सिर्फ़ कारें बाहर रहें, दोपहिया नहीं"],
+  meaning:"पीले बॉक्स जंक्शन के अंदर कोई वाहन रुक नहीं सकता। इसमें तभी जाएँ जब दूसरी ओर निकलने की जगह हो।",tip:"सिर्फ़ हरी बत्ती काफ़ी नहीं है। अगर आप बॉक्स में फँस सकते हैं, तो रुकें।",
+  what:"बत्ती बदलते समय आप बॉक्स में फँस जाते हैं, और आड़ा ट्रैफ़िक आपके कारण निकल नहीं पाता।"}
+});
+MARKS.forEach(m=>{BYID[m.id]=m});
+const MK_IDX=Object.fromEntries(MARKS.map((m,i)=>[m.id,i]));
+
+/* small top-down icon of each marking (used where a sign picture would go) */
+function mkIcon(m){
+  const W_='#fff',Y_='#f2c200',bg=`<rect x="4" y="4" width="92" height="92" rx="14" fill="${RD}"/>`;
+  const V=(x,dash)=>`<path d="M${x} 6V94" stroke="${W_}" stroke-width="4"${dash?' stroke-dasharray="12 9"':''}/>`;
+  const arrow=x=>`<path d="M${x} 74V58M${x-6} 64l6-7 6 7" stroke="${W_}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let g='';
+  switch(m.mk){
+    case 'broken':g=V(50,1);break;
+    case 'solid':g=V(50);break;
+    case 'double':g=V(45)+V(55);break;
+    case 'comboBroken':g=V(45,1)+V(55);break;
+    case 'comboSolid':g=V(45)+V(55,1);break;
+    case 'stop':g=`<rect x="8" y="70" width="42" height="6" fill="${W_}"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${10+i*14}" y="34" width="8" height="28" fill="${W_}"/>`).join('');break;
+    case 'hatch':g=`<clipPath id="hwc"><path d="M50 92 28 36H72Z"/></clipPath><g clip-path="url(#hwc)" stroke="${W_}" stroke-width="3">`+[0,1,2,3,4,5,6].map(i=>`<path d="M20 ${96-i*10}l60 -34"/>`).join('')+`</g><path d="M50 92 28 36H72Z" fill="none" stroke="${W_}" stroke-width="3" stroke-linejoin="round"/><rect x="28" y="8" width="44" height="26" rx="5" fill="#7fa35f"/>`;break;
+    case 'box':g=`<clipPath id="bxc"><rect x="14" y="14" width="72" height="72"/></clipPath><rect x="14" y="14" width="72" height="72" fill="none" stroke="${Y_}" stroke-width="4"/><g clip-path="url(#bxc)" stroke="${Y_}" stroke-width="3">`+[-60,-40,-20,0,20,40,60].map(o=>`<path d="M${14+o} 14l72 72M${86+o} 14l-72 72"/>`).join('')+'</g>';break;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">${bg}${g}</svg>`;
+}
+
+/* top-down explainer (mode 'right') and 'What could happen' (mode 'wrong') scenes */
+function mkScene(m,mode){
+  const W_='#fff',Y_='#f2c200',ok=mode==='right';
+  const edges=(a=64,b=136)=>`<rect x="${a}" y="-5" width="${b-a}" height="130" fill="${RD}"/><path d="M${a+2} -5V125M${b-2} -5V125" stroke="${W_}" stroke-width="1.2"/>`;
+  const L=(x,dash,y0=-5,y1=125)=>`<path d="M${x} ${y0}V${y1}" stroke="${W_}" stroke-width="1.6"${dash?' stroke-dasharray="6 5"':''}/>`;
+  const centre=k=>k==='broken'?L(100,1):k==='solid'?L(100):k==='double'?L(98,0)+L(102,0):k==='comboBroken'?L(98,1)+L(102):k==='comboSolid'?L(98)+L(102,1):'';
+  const truck=truckR('#c8752a');
+  switch(m.mk){
+    case 'broken':case 'comboBroken':
+      return edges()+centre(m.mk)+mover(truck,'M82 100V40','4.4')+mover(BIKE,'M82 132V104Q82 92 116 84V54Q116 42 82 34V-12','4.4');
+    case 'solid':case 'double':case 'comboSolid':
+      if(ok)return edges()+centre(m.mk)+mover(truck,'M82 92V30','4.4')+mover(BIKE,'M82 128V66','4.4');
+      return edges()+centre(m.mk)+once(truck,'M82 74V60','1.5')+skidMark('M114 92V74',.85,.5)+once(BIKE,'M82 125V100Q84 90 114 82V70','1.5',DECEL)+once(car('#3d6fd1'),'M118 -12V60','1.5',DECEL)+burst(134,58,1.4);
+    case 'stop':{
+      const base=edges()+`<rect x="-5" y="18" width="210" height="34" fill="${RD}"/><path d="M-5 35H64M136 35H205" stroke="${W_}" stroke-width="1.2" stroke-dasharray="6 5"/>`+L(100,1,70,125)+`<rect x="64" y="72" width="36" height="3" fill="${W_}"/>`+[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${65+i*8}" y="56" width="4" height="12" fill="${W_}"/>`).join('')+`<rect x="52" y="52" width="7" height="16" rx="2" fill="#1d1f23"/><circle cx="55.5" cy="56" r="2.2" fill="#ff3b30"/><circle cx="55.5" cy="64" r="2.2" fill="#3a3d43"/>`;
+      if(ok)return base+mover(car('#e0a530'),'M-12 27H212','3.2')+mover(car('#3d6fd1'),'M212 43H-12','3.6','begin="-1.5s"')+mover('<circle r="2.6" fill="#6a3d9a" stroke="#fff" stroke-width=".8"/>','M140 62H60','4.4')+mover(BIKE,'M82 125V80','4.4','keyPoints="0;1;1" keyTimes="0;0.45;1" calcMode="linear"');
+      return base+once(BIKE,'M82 125V46','1.5')+once(car('#3d6fd1'),'M212 43H94','1.5',DECEL)+skidMark('M150 43H100',.8,.6)+burst(70,30,1.4);}
+    case 'hatch':{
+      const base=edges()+L(100,1,104,125)+`<path d="M100 104 88 72H112Z" fill="none" stroke="${W_}" stroke-width="1.4"/><clipPath id="hz"><path d="M100 104 88 72H112Z"/></clipPath><g clip-path="url(#hz)">`+[0,1,2,3,4,5,6,7].map(i=>`<path d="M80 ${110-i*6}l40 -26" stroke="${W_}" stroke-width="1.3"/>`).join('')+`</g><rect x="88" y="-5" width="24" height="77" rx="4" fill="#7fa35f" stroke="#222" stroke-width="1.4" stroke-dasharray="4 3"/>`+[18,40,62].map(y=>`<g transform="translate(76 ${y}) rotate(-90)">${car('#3d6fd1')}</g>`).join('');
+      if(ok)return base+mover(BIKE,'M76 125V86','4.4','keyPoints="0;1;1" keyTimes="0;0.4;1" calcMode="linear"');
+      return base+skidMark('M92 96V80',.8,.5)+once(BIKE,'M76 125V112Q90 104 98 80V76','1.5',DECEL)+burst(118,66,1.4);}
+    case 'box':{
+      let x='';for(let o=-80;o<=80;o+=16)x+=`<path d="M${64+o} 30l72 40M${136+o} 30l-72 40"/>`;
+      const base=edges()+`<rect x="-5" y="30" width="210" height="40" fill="${RD}"/><path d="M-5 50H64M136 50H205" stroke="${W_}" stroke-width="1.2" stroke-dasharray="6 5"/>`+L(100,1,70,125)+`<clipPath id="bx"><rect x="64" y="30" width="72" height="40"/></clipPath><rect x="64" y="30" width="72" height="40" fill="none" stroke="${Y_}" stroke-width="2"/><g clip-path="url(#bx)" stroke="${Y_}" stroke-width="1.4">${x}</g>`+[16,-2].map(y=>`<g transform="translate(82 ${y}) rotate(-90)">${car('#3d6fd1')}</g>`).join('');
+      if(ok)return base+mover(car('#e0a530'),'M212 60H-12','3.4')+mover(car('#8e44ad'),'M-12 40H212','3.8','begin="-1.7s"')+mover(BIKE,'M82 125V80','4.4','keyPoints="0;1;1" keyTimes="0;0.45;1" calcMode="linear"');
+      return base+once(BIKE,'M82 125V52','1.5',DECEL)+once(car('#e0a530'),'M212 60H100','1.6',DECEL)+skidMark('M160 60H104',.9,.6)+burst(108,44,1.5);}
+  }
+  return '';
+}
+
 
 /* ---------- explainer clips (top-down, left-hand traffic); q = question mode, hides give-aways ---------- */
 const GR='#b9d19f',RD='#646a73';
@@ -553,7 +676,7 @@ const SC={
   width:q=>road('M100 125V-5',46)+`<rect x="80" y="44" width="5" height="10" rx="1" fill="#333"/><rect x="115" y="44" width="5" height="10" rx="1" fill="#333"/>`+(q?'':`<text x="100" y="40" font-size="8" text-anchor="middle" font-family="Arial" font-weight="700" fill="#222">2 m</text>`)+`<rect x="77" y="80" width="30" height="26" rx="3" fill="#e0a530" stroke="#fff"/><path d="M86 68l12 8M98 68l-12 8" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`+mover(BIKE,'M116 125V96Q116 74 100 64V-12','3.6')
 };
 const legend=()=>`<g transform="translate(8 8)"><rect width="36" height="14" rx="7" fill="#fff" opacity=".92"/><path d="M6 4 14 7 6 10Z" fill="#ff7a1a"/><text x="17" y="10.5" font-size="8" font-family="Hind,Arial" fill="#222">${esc(t('you'))}</text></g>`;
-const sceneSVG=(s,q)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><defs><clipPath id="cl"><rect width="200" height="120" rx="10"/></clipPath></defs><g clip-path="url(#cl)"><rect width="200" height="120" fill="${GR}"/>${SC[s.scene](q)}</g>${legend()}</svg>`;
+const sceneSVG=(s,q)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><defs><clipPath id="cl"><rect width="200" height="120" rx="10"/></clipPath></defs><g clip-path="url(#cl)"><rect width="200" height="120" fill="${GR}"/>${s.mk?mkScene(s,'right'):SC[s.scene](q)}</g>${legend()}</svg>`;
 
 /* ---------- levels: 1 to 3 main, 4 to 6 extra modes, each saved under its own level number and task ---------- */
 const LV=[
@@ -566,7 +689,8 @@ const LV=[
  {n:0,group:'study',task:'test',name:'Sign test',desc:'For the study. Ten signs, no hints and no scores.',speed:4,mode:'static',limit:0},
  {n:7,group:'cond',task:'action',cond:'night',name:'Night ride',done:'Night ride done',desc:'Level 2 after dark. Signs show up only in your headlight.',speed:11,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
  {n:8,group:'cond',task:'action',cond:'rain',name:'Monsoon rain',done:'Monsoon ride done',desc:'Level 2 in heavy rain. Wet road, poor visibility.',speed:11,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
- {n:9,group:'cond',task:'action',cond:'fog',name:'Winter fog',done:'Fog ride done',desc:'Level 2 in thick fog. Signs appear late.',speed:10,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000}
+ {n:9,group:'cond',task:'action',cond:'fog',name:'Winter fog',done:'Fog ride done',desc:'Level 2 in thick fog. Signs appear late.',speed:10,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
+ {n:10,group:'marks',task:'marking',name:'Read the lines',done:'Read the lines done',desc:'Road markings: overtaking, lanes and junctions. Eight seconds to choose.',speed:11,mode:'approach',zStart:30,zReady:3.6,zEnd:2.4,approachMs:1800,limit:8000}
 ];
 const TEST_IDX=LV.findIndex(L=>L.task==='test');
 const LVBYN=Object.fromEntries(LV.map(L=>[L.n,L]));
@@ -630,16 +754,16 @@ const IC={
  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>',
  sign:'<path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17v.5"/>',pencil:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
  back:'<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/>',
- cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>'};
+ cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',lines:'<path d="M8 3v18M16 3v4M16 10v4M16 17v4"/>'};
 const BADGES=[
  {id:'first_ride',ic:'flag',name:'First ride',desc:'Finish any level.',test:S=>S.list.some(s=>s.n>=5)},
  {id:'sharp_eyes',ic:'eye',name:'Sharp eyes',desc:'Get all ten right in one level.',test:S=>S.list.some(s=>s.n>=10&&s.ok===s.n)},
  {id:'quick_hands',ic:'bolt',name:'Quick hands',desc:'Get 8 or more right in level 2 or 3, averaging under 1.5 seconds.',test:S=>S.list.some(s=>(s.level===2||s.level===3)&&s.ok>=8&&s.okRt<1500)},
  {id:'rush_hero',ic:'gauge',name:'Rush hour hero',desc:'Get 8 or more right in Rush hour.',test:S=>S.list.some(s=>s.level===3&&s.ok>=8)},
  {id:'sign_spotter',ic:'sign',name:'Sign spotter',desc:'Get 8 or more right in Which sign is it?',test:S=>S.list.some(s=>s.task==='which'&&s.ok>=8)},
- {id:'design_tester',ic:'pencil',name:'Design tester',desc:'Finish the Design test.',test:S=>S.list.some(s=>s.task==='design'&&s.n>=DESIGN.length)},
  {id:'comeback',ic:'back',name:'Comeback',desc:'In Smart review, get right a sign you missed before.',test:S=>{const w=new Set();for(const r of S.rows){if(taskOf(r)==='review'&&isOk(r)&&w.has(r.sign_id))return true;if(!isOk(r))w.add(r.sign_id)}return false}},
  {id:'sign_master',ic:'star',name:'Sign master',desc:'Get every sign right at least three times.',test:S=>SIGNS.every(s=>S.rows.filter(r=>r.sign_id===s.id&&isOk(r)).length>=3)},
+ {id:'line_reader',ic:'lines',name:'Line reader',desc:'Get 7 or more right in Read the lines.',test:S=>S.list.some(s=>s.task==='marking'&&s.ok>=7)},
  {id:'daily_rider',ic:'cal',name:'Daily rider',desc:'Play on three different days.',test:S=>S.days>=3}
 ];
 const dayOf=t=>{const d=new Date(t);return isNaN(d)?'':d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -653,7 +777,7 @@ function statsFor(pid){
 }
 const earned=pid=>{const S=statsFor(pid);return new Set(BADGES.filter(b=>b.test(S)).map(b=>b.id))};
 /* stars per stop: best complete round (10 answers) since the last reset; Sign test excluded */
-function starsFor(pid,n){let best=-1;for(const x of statsFor(pid).list)if(x.level===n&&x.n>=10)best=Math.max(best,x.ok);return best>=10?3:best>=8?2:best>=5?1:0}
+function starsFor(pid,n){const N=LVBYN[n]&&LVBYN[n].task==='marking'?MARKS.length:10;let best=-1;for(const x of statsFor(pid).list)if(x.level===n&&x.n>=N)best=Math.max(best,x.ok);return best>=N?3:best>=Math.ceil(N*.8)?2:best>=Math.ceil(N*.5)?1:0}
 const COND_CHAIN={7:2,8:7,9:8};
 function unlockedL(L,pid){const need=COND_CHAIN[L.n];return !need||starsFor(pid,need)>=1}
 const unlockSet=pid=>new Set(LV.filter(L=>COND_CHAIN[L.n]&&unlockedL(L,pid)).map(L=>L.n));
@@ -670,11 +794,11 @@ function saveRide(ch){const r=Object.assign({type:RIDE.type,color:RIDE.color},ch
 $('#rideType').addEventListener('click',e=>{const b=e.target.closest('button[data-ride]');if(b)saveRide({type:b.dataset.ride})});
 $('#swatches').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;if(b.classList.contains('lockd')){$('#lockMsg').textContent=b.getAttribute('aria-label');return}saveRide({color:b.dataset.c})});
 /* journey map */
-const STOPS=[[0,'stop1'],[1,'stop2'],[2,'stop3'],[7,'stop4'],[8,'stop5'],[9,'stop6']];
+const STOPS=[[0,'stop1'],[1,'stop2'],[2,'stop3'],[7,'stop4'],[8,'stop5'],[9,'stop6'],[10,'stop7']];
 const starPath=(x,y,r)=>{let d='';for(let i=0;i<10;i++){const q=i%2?r*.45:r,a=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}return d+'Z'};
 function renderJourney(){
-  const pid=shownPid(),pos=[[50,122],[150,62],[250,122],[350,62],[450,122],[550,62]],road='M50 122C100 122 100 62 150 62S200 122 250 122S300 62 350 62S400 122 450 122S500 62 550 62';
-  let h=`<svg viewBox="0 0 600 190" width="600" height="190" role="group" aria-label="${esc(t('journeyH'))}"><rect width="600" height="190" rx="16" fill="var(--map)"/><path d="${road}" fill="none" stroke="var(--mapRoad)" stroke-width="22" stroke-linecap="round"/><path d="${road}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 8" opacity=".8"/>`;
+  const pid=shownPid(),pos=[[50,122],[150,62],[250,122],[350,62],[450,122],[550,62],[650,122]],road='M50 122C100 122 100 62 150 62S200 122 250 122S300 62 350 62S400 122 450 122S500 62 550 62S600 122 650 122';
+  let h=`<svg viewBox="0 0 700 190" width="700" height="190" role="group" aria-label="${esc(t('journeyH'))}"><rect width="700" height="190" rx="16" fill="var(--map)"/><path d="${road}" fill="none" stroke="var(--mapRoad)" stroke-width="22" stroke-linecap="round"/><path d="${road}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 8" opacity=".8"/>`;
   STOPS.forEach(([li,key],k)=>{const [x,y]=pos[k],L=LV[li],un=unlockedL(L,pid),st=un?starsFor(pid,L.n):0;
     h+=`<g class="stop" data-l="${li}" role="button" tabindex="0" aria-label="${esc(t(key)+', '+lvName(L)+', '+(un?t('starsAria',{n:st}):t('locked')))}">`;
     if(G.sel===li)h+=`<circle cx="${x}" cy="${y}" r="26" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
@@ -718,7 +842,7 @@ const fmtS=ms=>t('sec',{v:(ms/1000).toFixed(1)});
 function renderLevels(){
   const best=store.get('rtr_best_v1',{})||{};
   const item=(L,i)=>{const b=Number(best[L.n])||0;return `<button class="lv" data-l="${i}" aria-pressed="${i===G.sel}"><span class="n">${L.task==='test'?'T':L.n}</span><span><span class="t">${esc(lvName(L))}</span><span class="d">${esc(lvDesc(L))}</span></span><span class="best">${b&&L.task!=='test'?esc(t('best',{n:b})):''}</span></button>`};
-  const pid=shownPid(),order=[TEST_IDX,0,1,2,7,8,9,3,4,5],head={[TEST_IDX]:'grpStudy',0:'grpMain',7:'grpCond',3:'grpExtra'};
+  const pid=shownPid(),order=[TEST_IDX,0,1,2,7,8,9,10,3,5],head={[TEST_IDX]:'grpStudy',0:'grpMain',7:'grpCond',10:'grpMarks',3:'grpExtra'};
   const item2=(L,i)=>{if(unlockedL(L,pid))return item(L,i);const prev=LVBYN[COND_CHAIN[L.n]];return `<button class="lv locked" data-l="${i}" aria-pressed="${i===G.sel}" aria-disabled="true"><span class="n">${L.n}</span><span><span class="t">${esc(lvName(L))} · ${esc(t('locked'))}</span><span class="d">${esc(t('unlockHint',{name:lvName(prev)}))}</span></span><span class="best"></span></button>`};
   $('#levels').innerHTML=order.map(i=>(head[i]?`<p class="group">${esc(t(head[i]))}</p>`:'')+item2(LV[i],i)).join('');
   const L=LV[G.sel],un=unlockedL(L,pid);$('#go').disabled=!un;
@@ -731,7 +855,7 @@ function hud(on){
   $('.hud').classList.toggle('play',on);
   if(!on){$('#hStreak').hidden=true;return}
   const test=LV[G.level].task==='test';
-  $('#hProg').textContent=t('hudSign',{i:Math.min(G.i+1,G.N),N:G.N});
+  $('#hProg').textContent=t(LV[G.level].task==='marking'?'hudQ':'hudSign',{i:Math.min(G.i+1,G.N),N:G.N});
   $('#hScore').hidden=test;$('#hScore').textContent=t('hudScore',{s:G.score});
   $('#hStreak').hidden=test||G.streak<3;$('#hStreak').textContent=t('hudStreak',{k:G.streak});
 }
@@ -748,6 +872,7 @@ function reviewPlan(pid){
   return plan;
 }
 function buildPlan(L,pid){
+  if(L.task==='marking')return shuffle(MARKS.map((_,i)=>i)).map(si=>({si}));
   if(L.task==='review')return reviewPlan(pid);
   if(L.task==='design'){let vs=DESIGN.map((_,k)=>k%2?'redesign':'official');if(Math.random()<.5)vs=vs.map(v=>v==='official'?'redesign':'official');vs=shuffle(vs);return shuffle(DESIGN).map((si,k)=>({si,variant:vs[k]}))}
   return shuffle(SIGNS.map((_,i)=>i)).map(si=>({si}));
@@ -763,16 +888,16 @@ function startLevel(li){
   window.scrollTo({top:0});startTrial();
 }
 function startTrial(){
-  const L=LV[G.level],spec=G.plan[G.i],s=SIGNS[spec.si],which=L.task==='which',red=spec.variant==='redesign';
+  const L=LV[G.level],spec=G.plan[G.i],s=L.task==='marking'?MARKS[spec.si]:SIGNS[spec.si],which=L.task==='which',red=spec.variant==='redesign',mkq=!!s.mk;
   G.trial={s,si:spec.si,variant:spec.variant||'',kind:which?'sign':'text',
     opts:which?shuffle([spec.si,...s.confuse.map(id=>IDX[id])]):shuffle([0,1,2,3]),
     tStart:performance.now(),t0:0,shown:false,done:false};
-  G.signImg=red?IMGR[spec.si]:IMG[spec.si];
+  G.signImg=mkq?null:red?IMGR[spec.si]:IMG[spec.si];
   G.signZ=which?0:L.mode==='static'?5.2:L.zStart;G.mode='trial';
   const a=$('#anim');
   if(which){a.innerHTML=sceneSVG(s,true);a.classList.add('on');stillIfReduced(a)}else{a.classList.remove('on');a.innerHTML=''}
   $('#qText').textContent=which?t('qWhich'):t('qWhat');
-  $('#situ').hidden=!which;$('#situ').textContent=which?sx(s,'situation'):'';
+  $('#situ').hidden=!(which||mkq);$('#situ').textContent=(which||mkq)?sx(s,'situation'):'';
   $('#opts').className='opts'+(which?' signs':'');
   $('#opts').innerHTML=`<p class="wait">${esc(t('watch'))}</p>`;
   $('#timer').hidden=!L.limit;setTimer(1);
@@ -804,7 +929,7 @@ function answer(idx,stamp){
   G.mode='lock';hud(true);
   if(test){setTimeout(()=>{if(G.mode==='lock'&&G.trial===T){G.i++;if(G.i<G.N)startTrial();else testDone()}},350);return}
   if(correct){sfx('right');if(G.streak===3)setTimeout(()=>sfx('streak'),260)}else{sfx('wrong');buzz([70,50,70])}
-  const cq=!correct&&L.mode==='approach';/* 'What could happen' only after wrong answers in Levels 2 and 3 */
+  const cq=!correct&&L.mode==='approach'&&(!T.s.mk||!!T.s.what);/* 'What could happen' only after wrong answers in Levels 2 and 3 */
   setTimeout(()=>{if(G.mode==='lock'&&G.trial===T){if(cq)consequence(row);else feedback(row)}},correct?650:cq?650:1100);
 }
 function feedback(r){
@@ -815,14 +940,14 @@ function feedback(r){
   $('#fbSign').innerHTML=signSVG(s,false,red);$('#fbName').textContent=sx(s,'name');
   $('#fbRef').textContent=red?t('draftRef',{ref:s.ref}):s.ref;
   $('#fbMeaning').textContent=sx(s,'meaning');$('#fbTip').textContent=t('tipPrefix')+sx(s,'tip');
-  $('#next').textContent=G.i<G.N-1?t('nextSign'):t('seeResults');
+  $('#next').textContent=G.i<G.N-1?t(s.mk?'nextQ':'nextSign'):t('seeResults');
   const a=$('#anim');a.innerHTML=sceneSVG(s,false);a.classList.add('on');stillIfReduced(a);
   show('pFb');$('#next').focus({preventScroll:true});
 }
 function results(){
   G.mode='res';$('#anim').classList.remove('on');$('#timer').hidden=true;
   const L=LV[G.level],ok=G.rows.filter(isOk).length,ans=G.rows.filter(r=>!r.timed_out);
-  $('#resTitle').textContent=L.n<4?t('lvDone',{n:L.n}):lvDone(L);
+  $('#resTitle').textContent=L.n<4?t('lvDone',{n:L.n}):lvDone(L);$('[data-i18n="thSign"]').textContent=t(L.task==='marking'?'thMark':'thSign');
   $('#rScore').textContent=G.score;$('#rRight').textContent=`${ok} / ${G.N}`;
   $('#rTime').textContent=ans.length?fmtS(mean(ans.map(r=>r.rt_ms))):'-';
   $('#rRows').innerHTML=G.rows.map(r=>{const s=BYID[r.sign_id],red=r.design_version==='redesign';return `<tr><td><span class="sg">${signSVG(s,false,red)}<span>${esc(sx(s,'name'))}${r.design_version?` <span class="tag">${esc(red?t('tagRedesign'):t('tagOfficial'))}</span>`:''}</span></span></td><td class="${r.correct?'res-ok':'res-no'}">${esc(r.correct?t('resCorrect'):r.timed_out?t('resTimeUp'):t('resWrong'))}</td><td class="num">${r.timed_out?'':fmtS(r.rt_ms)}</td></tr>`}).join('');
@@ -848,10 +973,10 @@ function dataPanel(){
   G.mode='data';hud(false);
   const ses=new Set(ALL.map(r=>r.session)).size;
   $('#dCount').textContent=`${ALL.length} answer${ALL.length===1?'':'s'} from ${ses} session${ses===1?'':'s'} saved in this browser.`+(storeOK?'':' Saving is blocked here, so data lasts only until this page closes.');
-  $('#dModes').innerHTML=[LV[TEST_IDX],...LV.filter(L=>L.task!=='test')].map(L=>{const rs=ALL.filter(r=>Number(r.level)===L.n);return `<tr><td>${L.n}. ${esc(L.name)}</td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
+  $('#dModes').innerHTML=[LV[TEST_IDX],...LV.filter(L=>L.task!=='test'&&L.task!=='design')].map(L=>{const rs=ALL.filter(r=>Number(r.level)===L.n);return `<tr><td>${L.n}. ${esc(L.name)}</td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
   const dcell=rs=>rs.length?`${pct(rs.filter(isOk).length,rs.length)}<br>${okTime(rs)||'-'}<br><span class="tag">n = ${rs.length}</span>`:'';
-  $('#dDesign').innerHTML=DESIGN.map(si=>{const s=SIGNS[si],rs=ALL.filter(r=>taskOf(r)==='design'&&r.sign_id===s.id);return `<tr><td><span class="sg">${signSVG(s,false,true)}${esc(s.name)}</span></td><td class="num dc">${dcell(rs.filter(r=>r.design_version==='official'))}</td><td class="num dc">${dcell(rs.filter(r=>r.design_version==='redesign'))}</td></tr>`}).join('');
   $('#dRows').innerHTML=SIGNS.map(s=>{const rs=ALL.filter(r=>r.sign_id===s.id);return `<tr><td><span class="sg">${signSVG(s)}${esc(s.name)}</span></td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
+  $('#dMarks').innerHTML=MARKS.map(m=>{const rs=ALL.filter(r=>r.sign_id===m.id);return `<tr><td><span class="sg">${mkIcon(m)}${esc(m.name)}</span></td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
   $('#dMsg').textContent='';$('#dText').hidden=true;$('#dConfirm').hidden=true;$('#dDown').hidden=!(dl||standalone());syncStatus();flush();
   show('pData');window.scrollTo({top:0});
 }
@@ -1031,11 +1156,11 @@ const CQ={
  median:{at:1.4,snd:'honk',d:()=>road('M78 125V-5')+road('M122 125V-5')+`<rect x="89" y="-5" width="22" height="55" fill="#8db36b"/><rect x="89" y="72" width="22" height="55" fill="#8db36b"/><rect x="89" y="50" width="22" height="22" fill="${RD}"/>`+skidMark('M73 108V73',.85,.55)+once(BIKE,'M73 125V73','1.5',DECEL)+once(car('#3d6fd1'),'M117 -12V52Q117 62 107 62H93Q83 62 79 55','1.5',DECEL)+burst(58,64,1.4)},
  width:{at:1.4,snd:'honk',d:()=>road('M100 125V-5',46)+`<rect x="80" y="44" width="5" height="10" rx="1" fill="#333"/><rect x="115" y="44" width="5" height="10" rx="1" fill="#333"/><text x="100" y="40" font-size="8" text-anchor="middle" font-family="Arial" font-weight="700" fill="#222">2 m</text>`+skidMark('M100 120V95',.9,.5)+once(truckR('#e0a530'),'M100 132V70','1.5',DECEL)+once(BIKE,'M100 150V93','1.5',DECEL)+burst(122,88,1.4)}
 };
-const cqSVG=x=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" aria-hidden="true"><defs><clipPath id="cqc"><rect width="200" height="120" rx="10"/></clipPath></defs><g clip-path="url(#cqc)"><rect width="200" height="120" fill="${GR}"/>${CQ[x.scene].d()}</g>${legend()}</svg>`;
+const cqSVG=x=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" aria-hidden="true"><defs><clipPath id="cqc"><rect width="200" height="120" rx="10"/></clipPath></defs><g clip-path="url(#cqc)"><rect width="200" height="120" fill="${GR}"/>${x.mk?mkScene(x,'wrong'):CQ[x.scene].d()}</g>${legend()}</svg>`;
 let cqTimers=[];
 function hideConseq(){cqTimers.forEach(clearTimeout);cqTimers=[];$('#conseq').hidden=true;$('#cqArt').innerHTML='';$('.stage').classList.remove('shake')}
 function consequence(row){
-  const x=G.trial.s,C=CQ[x.scene];G.mode='conseq';G.cqRow=row;G.signZ=0;$('#timer').hidden=true;
+  const x=G.trial.s,C=x.mk?{at:x.cqAt,snd:x.cqSnd}:CQ[x.scene];G.mode='conseq';G.cqRow=row;G.signZ=0;$('#timer').hidden=true;
   $('#cqTitle').textContent=t('whatTitle');$('#cqText').textContent=sx(x,'what');$('#cqSkip').textContent=t('tapContinue');
   $('#cqArt').innerHTML=cqSVG(x);$('#conseq').hidden=false;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1138,6 +1263,73 @@ function bars(P,speed,night){
   }
 }
 let dist=0,speedNow=9,clock=0;
+/* ---------- road markings on the canvas road (Level 10). u = across the road (-1 left edge, 0 centre, 1 right edge), z = distance ahead in metres ---------- */
+const curMark=()=>{const L=LV[G.level];return L&&L.task==='marking'&&G.trial&&G.trial.s.mk&&['trial','lock','fb','paused','conseq'].includes(G.mode)?G.trial.s:null};
+const gp=(u,z)=>{const y=yAt(z);return [cx(y)+hw(y)*u,y]};
+function gpoly(pts,col){ctx.fillStyle=col;ctx.beginPath();pts.forEach(([u,z],i)=>{const [x,y]=gp(u,z);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill()}
+const band=(u0,u1,z0,z1,col)=>{if(z1<1.05)return;gpoly([[u0,Math.max(1.05,z0)],[u1,Math.max(1.05,z0)],[u1,z1],[u0,z1]],col)};
+const MKW=.021,MKFAR=170;
+function mkSolid(u,col){band(u-MKW,u+MKW,1.05,MKFAR,col)}
+function mkDashed(u,col,from,to){const off=dist%7.5;for(let k=0;k<24;k++){const z1=k*7.5+7.5-off;if(z1<1.3)continue;const z2=z1+3;if(from!==undefined&&(z2<from||z1>to))continue;band(u-MKW,u+MKW,from!==undefined?Math.max(z1,from):z1,to!==undefined?Math.min(z2,to):z2,col)}}
+function gline(u0,z0,u1,z1,col,wm){ctx.strokeStyle=col;for(let i=0;i<8;i++){const a=i/8,b=(i+1)/8,[x0,y0]=gp(u0+(u1-u0)*a,z0+(z1-z0)*a),[x1,y1]=gp(u0+(u1-u0)*b,z0+(z1-z0)*b);ctx.lineWidth=Math.max(.8,hw((y0+y1)/2)*wm);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke()}}
+const YEL='#f2c200';
+/* flat paint on the road, drawn before trees and vehicles */
+function markGround(M,P){
+  const Z=G.signZ,W_=P.line;
+  switch(M.mk){
+    case 'broken':mkDashed(0,W_);break;
+    case 'solid':mkSolid(0,W_);break;
+    case 'double':mkSolid(-.05,W_);mkSolid(.05,W_);break;
+    case 'comboBroken':mkDashed(-.05,W_);mkSolid(.05,W_);break;
+    case 'comboSolid':mkSolid(-.05,W_);mkDashed(.05,W_);break;
+    case 'stop':{
+      mkDashed(0,W_,1,Z);
+      band(-.97,-.02,Z,Z+.35,W_);
+      band(-6,6,Z+5.6,Z+13,P.road);gpoly([[-6,Z+9.2],[6,Z+9.2],[6,Z+9.35],[-6,Z+9.35]],'rgba(255,255,255,.7)');
+      for(let u=-.95;u<.95;u+=.286)band(u,u+.143,Z+1.3,Z+4.3,W_);
+      break;}
+    case 'hatch':{
+      mkDashed(0,W_,1,Z);
+      const A=Z,B=Z+11;
+      ctx.save();ctx.beginPath();[[0,A],[.4,B],[-.16,B]].forEach(([u,z],i)=>{const [x,y]=gp(u,z);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.clip();
+      for(let k=0;k<12;k++){const z=A+k*1.1;gline(-.25,z,.5,z+2.2,W_,.03)}
+      ctx.restore();
+      gline(0,A,.4,B,W_,.04);gline(0,A,-.16,B,W_,.04);
+      gpoly([[-.16,B],[.4,B],[.4,B+40],[-.16,B+40]],P.shrub);band(-.18,-.14,B,B+40,'#e8e8e8');band(.38,.42,B,B+40,'#e8e8e8');
+      break;}
+    case 'box':{
+      mkDashed(0,W_,1,Z-.5);
+      band(-6,6,Z,Z+9,P.road);
+      ctx.save();ctx.beginPath();[[-1,Z],[1,Z],[1,Z+9],[-1,Z+9]].forEach(([u,z],i)=>{const [x,y]=gp(u,z);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.clip();
+      for(let c=-14;c<=14;c++){const u0=-1+c*.25;gline(u0,Z,u0+9/3.5,Z+9,YEL,.025);gline(u0,Z,u0-9/3.5,Z+9,YEL,.025)}
+      ctx.restore();
+      gline(-1,Z,1,Z,YEL,.045);gline(-1,Z+9,1,Z+9,YEL,.045);gline(-1,Z,-1,Z+9,YEL,.045);gline(1,Z,1,Z+9,YEL,.045);
+      mkDashed(0,W_,Z+9.5,MKFAR);break;}
+  }
+}
+function truck(z,lane,n){const y=yAt(z),w=hw(y)*.62,h=w*1.08,x=cx(y)+hw(y)*lane-w/2;
+  ctx.fillStyle='#16181c';ctx.fillRect(x+w*.06,y-h*.1,w*.2,h*.1);ctx.fillRect(x+w*.74,y-h*.1,w*.2,h*.1);
+  ctx.fillStyle=n?'#7a4a1c':'#c8752a';ctx.fillRect(x,y-h,w,h*.9);
+  ctx.fillStyle=n?'#41502f':'#6f8a4c';ctx.fillRect(x+w*.03,y-h*1.04,w*.94,h*.56);
+  ctx.fillStyle='#2b2b2b';ctx.fillRect(x,y-h*.22,w,h*.08);
+  ctx.fillStyle='#ff3b30';ctx.fillRect(x+w*.05,y-h*.38,w*.12,h*.1);ctx.fillRect(x+w*.83,y-h*.38,w*.12,h*.1)}
+function sideCar(u,z,col){const [x,y]=gp(u,z),m=hw(y)/3.5,L=4.2*m,h=1.45*m;
+  ctx.fillStyle='#16181c';for(const k of [-.3,.3]){ctx.beginPath();ctx.arc(x+L*k,y-h*.14,h*.2,0,7);ctx.fill()}
+  ctx.fillStyle=col;ctx.fillRect(x-L/2,y-h*.75,L,h*.55);ctx.fillRect(x-L*.28,y-h*1.02,L*.56,h*.32);
+  ctx.fillStyle='rgba(20,30,45,.6)';ctx.fillRect(x-L*.24,y-h*.97,L*.48,h*.2)}
+function signalPost(z,lit,n){const y=yAt(z),s=(y-hy)*1.6,x=cx(y)-hw(y)*1.07,top=y-s*1.3;
+  ctx.fillStyle=n?'#80858e':'#5c626a';ctx.fillRect(x-s*.025,top,s*.05,y-top);
+  const bw=s*.2,bh=s*.54;ctx.fillStyle='#1d1f23';ctx.fillRect(x-bw/2,top-bh*.15,bw,bh);
+  ['#ff3b30','#ffb300','#2ecc40'].forEach((c,i)=>{ctx.fillStyle=i===lit?c:'#3a3d43';ctx.beginPath();ctx.arc(x,top-bh*.15+bh*(.18+i*.32),bw*.3,0,7);ctx.fill()})}
+/* vehicles, posts and cross traffic, depth-sorted with the trees */
+function markObjs(M,obj,n){
+  const Z=G.signZ;
+  const tz=11+1.5*Math.sin(clock*.45);
+  if(M.ahead==='truck')obj.push({z:tz,d:()=>truck(tz,-.56,n)});
+  if(M.mk==='hatch')for(const z of [6.5,10,14])obj.push({z,d:()=>vehicle(z,-.6,false,n)});
+  if(M.mk==='stop'&&Z>1.5){obj.push({z:Z+4.6,d:()=>signalPost(Z+4.6,0,n)});const u=((clock*.55)%6)-3,u2=3-((clock*.42+1.7)%6);obj.push({z:Z+7.4,d:()=>sideCar(u2,Z+7.4,'#e0a530')});obj.push({z:Z+11,d:()=>sideCar(u,Z+11,'#3d6fd1')})}
+  if(M.mk==='box'&&Z>1.5){obj.push({z:Z-.4,d:()=>signalPost(Z-.4,2,n)});for(const d of [10.5,16])obj.push({z:Z+d,d:()=>vehicle(Z+d,-.52,false,n)})}
+}
 function draw(){
   const cond=sceneCond(),n=cond==='night'||(cond==='theme'&&isDark()),P=cond==='night'?NIGHT:cond==='rain'?RAIN:cond==='fog'?FOG:n?NIGHT:DAY,HZ=HAZE[cond]||null;ctx.setTransform(dpr,0,0,dpr,0,0);
   hy=H*.42;span=H-hy;f=span*2;
@@ -1149,8 +1341,9 @@ function draw(){
   ctx.fillStyle=P.ground;ctx.fillRect(0,hy,W,span);
   quad(1.22,P.shoulder);quad(1,P.road);edge(-1,P.line);edge(1,P.line);
   if(HZ){const gr=ctx.createLinearGradient(0,hy,0,H);for(const z of [90,40,25,16,11,8,6,4.5,3.4,2])gr.addColorStop(Math.min(1,Math.max(0,(yAt(z)-hy)/span)),`rgba(${HZ.c},${HZ.f(z)})`);ctx.fillStyle=gr;ctx.fillRect(0,hy,W,span)}
-  ctx.fillStyle=P.line;const off=dist%9;
-  for(let k=0;k<16;k++){const z1=k*9+9-off;if(z1<1.3)continue;const z2=z1+3.2,y1=yAt(z1),y2=yAt(z2),w1=hw(y1)*.022,w2=hw(y2)*.022;ctx.beginPath();ctx.moveTo(cx(y1)-w1,y1);ctx.lineTo(cx(y1)+w1,y1);ctx.lineTo(cx(y2)+w2,y2);ctx.lineTo(cx(y2)-w2,y2);ctx.fill()}
+  const MK=curMark();
+  if(MK)markGround(MK,P);else{ctx.fillStyle=P.line;const off=dist%9;
+  for(let k=0;k<16;k++){const z1=k*9+9-off;if(z1<1.3)continue;const z2=z1+3.2,y1=yAt(z1),y2=yAt(z2),w1=hw(y1)*.022,w2=hw(y2)*.022;ctx.beginPath();ctx.moveTo(cx(y1)-w1,y1);ctx.lineTo(cx(y1)+w1,y1);ctx.lineTo(cx(y2)+w2,y2);ctx.lineTo(cx(y2)-w2,y2);ctx.fill()}}
   const obj=[];
   const b12=Math.floor(dist/12),b17=Math.floor(dist/17),b7=Math.floor(dist/7);
   for(let k=0;k<11;k++){const z=k*12+14-dist%12,id=k+b12;if(hsh(id+77)%7===0)continue;obj.push({z,d:()=>tree(z,id,1,n)})}
@@ -1158,7 +1351,8 @@ function draw(){
   for(let k=0;k<16;k++){const z=k*7+9-dist%7,id=k+b7+9000;obj.push({z,d:()=>shrub(z,id,P)})}
   const traffic=(G.mode==='trial'||G.mode==='lock')&&LV[G.level].traffic;
   if(traffic){obj.push({z:aheadZ,d:()=>vehicle(aheadZ,-.5,false,n)});if(oncZ>1.8)obj.push({z:oncZ,d:()=>vehicle(oncZ,.5,true,n)})}
-  if(G.signZ>1.5){const z=G.signZ,im=G.signImg;obj.push({z,d:()=>drawSign(z,im,n)})}
+  if(MK)markObjs(MK,obj,n);
+  else if(G.signZ>1.5){const z=G.signZ,im=G.signImg;obj.push({z,d:()=>drawSign(z,im,n)})}
   obj.sort((a,b)=>b.z-a.z).forEach(o=>{ctx.globalAlpha=HZ?1-HZ.f(o.z):1;o.d()});ctx.globalAlpha=1;
   if(n){const r=ctx.createRadialGradient(W*.52,H,0,W*.52,H,H*.8),a=cond==='night'?.3:.22;r.addColorStop(0,`rgba(255,238,190,${a})`);r.addColorStop(1,'rgba(255,238,190,0)');ctx.fillStyle=r;ctx.fillRect(0,hy,W,span)}
   if(cond==='rain'){ctx.strokeStyle='rgba(215,225,235,.55)';ctx.lineWidth=1.1;ctx.beginPath();for(let i=0;i<120;i++){const sp=1+(i%4)*.25,x=((i*97.3)%W+W-((clock*40*sp)%W))%W,y=((i*53.7)%(H+30)+clock*H*1.6*sp)%(H+30)-30;ctx.moveTo(x,y);ctx.lineTo(x-3,y+15)}ctx.stroke();
