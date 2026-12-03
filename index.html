@@ -211,6 +211,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <div class="lang" role="group" data-i18n-aria="langGroup" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button></div>
     <h2 data-i18n="cTitle">Before you start</h2>
     <p class="cbody" data-i18n="cBody"></p>
+    <p class="cbody" id="cSync" data-i18n="cSync" hidden></p>
     <h3 data-i18n="cQs">A few questions about your riding</h3>
     <form id="cForm" novalidate></form>
     <label class="tick"><input type="checkbox" id="cTick"><span data-i18n="cTick"></span></label>
@@ -272,6 +273,8 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
   <section class="panel" id="pData">
     <h2>Researcher data</h2>
     <p class="lead" id="dCount"></p>
+    <p class="small" id="dSync"></p>
+    <div class="row" id="dSendRow" hidden><button class="btn alt" id="dSend">Send waiting answers now</button></div>
     <h3>By mode</h3>
     <table><thead><tr><th>Mode</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dModes"></tbody></table>
     <h3>Design test: official vs redesign</h3>
@@ -313,7 +316,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.5.0';
+const RED='#d42a2a',K='#111',VERSION='0.6.0';
 /* ---------- language: English and Hindi ---------- */
 const I18N={
 en:{
@@ -328,6 +331,8 @@ en:{
  sumTyped:'{got} of {total} earned for player {pid}.',sumAnon:'{got} of {total} earned.',
  playedDays:'Played on {d} days.',playedDay:'Played on 1 day.',notPlayed:'Not played yet.',anonNote:'No player code entered, so this device is saved as {pid}.',
  smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022. The Design test uses draft redesigns.',
+ smallSync:'Research prototype. Answers and response times are saved in this browser and sent to the researcher\'s Google Sheet, under the player code, with no names. Signs follow IRC:67-2022. The Design test uses draft redesigns.',
+ cSync:'Your answers are sent to the researcher\'s Google Sheet for this study, with your player code or a random ID. Your name is never sent.',
  researcherLink:'Researcher data',
  qWhat:'What should you do?',qWhich:'Which sign warns you about this?',lvLabel:'Level {n}: {name}',watch:'Watch the road...',paused:'Paused',
  hudSign:'Sign {i}/{N}',hudScore:'Score {s}',hudStreak:'Streak {k} · x2',signOption:'Sign option {n}',
@@ -366,6 +371,8 @@ hi:{
  sumTyped:'प्लेयर {pid} को {total} में से {got} बैज मिले।',sumAnon:'{total} में से {got} बैज मिले।',
  playedDays:'{d} दिन खेला।',playedDay:'1 दिन खेला।',notPlayed:'अभी तक नहीं खेला।',anonNote:'कोई प्लेयर कोड नहीं डाला गया, इसलिए यह डिवाइस {pid} के नाम से सेव है।',
  smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं। डिज़ाइन टेस्ट में ड्राफ़्ट नए डिज़ाइन हैं।',
+ smallSync:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय इसी ब्राउज़र में सेव होते हैं और शोधकर्ता की Google शीट में भेजे जाते हैं, प्लेयर कोड के साथ, बिना नाम के। संकेत IRC:67-2022 के अनुसार हैं। डिज़ाइन टेस्ट में ड्राफ़्ट नए डिज़ाइन हैं।',
+ cSync:'आपके जवाब इस अध्ययन के लिए शोधकर्ता की Google शीट में भेजे जाते हैं, आपके प्लेयर कोड या एक रैंडम आईडी के साथ। आपका नाम कभी नहीं भेजा जाता।',
  researcherLink:'शोधकर्ता डेटा',
  qWhat:'आपको क्या करना चाहिए?',qWhich:'कौन-सा संकेत इसकी चेतावनी देता है?',lvLabel:'लेवल {n}: {name}',watch:'सड़क पर नज़र रखें...',paused:'रुका हुआ',
  hudSign:'संकेत {i}/{N}',hudScore:'स्कोर {s}',hudStreak:'लगातार {k} · x2',signOption:'संकेत विकल्प {n}',
@@ -566,11 +573,45 @@ const LVBYN=Object.fromEntries(LV.map(L=>[L.n,L]));
 
 /* ---------- storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+/* ---------- study sheet: sends each answer to the researcher's Google Sheet ----------
+   Paste the Apps Script web app link (ends in /exec) into SHEET_URL. Sending only happens on the
+   GitHub Pages copy; the Claude link and local copies keep answers in the browser as before. */
+const SHEET_URL='https://script.google.com/macros/s/AKfycbwCF7vf1RJoNbS9kWsEtLsB4Y5KjSVNABHlFQGSCYy0Q97sHW41liLxftLKp20kiVYdNw/exec';
+const SHEET_KEY='rtr-sheet-1';
+const syncOn=()=>!!SHEET_URL&&!(window.claude&&typeof window.claude.use==='function')&&/(^|\.)github\.io$/.test(location.hostname);
+const CONSENT_V=syncOn()?2:1;/* 2 = wording that says answers go to the sheet */
+let OUTBOX=store.get('rtr_outbox_v1',[])||[],SENT=Number(store.get('rtr_sent_v1',0))||0,sending=false,syncErr='';
+function queueRow(row){if(!syncOn())return;OUTBOX.push(row);store.set('rtr_outbox_v1',OUTBOX);setTimeout(flush,1200)}
+async function flush(keep){
+  if(!syncOn()||sending||!OUTBOX.length)return;
+  sending=true;let again=false;
+  const batch=OUTBOX.slice(0,40);
+  try{
+    const r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({key:SHEET_KEY,rows:batch}),keepalive:!!keep});
+    const j=await r.json();
+    if(j&&j.ok){OUTBOX=OUTBOX.slice(batch.length);store.set('rtr_outbox_v1',OUTBOX);SENT+=batch.length;store.set('rtr_sent_v1',SENT);syncErr='';again=OUTBOX.length>0}
+    else syncErr=(j&&j.error)||'refused';
+  }catch(e){syncErr='offline'}
+  sending=false;
+  if(G.mode==='data')syncStatus();
+  if(again)setTimeout(flush,300);
+}
+function syncStatus(){
+  const on=syncOn(),w=OUTBOX.length;
+  $('#dSync').textContent=!SHEET_URL?'Study sheet: not set up yet. Answers stay in this browser.'
+    :!on?'Study sheet: off on this link. Only the GitHub Pages copy sends answers.'
+    :`Study sheet: connected. ${SENT} answer${SENT===1?'':'s'} sent from this browser`+(w?`, ${w} waiting to send${syncErr==='offline'?' (no connection right now)':syncErr?' (sheet said: '+syncErr+')':''}.`:'.');
+  $('#dSendRow').hidden=!(on&&w);
+}
+addEventListener('online',()=>flush());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush(true)});
+setTimeout(flush,2500);
+
 let ALL=store.get('rtr_rows_v1',[]);if(!Array.isArray(ALL))ALL=[];
 let storeOK=true;
 const COLS=['player','session','level','trial','sign_id','sign_name','options_shown','chosen','correct','timed_out','rt_ms','points','timestamp','device','version','task','design_version','lang','test_round','consent_at','ride_type','riding_years','licence','ride_freq','condition','ride_view'];
 const profiles=()=>store.get('rtr_profile_v1',{})||{};
-const profileFor=pid=>{const p=profiles()[pid];return p&&p.consent_at?p:null};
+const profileFor=pid=>{const p=profiles()[pid];return p&&p.consent_at&&(p.consent_v||1)>=CONSENT_V?p:null};
 const cell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 const toCSV=rows=>[COLS.join(','),...rows.map(r=>COLS.map(c=>cell(r[c])).join(','))].join('\n');
 const coarse=matchMedia('(pointer: coarse)').matches;
@@ -759,7 +800,7 @@ function answer(idx,stamp){
   const label=o=>T.kind==='sign'?SIGNS[o].id:optEN(T.s,o),P=G.profile||{};
   const row={player:G.player,session:G.session,level:L.n,trial:G.i+1,sign_id:T.s.id,sign_name:T.s.name,options_shown:T.opts.map(label).join(' | '),chosen:timedOut?'':label(T.opts[idx]),correct:correct?1:0,timed_out:timedOut?1:0,rt_ms:rt,points:pts,timestamp:new Date().toISOString(),device:coarse?'touch':'mouse',version:VERSION,task:L.task,design_version:T.variant,
     lang:G.lang,test_round:G.testRound,consent_at:P.consent_at||'',ride_type:P.ride_type||'',riding_years:P.riding_years||'',licence:P.licence||'',ride_freq:P.ride_freq||'',condition:G.cond,ride_view:G.rideView};
-  G.rows.push(row);ALL.push(row);storeOK=store.set('rtr_rows_v1',ALL);
+  G.rows.push(row);ALL.push(row);storeOK=store.set('rtr_rows_v1',ALL);queueRow(row);
   G.mode='lock';hud(true);
   if(test){setTimeout(()=>{if(G.mode==='lock'&&G.trial===T){G.i++;if(G.i<G.N)startTrial();else testDone()}},350);return}
   if(correct){sfx('right');if(G.streak===3)setTimeout(()=>sfx('streak'),260)}else{sfx('wrong');buzz([70,50,70])}
@@ -811,7 +852,7 @@ function dataPanel(){
   const dcell=rs=>rs.length?`${pct(rs.filter(isOk).length,rs.length)}<br>${okTime(rs)||'-'}<br><span class="tag">n = ${rs.length}</span>`:'';
   $('#dDesign').innerHTML=DESIGN.map(si=>{const s=SIGNS[si],rs=ALL.filter(r=>taskOf(r)==='design'&&r.sign_id===s.id);return `<tr><td><span class="sg">${signSVG(s,false,true)}${esc(s.name)}</span></td><td class="num dc">${dcell(rs.filter(r=>r.design_version==='official'))}</td><td class="num dc">${dcell(rs.filter(r=>r.design_version==='redesign'))}</td></tr>`}).join('');
   $('#dRows').innerHTML=SIGNS.map(s=>{const rs=ALL.filter(r=>r.sign_id===s.id);return `<tr><td><span class="sg">${signSVG(s)}${esc(s.name)}</span></td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
-  $('#dMsg').textContent='';$('#dText').hidden=true;$('#dConfirm').hidden=true;$('#dDown').hidden=!(dl||standalone());
+  $('#dMsg').textContent='';$('#dText').hidden=true;$('#dConfirm').hidden=true;$('#dDown').hidden=!(dl||standalone());syncStatus();flush();
   show('pData');window.scrollTo({top:0});
 }
 const standalone=()=>!(window.claude&&typeof window.claude.use==='function');
@@ -848,7 +889,7 @@ $('#dDown').addEventListener('click',async()=>{
 });
 $('#dClear').addEventListener('click',()=>{$('#dConfirm').hidden=false});
 $('#dNo').addEventListener('click',()=>{$('#dConfirm').hidden=true});
-$('#dYes').addEventListener('click',()=>{ALL=[];storeOK=store.set('rtr_rows_v1',ALL);store.set('rtr_profile_v1',{});dataPanel();$('#dMsg').textContent='All saved answers and consent records were deleted.'});
+$('#dYes').addEventListener('click',()=>{ALL=[];storeOK=store.set('rtr_rows_v1',ALL);store.set('rtr_profile_v1',{});OUTBOX=[];store.set('rtr_outbox_v1',OUTBOX);SENT=0;store.set('rtr_sent_v1',0);dataPanel();$('#dMsg').textContent='All saved answers and consent records were deleted.'});
 function home(){G.mode='idle';hud(false);hideConseq();$('#anim').classList.remove('on');$('#timer').hidden=true;renderLevels();renderBadges();show('pStart');window.scrollTo({top:0})}
 
 
@@ -916,10 +957,11 @@ $('#cForm').addEventListener('change',checkConsent);
 $('#cTick').addEventListener('change',checkConsent);
 $('#cAgree').addEventListener('click',()=>{
   if(!checkConsent())return;
-  const pid=getPid(),all=profiles();all[pid]={consent_at:new Date().toISOString(),...consentAnswers()};store.set('rtr_profile_v1',all);
+  const pid=getPid(),all=profiles();all[pid]={consent_at:new Date().toISOString(),consent_v:CONSENT_V,...consentAnswers()};store.set('rtr_profile_v1',all);
   startLevel(pendingLevel);
 });
 $('#cNo').addEventListener('click',home);
+$('#dSend').addEventListener('click',()=>{syncErr='';flush();$('#dSync').textContent='Sending...'});
 function testDone(){
   G.mode='done';$('#anim').classList.remove('on');$('#timer').hidden=true;hud(false);
   $('#tdBody').textContent=t('tdBody',{n:G.testRound,pid:G.player});
@@ -1141,6 +1183,7 @@ let last=performance.now();
 function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;clock+=dt;
   speedNow+=(target()-speedNow)*Math.min(1,dt*2.5);dist+=speedNow*dt;
   update(performance.now(),dt);if(W>0&&H>0)draw();requestAnimationFrame(frame)}
+if(syncOn()){$('#cSync').hidden=false;document.querySelector('[data-i18n="smallPrint"]').setAttribute('data-i18n','smallSync')}
 applyLang();requestAnimationFrame(frame);
 caps();window.addEventListener('load',caps);
 }
