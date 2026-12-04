@@ -318,7 +318,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.9.5';
+const RED='#d42a2a',K='#111',VERSION='0.9.6';
 /* ---------- language: English and Hindi ---------- */
 const I18N={
 en:{
@@ -775,7 +775,7 @@ setTimeout(flush,2500);
 
 let ALL=store.get('rtr_rows_v1',[]);if(!Array.isArray(ALL))ALL=[];
 let storeOK=true;
-const COLS=['player','session','level','trial','sign_id','sign_name','options_shown','chosen','correct','timed_out','rt_ms','points','timestamp','device','version','task','design_version','lang','test_round','consent_at','ride_type','riding_years','licence','ride_freq','condition','ride_view'];
+const COLS=['timestamp','player','session','level','trial','sign_id','sign_name','options_shown','chosen','correct','timed_out','rt_ms','points','device','version','task','design_version','lang','test_round','consent_at','ride_type','riding_years','licence','ride_freq','condition','ride_view'];
 const profiles=()=>store.get('rtr_profile_v1',{})||{};
 const profileFor=pid=>{const p=profiles()[pid];return p&&p.consent_at&&(p.consent_v||1)>=CONSENT_V?p:null};
 const cell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
