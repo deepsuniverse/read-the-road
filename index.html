@@ -323,7 +323,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.9.9';
+const RED='#d42a2a',K='#111',VERSION='0.9.10';
 /* ---------- language: English and Hindi ---------- */
 const I18N={
 en:{
@@ -340,7 +340,7 @@ en:{
  smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022.',
  smallSync:'Research prototype. Answers and response times are saved in this browser and sent to the researcher\'s Google Sheet, under the player code, with no names. Signs follow IRC:67-2022.',
  cSync:'Your answers are sent to the researcher\'s Google Sheet for this study, with your player code or a random ID. Your name is never sent.',
- researcherLink:'Researcher data',orgBadge:'Official Assessment for {org}',pidLabelC:'Participant / Employee ID',pidNoteC:'(optional)',
+ researcherLink:'Researcher data',grpStudyC:'Official Assessment',testDescC:'Benchmark test: 10 signs and 8 road markings, no hints or scores.',anonNoteC:'No Participant ID entered, so this device is saved as {pid}.',smallC:'Good Drive Road Safety Lab • Standards aligned with IRC:67-2022.',orgBadge:'Official Assessment for {org}',pidLabelC:'Participant / Employee ID',pidNoteC:'(optional)',
  qWhat:'What should you do?',qMean:'What does this sign mean?',qMeanMk:'What does this road marking mean?',note0:'Taking part in the study? Take the Road test first, before you play any level.',note1:'Next: play Levels 1, 2 and 6, then take the Road test again.',noteReady:'You are ready for your second Road test.',note2:'Both Road tests are done. Thank you for taking part.',testClosed:'You have taken both Road tests.',testsDone:'Road tests done',doneTag:'Done',tdBody1:'Thank you. Your first Road test is saved for player {pid}. Now play Levels 1, 2 and 6, then come back for your second Road test.',tdBody2:'Thank you. Your second Road test is saved for player {pid}. Both tests are done.',qWhich:'Which sign warns you about this?',lvLabel:'Level {n}: {name}',watch:'Watch the road...',paused:'Paused',
  hudSign:'Sign {i}/{N}',hudQ:'Q {i}/{N}',hudScore:'Score {s}',hudStreak:'Streak {k} · x2',signOption:'Sign option {n}',
  correctPts:'Correct, +{p}',timeUp:"Time's up",notQuite:'Not quite',took:'You took {t}.',ranOut:'You ran out of time on this one.',
@@ -380,7 +380,7 @@ hi:{
  smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं।',
  smallSync:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय इसी ब्राउज़र में सेव होते हैं और शोधकर्ता की Google शीट में भेजे जाते हैं, प्लेयर कोड के साथ, बिना नाम के। संकेत IRC:67-2022 के अनुसार हैं।',
  cSync:'आपके जवाब इस अध्ययन के लिए शोधकर्ता की Google शीट में भेजे जाते हैं, आपके प्लेयर कोड या एक रैंडम आईडी के साथ। आपका नाम कभी नहीं भेजा जाता।',
- researcherLink:'शोधकर्ता डेटा',orgBadge:'{org} के लिए आधिकारिक मूल्यांकन',pidLabelC:'प्रतिभागी / कर्मचारी आईडी',pidNoteC:'(वैकल्पिक)',
+ researcherLink:'शोधकर्ता डेटा',grpStudyC:'आधिकारिक मूल्यांकन',testDescC:'बेंचमार्क टेस्ट: 10 संकेत और 8 सड़क चिह्न, बिना संकेत या स्कोर के।',anonNoteC:'कोई प्रतिभागी आईडी नहीं डाली गई, इसलिए यह डिवाइस {pid} के नाम से सेव है।',smallC:'गुड ड्राइव रोड सेफ्टी लैब • मानक IRC:67-2022 के अनुरूप।',orgBadge:'{org} के लिए आधिकारिक मूल्यांकन',pidLabelC:'प्रतिभागी / कर्मचारी आईडी',pidNoteC:'(वैकल्पिक)',
  qWhat:'आपको क्या करना चाहिए?',qMean:'इस संकेत का क्या मतलब है?',qMeanMk:'सड़क की इस मार्किंग का क्या मतलब है?',note0:'अध्ययन में भाग ले रहे हैं? कोई भी लेवल खेलने से पहले रोड टेस्ट दें।',note1:'अगला कदम: लेवल 1, 2 और 6 खेलें, फिर रोड टेस्ट दोबारा दें।',noteReady:'अब आप दूसरा रोड टेस्ट दे सकते हैं।',note2:'दोनों रोड टेस्ट पूरे हो गए। भाग लेने के लिए धन्यवाद।',testClosed:'आप दोनों रोड टेस्ट दे चुके हैं।',testsDone:'रोड टेस्ट पूरे',doneTag:'पूरा',tdBody1:'धन्यवाद। प्लेयर {pid} का पहला रोड टेस्ट सेव हो गया है। अब लेवल 1, 2 और 6 खेलें, फिर दूसरा रोड टेस्ट देने वापस आएँ।',tdBody2:'धन्यवाद। प्लेयर {pid} का दूसरा रोड टेस्ट सेव हो गया है। दोनों टेस्ट पूरे हो गए।',qWhich:'कौन-सा संकेत इसकी चेतावनी देता है?',lvLabel:'लेवल {n}: {name}',watch:'सड़क पर नज़र रखें...',paused:'रुका हुआ',
  hudSign:'संकेत {i}/{N}',hudQ:'सवाल {i}/{N}',hudScore:'स्कोर {s}',hudStreak:'लगातार {k} · x2',signOption:'संकेत विकल्प {n}',
  correctPts:'सही, +{p}',timeUp:'समय खत्म',notQuite:'सही नहीं',took:'आपने {t} लिए।',ranOut:'इस बार समय खत्म हो गया।',
@@ -456,7 +456,7 @@ let LANG=(()=>{try{const v=localStorage.getItem('rtr_lang');return v==='"hi"'?'h
 const t=(k,v)=>{let s=(I18N[LANG]&&I18N[LANG][k])??I18N.en[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(String(v[x]));return s};
 const sx=(s,f)=>LANG==='hi'&&SIGN_HI[s.id]?SIGN_HI[s.id][f]:s[f];
 const lvName=L=>LANG==='hi'&&LV_HI[L.n]?LV_HI[L.n].name:L.name;
-const lvDesc=L=>LANG==='hi'&&LV_HI[L.n]?LV_HI[L.n].desc:L.desc;
+const lvDesc=L=>!RESEARCH&&L.task==='test'?t('testDescC'):LANG==='hi'&&LV_HI[L.n]?LV_HI[L.n].desc:L.desc;
 const lvDone=L=>LANG==='hi'&&LV_HI[L.n]&&LV_HI[L.n].done?LV_HI[L.n].done:L.done;
 const bName=b=>LANG==='hi'&&BADGE_HI[b.id]?BADGE_HI[b.id].name:b.name;
 const bDesc=b=>LANG==='hi'&&BADGE_HI[b.id]?BADGE_HI[b.id].desc:b.desc;
@@ -879,7 +879,7 @@ function renderBadges(){
   const pid=shownPid(),got=earned(pid),S=statsFor(pid);
   $('#badges').innerHTML=BADGES.map(b=>badgeHTML(b,got.has(b.id),b.id===selBadge)).join('');
   const typed=cleanPid($('#pid').value),played=S.days?(S.days===1?t('playedDay'):t('playedDays',{d:S.days})):t('notPlayed'),v={got:got.size,total:BADGES.length,pid};
-  $('#bdSum').textContent=typed?`${t('sumTyped',v)} ${played}`:`${t('sumAnon',v)} ${played} ${t('anonNote',v)}`;
+  $('#bdSum').textContent=typed?`${t('sumTyped',v)} ${played}`:`${t('sumAnon',v)} ${played} ${t(RESEARCH?'anonNote':'anonNoteC',v)}`;
   showBadgeInfo($('#bdInfo'),selBadge,got);
   $('#toAlbum').textContent=t('albumBtn',{n:albumSet(pid).size});
   renderRide();
@@ -905,7 +905,7 @@ const fmtS=ms=>t('sec',{v:(ms/1000).toFixed(1)});
 function renderLevels(){
   const best=store.get('rtr_best_v1',{})||{};
   const item=(L,i)=>{const b=Number(best[L.n])||0;return `<button class="lv" data-l="${i}" aria-pressed="${i===G.sel}"><span class="n">${L.task==='test'?'T':L.n}</span><span><span class="t">${esc(lvName(L))}</span><span class="d">${esc(lvDesc(L))}</span></span><span class="best">${b&&L.task!=='test'?esc(t('best',{n:b})):''}</span></button>`};
-  const pid=shownPid(),order=[TEST_IDX,1,2,7,8,9,10,3],head={[TEST_IDX]:'grpStudy',1:'grpMain',7:'grpCond',10:'grpMarks',3:'grpExtra'};
+  const pid=shownPid(),order=[TEST_IDX,1,2,7,8,9,10,3],head={[TEST_IDX]:RESEARCH?'grpStudy':'grpStudyC',1:'grpMain',7:'grpCond',10:'grpMarks',3:'grpExtra'};
   const item2=(L,i)=>{if(unlockedL(L,pid))return item(L,i);return `<button class="lv locked" data-l="${i}" aria-pressed="${i===G.sel}" aria-disabled="true"><span class="n">${L.task==='test'?'T':L.n}</span><span><span class="t">${esc(lvName(L))} · ${esc(L.task==='test'?t('doneTag'):t('locked'))}</span><span class="d">${esc(L.task==='test'?lockHint(L,pid):lvDesc(L))}</span>${L.task==='test'?'':`<span class="lk"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.2" width="8" height="6" rx="1.3" fill="currentColor"/><path d="M3.9 5.4V3.9a2.1 2.1 0 0 1 4.2 0v1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>${esc(t('opensAfter',{name:qNames(lockNeed(L,pid))}))}</span>`}</span><span class="best"></span></button>`};
   $('#levels').innerHTML=order.map(i=>(head[i]?`<p class="group">${esc(t(head[i]))}</p>`:'')+item2(LV[i],i)+(i===TEST_IDX?studyNote(pid):'')).join('');
   const L=LV[G.sel],un=unlockedL(L,pid);$('#go').disabled=!un;
@@ -1514,7 +1514,7 @@ function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
   speedNow+=(target()-speedNow)*Math.min(1,dt*2.5);dist+=speedNow*dt;
   update(performance.now(),dt);if(W>0&&H>0)draw();requestAnimationFrame(frame)}
 if(syncOn()){$('#cSync').hidden=false;document.querySelector('[data-i18n="smallPrint"]').setAttribute('data-i18n','smallSync')}
-if(!RESEARCH){$('[data-i18n="pidLabel"]').dataset.i18n='pidLabelC';$('[data-i18n="pidNote"]').dataset.i18n='pidNoteC';$('#pid').dataset.i18nPh='pidPhC'}
+if(!RESEARCH){document.querySelector('[data-i18n="smallSync"],[data-i18n="smallPrint"]').dataset.i18n='smallC';$('[data-i18n="pidLabel"]').dataset.i18n='pidLabelC';$('[data-i18n="pidNote"]').dataset.i18n='pidNoteC';$('#pid').dataset.i18nPh='pidPhC'}
 function applyRes(){$('#toData').style.display=RES_UI?'':'none';if(!RES_UI&&G.mode==='data')home()}
 document.addEventListener('keydown',e=>{
   if(RESEARCH||!e.shiftKey||e.code!=='KeyR'||!(e.ctrlKey||e.metaKey||e.altKey))return;
