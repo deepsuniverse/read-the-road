@@ -333,7 +333,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.9.13';
+const RED='#d42a2a',K='#111',VERSION='0.9.15';
 /* ---------- language: English and Hindi ---------- */
 const I18N={
 en:{
@@ -350,6 +350,7 @@ en:{
  smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022.',
  smallSync:'Research prototype. Answers and response times are saved in this browser and sent to the researcher\'s Google Sheet, under the player code, with no names. Signs follow IRC:67-2022.',
  cSync:'Your answers are sent to the researcher\'s Google Sheet for this study, with your player code or a random ID. Your name is never sent.',
+ cSyncC:'Your answers are saved by Good Drive Road Safety Lab for this assessment, with your Participant ID or a random ID. Your name is never sent.',
  researcherLink:'Researcher data',grpStudyC:'Official Assessment',testDescC:'Benchmark test: 10 signs and 8 road markings, no hints or scores.',anonNoteC:'No Participant ID entered, so this device is saved as {pid}.',smallC:'Good Drive Road Safety Lab • Standards aligned with IRC:67-2022.',orgBadge:'Official Assessment for {org}',nameLabel:'Full Name (for Certificate, optional)',namePh:'e.g., Amanpreet Singh',nameNote:'Only used to print your certificate. It stays on this device and is not sent to us.',certBtn:'Download Road Readiness Certificate (PNG)',tierD:'Road Ready — Distinction',tierP:'Road Ready — Proficient',tierN:'Needs Practice — Retake Recommended',tierNote:'{ok} of {n} correct ({p}%), average {ms} ms.',certSaved:'Certificate downloaded.',certFail:'The certificate could not be created on this device.',pidLabelC:'Participant / Employee ID',pidNoteC:'(optional)',
  qWhat:'What should you do?',qMean:'What does this sign mean?',qMeanMk:'What does this road marking mean?',note0:'Taking part in the study? Take the Road test first, before you play any level.',note1:'Next: play Levels 1, 2 and 6, then take the Road test again.',noteReady:'You are ready for your second Road test.',note2:'Both Road tests are done. Thank you for taking part.',testClosed:'You have taken both Road tests.',testsDone:'Road tests done',doneTag:'Done',tdBody1:'Thank you. Your first Road test is saved for player {pid}. Now play Levels 1, 2 and 6, then come back for your second Road test.',tdBody2:'Thank you. Your second Road test is saved for player {pid}. Both tests are done.',qWhich:'Which sign warns you about this?',lvLabel:'Level {n}: {name}',watch:'Watch the road...',paused:'Paused',
  hudSign:'Sign {i}/{N}',hudQ:'Q {i}/{N}',hudScore:'Score {s}',hudStreak:'Streak {k} · x2',signOption:'Sign option {n}',
@@ -363,7 +364,7 @@ en:{
  shYes:'Yes, reset',shCancel:'Cancel',toastReset:'Badges, album and best scores reset for {pid}. Research data is kept.',
  cTitle:'Before you start',
  cBody:'This game is part of a PhD research study on road signs at the Department of Multimedia, Lovely Professional University. It records your answers and how fast you answer, under your player code. It does not ask for your name. Taking part is voluntary, and you can stop at any time without giving a reason. If you have questions, ask the researcher who gave you this link.',
- cBodyC:'This game is part of a PhD research study on road signs at the Department of Multimedia, Lovely Professional University. It records your answers and how fast you answer, under your player code. It does not ask for your name, except an optional name you can type to print your certificate, which stays on your device and is not sent to us. Taking part is voluntary, and you can stop at any time without giving a reason. If you have questions, ask the researcher who gave you this link.',
+ cBodyC:'This is a road-sign assessment run by Good Drive Road Safety Lab. It records your answers and how fast you answer, under your Participant ID. It does not ask for your name, except an optional name you can type to print your certificate, which stays on your device and is not sent to us. Taking part is voluntary, and you can stop at any time without giving a reason. If you have questions, ask the person who gave you this link.',
  cQs:'A few questions about your riding',cTick:'I have read the above and I agree to take part.',cAgree:'Agree and start',cNotNow:'Not now',
  cHint:'Please answer all four questions and tick the box to continue.',
  tdTitle:'Test complete',tdBody:'Thank you. This was test {n} for player {pid}. Your answers are saved.',you:'You',
@@ -391,6 +392,7 @@ hi:{
  smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं।',
  smallSync:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय इसी ब्राउज़र में सेव होते हैं और शोधकर्ता की Google शीट में भेजे जाते हैं, प्लेयर कोड के साथ, बिना नाम के। संकेत IRC:67-2022 के अनुसार हैं।',
  cSync:'आपके जवाब इस अध्ययन के लिए शोधकर्ता की Google शीट में भेजे जाते हैं, आपके प्लेयर कोड या एक रैंडम आईडी के साथ। आपका नाम कभी नहीं भेजा जाता।',
+ cSyncC:'आपके जवाब इस मूल्यांकन के लिए गुड ड्राइव रोड सेफ्टी लैब द्वारा सेव किए जाते हैं, आपके प्रतिभागी आईडी या एक रैंडम आईडी के साथ। आपका नाम कभी नहीं भेजा जाता।',
  researcherLink:'शोधकर्ता डेटा',grpStudyC:'आधिकारिक मूल्यांकन',testDescC:'बेंचमार्क टेस्ट: 10 संकेत और 8 सड़क चिह्न, बिना संकेत या स्कोर के।',anonNoteC:'कोई प्रतिभागी आईडी नहीं डाली गई, इसलिए यह डिवाइस {pid} के नाम से सेव है।',smallC:'गुड ड्राइव रोड सेफ्टी लैब • मानक IRC:67-2022 के अनुरूप।',orgBadge:'{org} के लिए आधिकारिक मूल्यांकन',nameLabel:'पूरा नाम (प्रमाणपत्र के लिए, वैकल्पिक)',namePh:'उदा., अमनप्रीत सिंह',nameNote:'सिर्फ़ आपका प्रमाणपत्र छापने के लिए। यह इसी डिवाइस पर रहता है और हमें नहीं भेजा जाता।',certBtn:'रोड रेडीनेस प्रमाणपत्र डाउनलोड करें',tierD:'सड़क के लिए तैयार — विशिष्ट',tierP:'सड़क के लिए तैयार — कुशल',tierN:'अभ्यास की ज़रूरत — दोबारा टेस्ट दें',tierNote:'{n} में से {ok} सही ({p}%), औसत {ms} मिलीसेकंड।',certSaved:'प्रमाणपत्र डाउनलोड हो गया।',certFail:'इस डिवाइस पर प्रमाणपत्र नहीं बन सका।',pidLabelC:'प्रतिभागी / कर्मचारी आईडी',pidNoteC:'(वैकल्पिक)',
  qWhat:'आपको क्या करना चाहिए?',qMean:'इस संकेत का क्या मतलब है?',qMeanMk:'सड़क की इस मार्किंग का क्या मतलब है?',note0:'अध्ययन में भाग ले रहे हैं? कोई भी लेवल खेलने से पहले रोड टेस्ट दें।',note1:'अगला कदम: लेवल 1, 2 और 6 खेलें, फिर रोड टेस्ट दोबारा दें।',noteReady:'अब आप दूसरा रोड टेस्ट दे सकते हैं।',note2:'दोनों रोड टेस्ट पूरे हो गए। भाग लेने के लिए धन्यवाद।',testClosed:'आप दोनों रोड टेस्ट दे चुके हैं।',testsDone:'रोड टेस्ट पूरे',doneTag:'पूरा',tdBody1:'धन्यवाद। प्लेयर {pid} का पहला रोड टेस्ट सेव हो गया है। अब लेवल 1, 2 और 6 खेलें, फिर दूसरा रोड टेस्ट देने वापस आएँ।',tdBody2:'धन्यवाद। प्लेयर {pid} का दूसरा रोड टेस्ट सेव हो गया है। दोनों टेस्ट पूरे हो गए।',qWhich:'कौन-सा संकेत इसकी चेतावनी देता है?',lvLabel:'लेवल {n}: {name}',watch:'सड़क पर नज़र रखें...',paused:'रुका हुआ',
  hudSign:'संकेत {i}/{N}',hudQ:'सवाल {i}/{N}',hudScore:'स्कोर {s}',hudStreak:'लगातार {k} · x2',signOption:'संकेत विकल्प {n}',
@@ -404,7 +406,7 @@ hi:{
  shYes:'हाँ, रीसेट करें',shCancel:'रद्द करें',toastReset:'{pid} के बैज, एल्बम और सर्वश्रेष्ठ स्कोर रीसेट हो गए। शोध डेटा सुरक्षित है।',
  cTitle:'शुरू करने से पहले',
  cBody:'यह खेल लवली प्रोफेशनल यूनिवर्सिटी के मल्टीमीडिया विभाग में सड़क संकेतों पर हो रहे एक पीएचडी शोध अध्ययन का हिस्सा है। यह आपके प्लेयर कोड के साथ आपके जवाब और जवाब देने की गति दर्ज करता है। यह आपका नाम नहीं पूछता। भाग लेना आपकी इच्छा पर है, और आप बिना कारण बताए कभी भी रुक सकते हैं। कोई सवाल हो तो उस शोधकर्ता से पूछें जिसने आपको यह लिंक दिया है।',
- cBodyC:'यह खेल लवली प्रोफेशनल यूनिवर्सिटी के मल्टीमीडिया विभाग में सड़क संकेतों पर हो रहे एक पीएचडी शोध अध्ययन का हिस्सा है। यह आपके प्लेयर कोड के साथ आपके जवाब और जवाब देने की गति दर्ज करता है। यह आपका नाम नहीं पूछता, सिर्फ़ प्रमाणपत्र छपवाने के लिए आप चाहें तो अपना नाम लिख सकते हैं, जो आपके डिवाइस पर ही रहता है और हमें नहीं भेजा जाता। भाग लेना आपकी इच्छा पर है, और आप बिना कारण बताए कभी भी रुक सकते हैं। कोई सवाल हो तो उस शोधकर्ता से पूछें जिसने आपको यह लिंक दिया है।',
+ cBodyC:'यह गुड ड्राइव रोड सेफ्टी लैब द्वारा कराया जा रहा सड़क संकेत मूल्यांकन है। यह आपकी प्रतिभागी आईडी के साथ आपके जवाब और जवाब देने की गति दर्ज करता है। यह आपका नाम नहीं पूछता, सिर्फ़ प्रमाणपत्र छपवाने के लिए आप चाहें तो अपना नाम लिख सकते हैं, जो आपके डिवाइस पर ही रहता है और हमें नहीं भेजा जाता। भाग लेना आपकी इच्छा पर है, और आप बिना कारण बताए कभी भी रुक सकते हैं। कोई सवाल हो तो उस व्यक्ति से पूछें जिसने आपको यह लिंक दिया है।',
  cQs:'आपकी सवारी के बारे में कुछ सवाल',cTick:'मैंने ऊपर लिखी बातें पढ़ ली हैं और मैं भाग लेने के लिए सहमत हूँ।',cAgree:'सहमत हूँ, शुरू करें',cNotNow:'अभी नहीं',
  cHint:'आगे बढ़ने के लिए चारों सवालों के जवाब दें और बॉक्स पर टिक करें।',
  tdTitle:'टेस्ट पूरा',tdBody:'धन्यवाद। यह प्लेयर {pid} का टेस्ट {n} था। आपके जवाब सेव हो गए हैं।',you:'आप',
@@ -760,7 +762,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const urlParams=new URLSearchParams(window.location.search);
 const ORG=(()=>{const o=urlParams.get('org');if(!o)return'';
   /* plain text only: no control characters, no leading = + - @ (spreadsheet formulas), 60 characters at most */
-  return o.replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').replace(/\s+/g,' ').trim().slice(0,60).replace(/^[=+\-@\s]+/,'').trim()})();
+  return o.replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').replace(/\s+/g,' ').trim().slice(0,60).replace(/^[=+\-@\s]+/,'').trim().replace(/^default$/i,'Default (client)')})();
 /* mode: the plain address is the research study; ?org=Name makes it a client (commercial) link; ?mode=research or ?mode=commercial force one or the other */
 const RESEARCH=(()=>{const m=urlParams.get('mode');return m==='research'||(m!=='commercial'&&!ORG)})();
 let RES_UI=RESEARCH;/* the Researcher data button: always on in research mode, hidden otherwise until Ctrl+Shift+R */
@@ -769,16 +771,26 @@ let RES_UI=RESEARCH;/* the Researcher data button: always on in research mode, h
    GitHub Pages copy; the Claude link and local copies keep answers in the browser as before. */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbwCF7vf1RJoNbS9kWsEtLsB4Y5KjSVNABHlFQGSCYy0Q97sHW41liLxftLKp20kiVYdNw/exec';
 const SHEET_KEY='rtr-sheet-1';
-const syncOn=()=>!!SHEET_URL&&!(window.claude&&typeof window.claude.use==='function')&&/(^|\.)github\.io$|^(readtheroad|roadsafety)\.gooddrive\.in$/.test(location.hostname);
+/* Client (?org=) answers go to their own sheet, never to the study sheet. Paste that sheet's script link (ends in /exec)
+   between the quotes. While it is empty, client answers stay in the browser and nothing is sent. */
+const SHEET_URL_B2B='https://script.google.com/macros/s/AKfycbwpJjYE8hwPWP2hAvVd8ILwfzz3IH2DBQBN2aB0vinuX04e9QXrlI-V1F44tR9U5_6jVw/exec';
+const SHEET_KEY_B2B='rtr-b2b-1';
+const hostOk=()=>!(window.claude&&typeof window.claude.use==='function')&&/(^|\.)github\.io$|^(readtheroad|roadsafety)\.gooddrive\.in$/.test(location.hostname);
+const urlFor=d=>d==='b'?SHEET_URL_B2B:SHEET_URL;
+const keyFor=d=>d==='b'?SHEET_KEY_B2B:SHEET_KEY;
+const MYDEST=RESEARCH?'r':'b';
+const syncOn=()=>!!urlFor(MYDEST)&&hostOk();
 const CONSENT_V=syncOn()?2:1;/* 2 = wording that says answers go to the sheet */
 let OUTBOX=store.get('rtr_outbox_v1',[])||[],SENT=Number(store.get('rtr_sent_v1',0))||0,sending=false,syncErr='';
-function queueRow(row){if(!syncOn())return;OUTBOX.push(row);store.set('rtr_outbox_v1',OUTBOX);setTimeout(flush,1200)}
+function queueRow(row){if(!syncOn())return;row.dest=MYDEST;OUTBOX.push(row);store.set('rtr_outbox_v1',OUTBOX);setTimeout(flush,1200)}
 async function flush(keep){
-  if(!syncOn()||sending||!OUTBOX.length)return;
+  if(!hostOk()||sending||!OUTBOX.length)return;
+  const d0=OUTBOX[0].dest==='b'?'b':'r';
+  if(!urlFor(d0)){OUTBOX=OUTBOX.filter(x=>(x.dest==='b'?'b':'r')!==d0);store.set('rtr_outbox_v1',OUTBOX);if(OUTBOX.length)setTimeout(flush,50);return}
   sending=true;let again=false;
-  const batch=OUTBOX.slice(0,40);
+  const batch=[];for(const x of OUTBOX){if((x.dest==='b'?'b':'r')!==d0||batch.length>=40)break;batch.push(x)}
   try{
-    const r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({key:SHEET_KEY,rows:batch}),keepalive:!!keep});
+    const r=await fetch(urlFor(d0),{method:'POST',body:JSON.stringify({key:keyFor(d0),rows:batch}),keepalive:!!keep});
     const j=await r.json();
     if(j&&j.ok){OUTBOX=OUTBOX.slice(batch.length);store.set('rtr_outbox_v1',OUTBOX);SENT+=batch.length;store.set('rtr_sent_v1',SENT);syncErr='';again=OUTBOX.length>0}
     else syncErr=(j&&j.error)||'refused';
@@ -789,7 +801,7 @@ async function flush(keep){
 }
 function syncStatus(){
   const on=syncOn(),w=OUTBOX.length;
-  $('#dSync').textContent=!SHEET_URL?'Study sheet: not set up yet. Answers stay in this browser.'
+  $('#dSync').textContent=!urlFor(MYDEST)?'Study sheet: not set up yet. Answers stay in this browser.'
     :!on?'Study sheet: off on this link. Only the GitHub Pages copy sends answers.'
     :`Study sheet: connected. ${SENT} answer${SENT===1?'':'s'} sent from this browser`+(w?`, ${w} waiting to send${syncErr==='offline'?' (no connection right now)':syncErr?' (sheet said: '+syncErr+')':''}.`:'.');
   $('#dSendRow').hidden=!(on&&w);
@@ -1001,7 +1013,7 @@ function answer(idx,stamp){
   document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(test){if(i===idx)b.classList.add('picked')}else if(T.opts[i]===target)b.classList.add('right');else if(i===idx)b.classList.add('wrong')});
   const label=o=>T.kind==='sign'?SIGNS[o].id:optEN(T.s,o,T.test),P=G.profile||{};
   const row={player:G.player,session:G.session,level:L.n,trial:G.i+1,sign_id:T.s.id,sign_name:T.s.name,options_shown:T.opts.map(label).join(' | '),chosen:timedOut?'':label(T.opts[idx]),correct:correct?1:0,timed_out:timedOut?1:0,rt_ms:rt,points:pts,timestamp:new Date().toISOString(),device:coarse?'touch':'mouse',version:VERSION,task:L.task,design_version:T.variant,
-    lang:G.lang,test_round:G.testRound,consent_at:P.consent_at||'',ride_type:P.ride_type||'',riding_years:P.riding_years||'',licence:P.licence||'',ride_freq:P.ride_freq||'',condition:G.cond,ride_view:G.rideView,org_name:ORG||'default'};
+    lang:G.lang,test_round:G.testRound,consent_at:P.consent_at||'',ride_type:P.ride_type||'',riding_years:P.riding_years||'',licence:P.licence||'',ride_freq:P.ride_freq||'',condition:G.cond,ride_view:G.rideView,org_name:ORG||(RESEARCH?'default':'Demo')};
   G.rows.push(row);ALL.push(row);storeOK=store.set('rtr_rows_v1',ALL);queueRow(row);
   G.mode='lock';hud(true);
   if(test){setTimeout(()=>{if(G.mode==='lock'&&G.trial===T){G.i++;if(G.i<G.N)startTrial();else testDone()}},350);return}
@@ -1604,7 +1616,7 @@ let last=performance.now();
 function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;clock+=dt;
   speedNow+=(target()-speedNow)*Math.min(1,dt*2.5);dist+=speedNow*dt;
   update(performance.now(),dt);if(W>0&&H>0)draw();requestAnimationFrame(frame)}
-if(syncOn()){$('#cSync').hidden=false;document.querySelector('[data-i18n="smallPrint"]').setAttribute('data-i18n','smallSync')}
+if(syncOn()){$('#cSync').hidden=false;if(!RESEARCH)$('#cSync').dataset.i18n='cSyncC';document.querySelector('[data-i18n="smallPrint"]').setAttribute('data-i18n','smallSync')}
 if(!RESEARCH){$('#nameRow').hidden=!ORG;document.querySelector('[data-i18n="cBody"]').dataset.i18n='cBodyC';document.querySelector('[data-i18n="smallSync"],[data-i18n="smallPrint"]').dataset.i18n='smallC';$('[data-i18n="pidLabel"]').dataset.i18n='pidLabelC';$('[data-i18n="pidNote"]').dataset.i18n='pidNoteC';$('#pid').dataset.i18nPh='pidPhC'}
 function applyRes(){$('#toData').style.display=RES_UI?'':'none';if(!RES_UI&&G.mode==='data')home()}
 document.addEventListener('keydown',e=>{
