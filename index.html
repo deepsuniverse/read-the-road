@@ -58,6 +58,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-of
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .row .btn{flex:1 1 150px}
 .small{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.45}
+.orgb{display:inline-block;margin:0 0 10px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mute);font-size:13px;line-height:1.4;max-width:100%;overflow-wrap:anywhere}.orgb[hidden]{display:none}
 .linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;padding:8px 0;cursor:pointer;min-height:44px}
 .q{font:700 21px/1.2 'Baloo 2',sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .q span{font:500 14px Hind,sans-serif;color:var(--mute)}
@@ -185,6 +186,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
   <div class="timer" id="timer" hidden><i id="tbar"></i></div>
 
   <section class="panel on" id="pStart">
+    <p class="orgb" data-orgb hidden></p>
     <div class="toolsrow"><div class="lang" role="group" data-i18n-aria="langGroup" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button></div><button class="sndbtn" id="sndBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="sndLbl">Sound on</span></button></div>
     <h1 data-i18n="h1">Spot the sign. Make the right move.</h1>
     <p class="lead" data-i18n="lead"></p>
@@ -222,6 +224,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
   </section>
 
   <section class="panel" id="pTestDone">
+    <p class="orgb" data-orgb hidden></p>
     <h2 data-i18n="tdTitle">Test complete</h2>
     <p class="lead" id="tdBody"></p>
     <div class="row"><button class="btn" id="tdHome" data-i18n="backStart">Back to start</button></div>
@@ -258,6 +261,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
   </section>
 
   <section class="panel" id="pRes">
+    <p class="orgb" data-orgb hidden></p>
     <h2 id="resTitle">Level done</h2>
     <div class="stats">
       <div class="stat"><b id="rScore">0</b><span data-i18n="statScore">Score</span></div>
@@ -284,6 +288,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <h3>Road markings (Eyes on the lines)</h3>
     <table><thead><tr><th>Marking</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dMarks"></tbody></table>
     <p class="small">Avg. time counts correct answers only. The CSV has one row per answer: player, session, level, trial, sign, options in the order shown, choice, correct, timed out, response time in ms, points, timestamp, device, version, task, design version, language, test round, consent time and the four riding answers. Options and choices are always saved in English, whatever language was shown. In Eyes on the lines (task marking, level 6, eight markings), sign_id and sign_name hold the road marking; the same mk_ ids appear in Road test rows (task test).</p>
+    <p class="small">The CSV has one row per answer. The last column, org_name, holds the organisation from the link (?org=), or "default" when there was none. The sheet adds received_at after it.</p>
     <div class="row"><button class="btn" id="dDown" hidden>Download CSV</button><button class="btn alt" id="dCopy">Copy CSV</button></div>
     <p class="msg" id="dMsg"></p>
     <textarea id="dText" hidden readonly aria-label="CSV data"></textarea>
@@ -318,14 +323,14 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.9.6';
+const RED='#d42a2a',K='#111',VERSION='0.9.9';
 /* ---------- language: English and Hindi ---------- */
 const I18N={
 en:{
  restartBtn:'Restart',canvasAria:"Road ahead, seen over a two-wheeler's handlebars",langGroup:'Language',
  h1:'Spot the sign. Make the right move.',
  lead:'Ten Indian road signs and eight road markings, seen from your two-wheeler. Pick what you should do, as fast as you can. A short clip explains each one after you answer.',
- pidLabel:'Player code',pidNote:'(from the researcher, optional)',pidPh:'For example R014',
+ pidLabel:'Player code',pidNote:'(from the researcher, optional)',pidPh:'For example R014',pidPhC:'For example E014',
  grpStudy:'For the study',grpMain:'Game levels',grpExtra:'Extra modes',grpMarks:'Road markings',best:'Best {n}',
  startLevel:'Start level {n}',startTest:'Start the Road test',startMode:'Start: {name}',
  badgesH:'Your badges',legend:'Red with a green tick means earned. Grey means not earned yet. Tap any badge to read about it.',
@@ -335,7 +340,7 @@ en:{
  smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022.',
  smallSync:'Research prototype. Answers and response times are saved in this browser and sent to the researcher\'s Google Sheet, under the player code, with no names. Signs follow IRC:67-2022.',
  cSync:'Your answers are sent to the researcher\'s Google Sheet for this study, with your player code or a random ID. Your name is never sent.',
- researcherLink:'Researcher data',
+ researcherLink:'Researcher data',orgBadge:'Official Assessment for {org}',pidLabelC:'Participant / Employee ID',pidNoteC:'(optional)',
  qWhat:'What should you do?',qMean:'What does this sign mean?',qMeanMk:'What does this road marking mean?',note0:'Taking part in the study? Take the Road test first, before you play any level.',note1:'Next: play Levels 1, 2 and 6, then take the Road test again.',noteReady:'You are ready for your second Road test.',note2:'Both Road tests are done. Thank you for taking part.',testClosed:'You have taken both Road tests.',testsDone:'Road tests done',doneTag:'Done',tdBody1:'Thank you. Your first Road test is saved for player {pid}. Now play Levels 1, 2 and 6, then come back for your second Road test.',tdBody2:'Thank you. Your second Road test is saved for player {pid}. Both tests are done.',qWhich:'Which sign warns you about this?',lvLabel:'Level {n}: {name}',watch:'Watch the road...',paused:'Paused',
  hudSign:'Sign {i}/{N}',hudQ:'Q {i}/{N}',hudScore:'Score {s}',hudStreak:'Streak {k} · x2',signOption:'Sign option {n}',
  correctPts:'Correct, +{p}',timeUp:"Time's up",notQuite:'Not quite',took:'You took {t}.',ranOut:'You ran out of time on this one.',
@@ -365,7 +370,7 @@ hi:{
  restartBtn:'फिर से',canvasAria:'दोपहिया के हैंडल के ऊपर से दिखती आगे की सड़क',langGroup:'भाषा',
  h1:'संकेत पहचानें। सही कदम उठाएँ।',
  lead:'अपने दोपहिया से दिखने वाले दस भारतीय सड़क संकेत और आठ सड़क मार्किंग। जितनी जल्दी हो सके, चुनें कि आपको क्या करना चाहिए। हर जवाब के बाद एक छोटी क्लिप उसका मतलब समझाती है।',
- pidLabel:'प्लेयर कोड',pidNote:'(शोधकर्ता से, वैकल्पिक)',pidPh:'जैसे R014',
+ pidLabel:'प्लेयर कोड',pidNote:'(शोधकर्ता से, वैकल्पिक)',pidPh:'जैसे R014',pidPhC:'जैसे E014',
  grpStudy:'अध्ययन के लिए',grpMain:'खेल के लेवल',grpExtra:'अतिरिक्त मोड',grpMarks:'सड़क की मार्किंग',best:'सर्वश्रेष्ठ {n}',
  startLevel:'लेवल {n} शुरू करें',startTest:'रोड टेस्ट शुरू करें',startMode:'शुरू करें: {name}',
  badgesH:'आपके बैज',legend:'हरे टिक वाला लाल बैज मतलब मिल गया। ग्रे मतलब अभी नहीं मिला। किसी भी बैज पर टैप करके उसके बारे में पढ़ें।',
@@ -375,7 +380,7 @@ hi:{
  smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं।',
  smallSync:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय इसी ब्राउज़र में सेव होते हैं और शोधकर्ता की Google शीट में भेजे जाते हैं, प्लेयर कोड के साथ, बिना नाम के। संकेत IRC:67-2022 के अनुसार हैं।',
  cSync:'आपके जवाब इस अध्ययन के लिए शोधकर्ता की Google शीट में भेजे जाते हैं, आपके प्लेयर कोड या एक रैंडम आईडी के साथ। आपका नाम कभी नहीं भेजा जाता।',
- researcherLink:'शोधकर्ता डेटा',
+ researcherLink:'शोधकर्ता डेटा',orgBadge:'{org} के लिए आधिकारिक मूल्यांकन',pidLabelC:'प्रतिभागी / कर्मचारी आईडी',pidNoteC:'(वैकल्पिक)',
  qWhat:'आपको क्या करना चाहिए?',qMean:'इस संकेत का क्या मतलब है?',qMeanMk:'सड़क की इस मार्किंग का क्या मतलब है?',note0:'अध्ययन में भाग ले रहे हैं? कोई भी लेवल खेलने से पहले रोड टेस्ट दें।',note1:'अगला कदम: लेवल 1, 2 और 6 खेलें, फिर रोड टेस्ट दोबारा दें।',noteReady:'अब आप दूसरा रोड टेस्ट दे सकते हैं।',note2:'दोनों रोड टेस्ट पूरे हो गए। भाग लेने के लिए धन्यवाद।',testClosed:'आप दोनों रोड टेस्ट दे चुके हैं।',testsDone:'रोड टेस्ट पूरे',doneTag:'पूरा',tdBody1:'धन्यवाद। प्लेयर {pid} का पहला रोड टेस्ट सेव हो गया है। अब लेवल 1, 2 और 6 खेलें, फिर दूसरा रोड टेस्ट देने वापस आएँ।',tdBody2:'धन्यवाद। प्लेयर {pid} का दूसरा रोड टेस्ट सेव हो गया है। दोनों टेस्ट पूरे हो गए।',qWhich:'कौन-सा संकेत इसकी चेतावनी देता है?',lvLabel:'लेवल {n}: {name}',watch:'सड़क पर नज़र रखें...',paused:'रुका हुआ',
  hudSign:'संकेत {i}/{N}',hudQ:'सवाल {i}/{N}',hudScore:'स्कोर {s}',hudStreak:'लगातार {k} · x2',signOption:'संकेत विकल्प {n}',
  correctPts:'सही, +{p}',timeUp:'समय खत्म',notQuite:'सही नहीं',took:'आपने {t} लिए।',ranOut:'इस बार समय खत्म हो गया।',
@@ -739,12 +744,19 @@ const LVBYN=Object.fromEntries(LV.map(L=>[L.n,L]));
 
 /* ---------- storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+/* ---------- URL options: ?mode=research shows the researcher tools, ?org=Name adds an organisation badge ---------- */
+const urlParams=new URLSearchParams(window.location.search);
+const RESEARCH=urlParams.get('mode')==='research';
+const ORG=(()=>{const o=urlParams.get('org');if(!o)return'';
+  /* plain text only: no control characters, no leading = + - @ (spreadsheet formulas), 60 characters at most */
+  return o.replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').replace(/\s+/g,' ').trim().slice(0,60).replace(/^[=+\-@\s]+/,'').trim()})();
+let RES_UI=RESEARCH;/* the Researcher data button: always on in research mode, hidden otherwise until Ctrl+Shift+R */
 /* ---------- study sheet: sends each answer to the researcher's Google Sheet ----------
    Paste the Apps Script web app link (ends in /exec) into SHEET_URL. Sending only happens on the
    GitHub Pages copy; the Claude link and local copies keep answers in the browser as before. */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbwCF7vf1RJoNbS9kWsEtLsB4Y5KjSVNABHlFQGSCYy0Q97sHW41liLxftLKp20kiVYdNw/exec';
 const SHEET_KEY='rtr-sheet-1';
-const syncOn=()=>!!SHEET_URL&&!(window.claude&&typeof window.claude.use==='function')&&/(^|\.)github\.io$/.test(location.hostname);
+const syncOn=()=>!!SHEET_URL&&!(window.claude&&typeof window.claude.use==='function')&&/(^|\.)github\.io$|^readtheroad\.gooddrive\.in$/.test(location.hostname);
 const CONSENT_V=syncOn()?2:1;/* 2 = wording that says answers go to the sheet */
 let OUTBOX=store.get('rtr_outbox_v1',[])||[],SENT=Number(store.get('rtr_sent_v1',0))||0,sending=false,syncErr='';
 function queueRow(row){if(!syncOn())return;OUTBOX.push(row);store.set('rtr_outbox_v1',OUTBOX);setTimeout(flush,1200)}
@@ -775,7 +787,7 @@ setTimeout(flush,2500);
 
 let ALL=store.get('rtr_rows_v1',[]);if(!Array.isArray(ALL))ALL=[];
 let storeOK=true;
-const COLS=['timestamp','player','session','level','trial','sign_id','sign_name','options_shown','chosen','correct','timed_out','rt_ms','points','device','version','task','design_version','lang','test_round','consent_at','ride_type','riding_years','licence','ride_freq','condition','ride_view'];
+const COLS=['timestamp','player','session','level','trial','sign_id','sign_name','options_shown','chosen','correct','timed_out','rt_ms','points','device','version','task','design_version','lang','test_round','consent_at','ride_type','riding_years','licence','ride_freq','condition','ride_view','org_name'];
 const profiles=()=>store.get('rtr_profile_v1',{})||{};
 const profileFor=pid=>{const p=profiles()[pid];return p&&p.consent_at&&(p.consent_v||1)>=CONSENT_V?p:null};
 const cell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
@@ -976,7 +988,7 @@ function answer(idx,stamp){
   document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(test){if(i===idx)b.classList.add('picked')}else if(T.opts[i]===target)b.classList.add('right');else if(i===idx)b.classList.add('wrong')});
   const label=o=>T.kind==='sign'?SIGNS[o].id:optEN(T.s,o,T.test),P=G.profile||{};
   const row={player:G.player,session:G.session,level:L.n,trial:G.i+1,sign_id:T.s.id,sign_name:T.s.name,options_shown:T.opts.map(label).join(' | '),chosen:timedOut?'':label(T.opts[idx]),correct:correct?1:0,timed_out:timedOut?1:0,rt_ms:rt,points:pts,timestamp:new Date().toISOString(),device:coarse?'touch':'mouse',version:VERSION,task:L.task,design_version:T.variant,
-    lang:G.lang,test_round:G.testRound,consent_at:P.consent_at||'',ride_type:P.ride_type||'',riding_years:P.riding_years||'',licence:P.licence||'',ride_freq:P.ride_freq||'',condition:G.cond,ride_view:G.rideView};
+    lang:G.lang,test_round:G.testRound,consent_at:P.consent_at||'',ride_type:P.ride_type||'',riding_years:P.riding_years||'',licence:P.licence||'',ride_freq:P.ride_freq||'',condition:G.cond,ride_view:G.rideView,org_name:ORG||'default'};
   G.rows.push(row);ALL.push(row);storeOK=store.set('rtr_rows_v1',ALL);queueRow(row);
   G.mode='lock';hud(true);
   if(test){setTimeout(()=>{if(G.mode==='lock'&&G.trial===T){G.i++;if(G.i<G.N)startTrial();else testDone()}},350);return}
@@ -1022,6 +1034,7 @@ let dl=null;
 const pct=(a,b)=>b?Math.round(100*a/b)+'%':'';
 const okTime=rs=>{const ok=rs.filter(isOk);return ok.length?fmtS(mean(ok.map(r=>Number(r.rt_ms)))):''};
 function dataPanel(){
+  if(!RES_UI)return;
   G.mode='data';hud(false);
   const ses=new Set(ALL.map(r=>r.session)).size;
   $('#dCount').textContent=`${ALL.length} answer${ALL.length===1?'':'s'} from ${ses} session${ses===1?'':'s'} saved in this browser.`+(storeOK?'':' Saving is blocked here, so data lasts only until this page closes.');
@@ -1113,8 +1126,9 @@ function applyLang(){
   for(const el of document.querySelectorAll('[data-i18n-ph]'))el.placeholder=t(el.dataset.i18nPh);
   for(const el of document.querySelectorAll('[data-i18n-aria]'))el.setAttribute('aria-label',t(el.dataset.i18nAria));
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false');
-  renderLevels();renderBadges();renderSound();if(G.mode==='consent')buildConsent(true);
+  renderLevels();renderBadges();renderSound();renderOrg();if(G.mode==='consent')buildConsent(true);
 }
+function renderOrg(){for(const el of document.querySelectorAll('[data-orgb]')){el.hidden=!ORG;el.textContent=ORG?t('orgBadge',{org:ORG}):''}}
 function setLang(l){LANG=l==='hi'?'hi':'en';store.set('rtr_lang',LANG);applyLang()}
 for(const g of document.querySelectorAll('.lang'))g.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
 let pendingLevel=0;
@@ -1500,6 +1514,13 @@ function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
   speedNow+=(target()-speedNow)*Math.min(1,dt*2.5);dist+=speedNow*dt;
   update(performance.now(),dt);if(W>0&&H>0)draw();requestAnimationFrame(frame)}
 if(syncOn()){$('#cSync').hidden=false;document.querySelector('[data-i18n="smallPrint"]').setAttribute('data-i18n','smallSync')}
+if(!RESEARCH){$('[data-i18n="pidLabel"]').dataset.i18n='pidLabelC';$('[data-i18n="pidNote"]').dataset.i18n='pidNoteC';$('#pid').dataset.i18nPh='pidPhC'}
+function applyRes(){$('#toData').style.display=RES_UI?'':'none';if(!RES_UI&&G.mode==='data')home()}
+document.addEventListener('keydown',e=>{
+  if(RESEARCH||!e.shiftKey||e.code!=='KeyR'||!(e.ctrlKey||e.metaKey||e.altKey))return;
+  e.preventDefault();RES_UI=!RES_UI;applyRes();toast(RES_UI?'Researcher data: on':'Researcher data: off');
+});
+applyRes();
 applyLang();requestAnimationFrame(frame);
 caps();window.addEventListener('load',caps);
 }
