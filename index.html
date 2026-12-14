@@ -212,7 +212,6 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <div class="badges" id="badges"></div>
     <p class="bdinfo" id="bdInfo"></p>
     <p class="small" data-i18n="smallPrint"></p>
-    <button class="linkbtn" id="startOver" data-i18n="startOver">Start over on this phone</button>
     <button class="linkbtn" id="toData" data-i18n="researcherLink">Researcher data</button>
   </section>
 
@@ -1074,6 +1073,7 @@ const show=id=>{for(const p of document.querySelectorAll('.panel'))p.classList.t
 const fmtS=ms=>t('sec',{v:(ms/1000).toFixed(1)});
 
 function renderLevels(){
+  syncReset();
   const best=store.get('rtr_best_v1',{})||{};
   const item=(L,i)=>{const b=Number(best[L.n])||0;return `<button class="lv" data-l="${i}" aria-pressed="${i===G.sel}"><span class="n">${isAsm(L)?L.n:'+'}</span><span><span class="t">${esc(lvName(L))}</span><span class="d">${esc(lvDesc(L))}</span></span><span class="best">${b&&!isAsm(L)?esc(t('best',{n:b})):''}</span></button>`};
   const pid=shownPid(),order=SHOWN,head={0:'grpAsm',2:'grpBonus'};if(isAsm(LV[G.sel])&&asmDone(pid,LV[G.sel].task)&&!isKey(pid)){const nx=SHOWN.find(i=>unlockedL(LV[i],pid));if(nx!==undefined)G.sel=nx}
@@ -1083,7 +1083,9 @@ function renderLevels(){
   $('#go').textContent=!un?(isAsm(L)&&asmDone(pid,L.task)?t('doneTag'):t('locked')):t('startMode',{name:lvName(L)});
   $('#lockMsg').textContent=un?'':lockHint(L,pid);
 }
-function hud(on){
+/* Reset is only for researchers and testers: test codes and the empty (anonymous) code. Real participant codes never see it. */
+function syncReset(){const p=['idle','data','consent'].includes(G.mode)?shownPid():(G.player||shownPid());$('#resetTop').style.display=(isKey(p)||/^anon-/.test(p))?'':'none'}
+function hud(on){syncReset();
   for(const id of ['#hProg','#hScore'])$(id).hidden=!on;
   $('.hud').classList.toggle('play',on);
   if(!on){$('#hStreak').hidden=true;return}
@@ -1245,7 +1247,7 @@ function caps(){try{if(!standalone()){window.claude.use('downloads').then(d=>{dl
 /* ---------- events ---------- */
 $('#levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;G.sel=+b.dataset.l;renderLevels()});
 $('#go').addEventListener('click',()=>requestStart(G.sel));
-$('#pid').addEventListener('input',()=>{renderBadges();renderLevels()});
+$('#pid').addEventListener('input',()=>{renderBadges();renderLevels();syncReset()});
 $('#badges').addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;selBadge=selBadge===b.dataset.b?'':b.dataset.b;pickBadge($('#badges'),$('#bdInfo'),selBadge,shownPid())});
 $('#newBList').addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;const id=b.getAttribute('aria-pressed')==='true'?'':b.dataset.b;pickBadge($('#newBList'),$('#newBInfo'),id,G.player)});
 $('#opts').addEventListener('pointerdown',e=>{const b=e.target.closest('.opt');if(b&&e.isPrimary)tapOpt(+b.dataset.i,e.timeStamp)});
@@ -1274,7 +1276,7 @@ $('#dDown').addEventListener('click',async()=>{
 $('#dClear').addEventListener('click',()=>{$('#dConfirm').hidden=false});
 $('#dNo').addEventListener('click',()=>{$('#dConfirm').hidden=true});
 const startOverAll=()=>{if(!window.confirm(t('startOverAsk')))return;for(const k of ['rtr_rows_v1','rtr_profile_v1','rtr_outbox_v1','rtr_sent_v1','rtr_best_v1','rtr_reset_v1','rtr_feed_v1','rtr_auto'])try{localStorage.removeItem(k)}catch(e){}location.reload()};
-$('#startOver').addEventListener('click',startOverAll);$('#resetTop').addEventListener('click',startOverAll);
+$('#resetTop').addEventListener('click',startOverAll);
 $('#dYes').addEventListener('click',()=>{ALL=[];storeOK=store.set('rtr_rows_v1',ALL);store.set('rtr_profile_v1',{});OUTBOX=[];store.set('rtr_outbox_v1',OUTBOX);SENT=0;store.set('rtr_sent_v1',0);dataPanel();$('#dMsg').textContent='All saved answers and consent records were deleted.'});
 function home(){G.mode='idle';hud(false);hideConseq();$('#anim').classList.remove('on');$('#timer').hidden=true;renderLevels();renderBadges();show('pStart');window.scrollTo({top:0})}
 
