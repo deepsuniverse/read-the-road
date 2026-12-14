@@ -34,6 +34,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-u
 .timer i{display:block;height:100%;background:var(--ink);border-radius:inherit;transform-origin:left center}
 .timer i.low{background:var(--red)}
 .panel{display:none;padding-top:14px}
+.rvl{list-style:none;margin:6px 0 14px;padding:0}.rvl li{padding:8px 10px;margin:6px 0;border-radius:10px;border:1px solid var(--line,#ccc);font-size:14px}.rvl li.rok{border-color:var(--ok);background:var(--okbg)}.rvl .rs{font-size:13px;opacity:.85;margin-top:4px}
 .panel.on{display:block}
 h1{font:800 clamp(32px,8vw,44px)/1.05 'Baloo 2',sans-serif;margin:4px 0 6px;text-wrap:balance}
 h2{font:800 30px/1.1 'Baloo 2',sans-serif;margin:2px 0 10px}
@@ -45,6 +46,11 @@ input{width:100%;font:16px Hind,sans-serif;padding:10px 12px;border-radius:12px;
 input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .levels{display:grid;gap:8px;margin:14px 0}
 .group{font-weight:600;font-size:14px;color:var(--mute);margin:8px 0 -2px}
+.jr{display:flex;gap:6px;list-style:none;margin:0 0 8px;padding:0}.jr li{flex:1;display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12.5px;line-height:1.2;color:var(--mute,#667)}
+.jr li b{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--line);color:var(--ink)}
+.jr li.done{color:var(--ink)}.jr li.done b{background:#2e9b5b;color:#fff}.jr li.cur{border-color:#c8312b;color:var(--ink);font-weight:600}.jr li.cur b{background:#c8312b;color:#fff}
+.opt{min-height:52px}.btn{min-height:48px}
+.fq{margin:0 0 14px;padding:0;border:0}.fq legend{font-weight:600;margin:0 0 6px;font-size:15px;line-height:1.35}.fq .sc{display:flex;gap:6px}.fq .sc button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:16px;color:var(--ink)}.fq .sc button[aria-pressed=true]{background:#c8312b;border-color:#c8312b;color:#fff}.fq .ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute,#667);margin-top:3px}
 .snote{margin:0;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.4;color:var(--ink)}
 .lv{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
 .lv[aria-pressed=true]{border-color:var(--red)}
@@ -58,12 +64,6 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-of
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .row .btn{flex:1 1 150px}
 .small{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.45}
-.orgb{display:inline-block;margin:0 0 10px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mute);font-size:13px;line-height:1.4;max-width:100%;overflow-wrap:anywhere}.orgb[hidden]{display:none}
-.tierwrap{margin:0 0 6px}.tierb{display:inline-block;padding:6px 14px;border-radius:999px;border:2px solid;font:700 17px/1.3 'Baloo 2',Hind,sans-serif}
-.tierb.g{background:light-dark(#e7f5ed,#15301f);color:light-dark(#1d8048,#45c47a);border-color:light-dark(#1d8048,#45c47a)}
-.tierb.t{background:light-dark(#e1f1f6,#12303a);color:light-dark(#0f6d8c,#6fd0ec);border-color:light-dark(#0f6d8c,#6fd0ec)}
-.tierb.a{background:light-dark(#fdf1dc,#3a2c12);color:light-dark(#9a5b00,#ffc160);border-color:light-dark(#b36b00,#ffc160)}
-#nameRow{margin:0 0 12px}#nameRow .small{margin:6px 0 0}
 .linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;padding:8px 0;cursor:pointer;min-height:44px}
 .q{font:700 21px/1.2 'Baloo 2',sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .q span{font:500 14px Hind,sans-serif;color:var(--mute)}
@@ -185,28 +185,24 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <span class="chip" id="hScore" hidden></span>
     <span class="chip hot" id="hStreak" hidden></span>
     <button class="hbtn" id="menuBtn" aria-haspopup="dialog" aria-label="Restart or reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg><span data-i18n="restartBtn">Restart</span></button>
+    <button class="hbtn" id="resetTop" aria-label="Reset everything on this phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span data-i18n="resetBtn">Reset</span></button>
   </div>
 
   <div class="stage"><canvas id="cv" role="img" data-i18n-aria="canvasAria" aria-label="Road ahead, seen over a two-wheeler's handlebars"></canvas><div class="anim" id="anim" aria-hidden="true"></div><div class="conseq" id="conseq" hidden role="alert"><span class="cqt" id="cqTitle"></span><div class="cqart" id="cqArt"></div><p class="cqtext" id="cqText"></p><span class="cqskip" id="cqSkip"></span></div></div>
   <div class="timer" id="timer" hidden><i id="tbar"></i></div>
 
   <section class="panel on" id="pStart">
-    <p class="orgb" data-orgb hidden></p>
     <div class="toolsrow"><div class="lang" role="group" data-i18n-aria="langGroup" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button></div><button class="sndbtn" id="sndBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="sndLbl">Sound on</span></button></div>
     <h1 data-i18n="h1">Spot the sign. Make the right move.</h1>
     <p class="lead" data-i18n="lead"></p>
-    <div id="nameRow" hidden><label for="fname"><span data-i18n="nameLabel">Full Name (for Certificate, optional)</span></label>
-    <input id="fname" autocomplete="name" maxlength="40" data-i18n-ph="namePh" placeholder="e.g., Amanpreet Singh">
-    <p class="small" data-i18n="nameNote">Saved only on this device. Printed only on your certificate.</p></div>
+    <p class="small" id="storeWarn" data-i18n="storeWarn" hidden></p>
     <label for="pid"><span data-i18n="pidLabel">Player code</span> <span data-i18n="pidNote">(from the researcher, optional)</span></label>
     <input id="pid" autocomplete="off" maxlength="20" data-i18n-ph="pidPh" placeholder="For example R014">
     <div class="levels" id="levels"></div>
     <button class="btn wide" id="go">Start level 1</button>
     <button class="btn alt wide" id="toAlbum" style="margin-top:8px">Sign album</button>
     <p class="msg" id="lockMsg"></p>
-    <h3 data-i18n="journeyH">Your journey</h3>
-    <p class="small" style="margin-top:0" data-i18n="journeyLead"></p>
-    <div class="journey" id="journey"></div>
+    <div class="journey" id="journey" hidden></div>
     <h3 data-i18n="rideH">Your ride</h3>
     <div class="ridepick"><div class="seg" id="rideType" role="group"><button data-ride="scooter" data-i18n="scooter">Scooter</button><button data-ride="motorcycle" data-i18n="motorcycle">Motorcycle</button></div><div class="swatches" id="swatches"></div></div>
     <p class="small" style="margin-top:6px" data-i18n="rideNote"></p>
@@ -216,6 +212,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <div class="badges" id="badges"></div>
     <p class="bdinfo" id="bdInfo"></p>
     <p class="small" data-i18n="smallPrint"></p>
+    <button class="linkbtn" id="startOver" data-i18n="startOver">Start over on this phone</button>
     <button class="linkbtn" id="toData" data-i18n="researcherLink">Researcher data</button>
   </section>
 
@@ -231,13 +228,25 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <div class="row"><button class="btn" id="cAgree" disabled data-i18n="cAgree">Agree and start</button><button class="btn alt" id="cNo" data-i18n="cNotNow">Not now</button></div>
   </section>
 
+  <section class="panel" id="pFeed">
+    <h2 data-i18n="fbTitle">A few quick questions</h2>
+    <p class="lead" data-i18n="fbLead"></p>
+    <div id="fbQs"></div>
+    <div class="row"><button class="btn" id="fbSend" data-i18n="fbSend">Send</button><button class="btn alt" id="fbSkip" data-i18n="fbSkip">Skip</button></div>
+  </section>
+
   <section class="panel" id="pTestDone">
-    <p class="orgb" data-orgb hidden></p>
-    <h2 data-i18n="tdTitle">Test complete</h2>
+    <h2 data-i18n="tdTitleP">Part complete</h2>
     <p class="lead" id="tdBody"></p>
-    <div class="tierwrap" id="tdTier" hidden><span class="tierb" id="tdTierBadge"></span><p class="small" id="tdTierNote" style="margin-top:8px"></p></div>
-    <div class="row" id="tdCertRow" hidden><button class="btn wide" id="tdCert" data-i18n="certBtn">Download Road Readiness Certificate (PNG)</button></div>
-    <div class="row"><button class="btn" id="tdHome" data-i18n="backStart">Back to start</button></div>
+    <p class="lead" id="tdAbout" hidden></p>
+    <div class="row"><button class="btn" id="tdNext" data-i18n="goScn" hidden>Continue to “On the Road”</button><button class="btn" id="tdReview" data-i18n="rvBtn" hidden>See my results</button><button class="btn alt" id="tdHome" data-i18n="backStart">Back to start</button></div>
+  </section>
+
+  <section class="panel" id="pReview">
+    <h2 data-i18n="rvTitle">Your results</h2>
+    <p class="lead" data-i18n="rvLead"></p>
+    <div id="rvBody"></div>
+    <div class="row"><button class="btn" id="rvHome" data-i18n="backStart">Back to start</button></div>
   </section>
 
   <section class="panel" id="pAlbum">
@@ -259,6 +268,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <p class="q"><span id="qText" style="font:inherit;color:inherit"></span> <span id="lvName"></span></p>
     <p class="situ" id="situ" hidden></p>
     <div class="opts" id="opts"></div>
+    <div id="cfmRow" hidden style="position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -10px 14px -10px rgba(0,0,0,.25)"><p class="msg" id="cfmHint" style="margin:8px 0 6px"></p><button class="btn wide" id="cfmBtn" disabled></button></div>
   </section>
 
   <section class="panel" id="pFb" aria-live="polite">
@@ -271,7 +281,6 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
   </section>
 
   <section class="panel" id="pRes">
-    <p class="orgb" data-orgb hidden></p>
     <h2 id="resTitle">Level done</h2>
     <div class="stats">
       <div class="stat"><b id="rScore">0</b><span data-i18n="statScore">Score</span></div>
@@ -295,10 +304,12 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <table><thead><tr><th>Mode</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dModes"></tbody></table>
     <h3>By sign, all modes</h3>
     <table><thead><tr><th>Sign</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dRows"></tbody></table>
-    <h3>Road markings (Eyes on the lines)</h3>
+    <h3>On the Road scenarios</h3>
+    <table><thead><tr><th>Scenario</th><th class="num">Answers</th><th class="num">Safest / acceptable / unsafe</th><th class="num">Avg. time (safest)</th></tr></thead><tbody id="dScn"></tbody></table>
+    <h3>Road markings</h3>
     <table><thead><tr><th>Marking</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dMarks"></tbody></table>
     <p class="small">Avg. time counts correct answers only. The CSV has one row per answer: player, session, level, trial, sign, options in the order shown, choice, correct, timed out, response time in ms, points, timestamp, device, version, task, design version, language, test round, consent time and the four riding answers. Options and choices are always saved in English, whatever language was shown. In Eyes on the lines (task marking, level 6, eight markings), sign_id and sign_name hold the road marking; the same mk_ ids appear in Road test rows (task test).</p>
-    <p class="small">The CSV has one row per answer. The last column, org_name, holds the organisation from the link (?org=), or "default" when there was none. The sheet adds received_at after it.</p>
+    <p class="small">The CSV has one row per answer. The column org_name is always "default" in this edition. The column safety_class is filled only in On the Road. The sheet adds received_at after it. The sheet keeps Know the Road and On the Road in the Answers tab and the Explore More levels in the Bonus tab.</p>
     <div class="row"><button class="btn" id="dDown" hidden>Download CSV</button><button class="btn alt" id="dCopy">Copy CSV</button></div>
     <p class="msg" id="dMsg"></p>
     <textarea id="dText" hidden readonly aria-label="CSV data"></textarea>
@@ -333,28 +344,32 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.9.15';
+const RED='#d42a2a',K='#111',VERSION='0.11.0';
 /* ---------- language: English and Hindi ---------- */
 const I18N={
 en:{
  restartBtn:'Restart',canvasAria:"Road ahead, seen over a two-wheeler's handlebars",langGroup:'Language',
  h1:'Spot the sign. Make the right move.',
- lead:'Ten Indian road signs and eight road markings, seen from your two-wheeler. Pick what you should do, as fast as you can. A short clip explains each one after you answer.',
- pidLabel:'Player code',pidNote:'(from the researcher, optional)',pidPh:'For example R014',pidPhC:'For example E014',
+ lead:'Road signs, road markings and riding situations, seen from a two-wheeler. Take your time and pick the answer you think is right.',
+ pidLabel:'Player code',pidNote:'(from the researcher, optional)',pidPh:'For example R014',
  grpStudy:'For the study',grpMain:'Game levels',grpExtra:'Extra modes',grpMarks:'Road markings',best:'Best {n}',
  startLevel:'Start level {n}',startTest:'Start the Road test',startMode:'Start: {name}',
  badgesH:'Your badges',legend:'Red with a green tick means earned. Grey means not earned yet. Tap any badge to read about it.',
  bdTap:'Tap a badge to see how to earn it.',bdTapNew:"Tap a badge to see what it's for.",earnedTag:' (earned)',notEarnedTag:' (not earned yet)',notEarnedAria:', not earned yet',
  sumTyped:'{got} of {total} earned for player {pid}.',sumAnon:'{got} of {total} earned.',
  playedDays:'Played on {d} days.',playedDay:'Played on 1 day.',notPlayed:'Not played yet.',anonNote:'No player code entered, so this device is saved as {pid}.',
- smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022.',
+ goScn:'Continue to next level: “On the Road”',aboutScn:'Next level: On the Road. You will see 12 everyday riding situations, one at a time. For each one, choose the action you would take. You have 30 seconds for each situation. Nothing is marked right or wrong while you answer, and you can see your results at the end.',jrK:'Know the Road',jrS:'On the Road',jrE:'Explore More',jrAria:'Your steps',
+ fbTitle:'A few quick questions',fbLead:'Six short statements about the game. Pick how much you agree. This is optional, there are no right or wrong answers, and your replies are kept apart from your quiz answers.',
+ fbQ1:'I enjoyed playing this game.',fbQ2:'This game made me want to learn more about traffic rules.',fbQ3:'I intend to follow traffic rules when I ride.',fbQ4:'I would play a similar game again.',fbQ5:'The game was easy to use on my phone.',fbQ6:'The pictures helped me understand the signs and situations.',
+ fbLo:'Strongly disagree',fbHi:'Strongly agree',fbSend:'Send',fbSkip:'Skip',fbScale:'1 to 5, from strongly disagree to strongly agree',
+ resetBtn:'Reset',startOver:'Start over on this phone',startOverAsk:'Start over? This clears all your answers, badges and progress on this phone and takes you back to the beginning.',resetTest:'Test code: clear this code\'s saved answers on this phone',cfmBtn:'Confirm answer',cfmHint:'Tap an option, then press Confirm. You can change your choice before you confirm.',rvBtn:'See my results',rvTitle:'Your results',rvLead:'This is for you to look at. It does not change what was saved.',rvK:'Know the Road',rvS:'On the Road',rvOf:'{a} of {b} correct',rvRight:'Right',rvWrong:'Not right',rvYours:'Your answer',rvAns:'Correct answer',rvSafest:'Safest action',rvSafestL:'Safest',rvAccL:'Acceptable',rvUnsafeL:'Unsafe',rvNone:'No answer in time',rvSc:'{a} safest, {b} acceptable, {c} unsafe, {d} not answered',grpAsm:'The study (please do both, in order)',grpBonus:'Explore More (optional)',noteA0:'Please do “Know the Road” first, then “On the Road”. Both are part of the study. “Explore More” is optional and opens after both.',noteA1:'Next: “On the Road”.',noteA2:'Both parts of the study are done. Thank you. “Explore More” below is optional.',asmDoneHint:'Done. Thank you.',asmOrderHint:'Do “Know the Road” first.',bonusHint:'Opens after both parts of the study',qDo:'What would you do?',tdTitleP:'Part complete',tdBodyK:'Thank you. Know the Road is saved for player {pid}.',tdBodyS:'Thank you. On the Road is saved for player {pid}. The study part is done. Explore More is optional.',storeWarn:'Your browser is blocking storage (a private window can do this). Your answers are still sent, but you may be asked to agree again at each level. Please open this link in a normal browser window.',smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022.',
  smallSync:'Research prototype. Answers and response times are saved in this browser and sent to the researcher\'s Google Sheet, under the player code, with no names. Signs follow IRC:67-2022.',
  cSync:'Your answers are sent to the researcher\'s Google Sheet for this study, with your player code or a random ID. Your name is never sent.',
- cSyncC:'Your answers are saved by Good Drive Road Safety Lab for this assessment, with your Participant ID or a random ID. Your name is never sent.',
- researcherLink:'Researcher data',grpStudyC:'Official Assessment',testDescC:'Benchmark test: 10 signs and 8 road markings, no hints or scores.',anonNoteC:'No Participant ID entered, so this device is saved as {pid}.',smallC:'Good Drive Road Safety Lab • Standards aligned with IRC:67-2022.',orgBadge:'Official Assessment for {org}',nameLabel:'Full Name (for Certificate, optional)',namePh:'e.g., Amanpreet Singh',nameNote:'Only used to print your certificate. It stays on this device and is not sent to us.',certBtn:'Download Road Readiness Certificate (PNG)',tierD:'Road Ready — Distinction',tierP:'Road Ready — Proficient',tierN:'Needs Practice — Retake Recommended',tierNote:'{ok} of {n} correct ({p}%), average {ms} ms.',certSaved:'Certificate downloaded.',certFail:'The certificate could not be created on this device.',pidLabelC:'Participant / Employee ID',pidNoteC:'(optional)',
+ 
+ researcherLink:'Researcher data',
  qWhat:'What should you do?',qMean:'What does this sign mean?',qMeanMk:'What does this road marking mean?',note0:'Taking part in the study? Take the Road test first, before you play any level.',note1:'Next: play Levels 1, 2 and 6, then take the Road test again.',noteReady:'You are ready for your second Road test.',note2:'Both Road tests are done. Thank you for taking part.',testClosed:'You have taken both Road tests.',testsDone:'Road tests done',doneTag:'Done',tdBody1:'Thank you. Your first Road test is saved for player {pid}. Now play Levels 1, 2 and 6, then come back for your second Road test.',tdBody2:'Thank you. Your second Road test is saved for player {pid}. Both tests are done.',qWhich:'Which sign warns you about this?',lvLabel:'Level {n}: {name}',watch:'Watch the road...',paused:'Paused',
  hudSign:'Sign {i}/{N}',hudQ:'Q {i}/{N}',hudScore:'Score {s}',hudStreak:'Streak {k} · x2',signOption:'Sign option {n}',
- correctPts:'Correct, +{p}',timeUp:"Time's up",notQuite:'Not quite',took:'You took {t}.',ranOut:'You ran out of time on this one.',
+ correctPts:'Correct, +{p}',correctOnly:'Correct',timeUp:"Time's up",notQuite:'Not quite',took:'You took {t}.',ranOut:'You ran out of time on this one.',
  tipPrefix:'Rider tip: ',nextSign:'Next sign',nextQ:'Next question',seeResults:'See results',draftRef:'Draft redesign. Official version: {ref}',sec:'{v} s',
  lvDone:'Level {n} done',statScore:'Score',statCorrect:'Correct',statAvg:'Avg. time',thSign:'Sign',thMark:'Marking',thResult:'Result',thTime:'Time',
  resCorrect:'Correct',resWrong:'Wrong',resTimeUp:'Time up',tagRedesign:'Redesign',tagOfficial:'Official',newBadge:'New badge',newBadges:'New badges',
@@ -364,7 +379,7 @@ en:{
  shYes:'Yes, reset',shCancel:'Cancel',toastReset:'Badges, album and best scores reset for {pid}. Research data is kept.',
  cTitle:'Before you start',
  cBody:'This game is part of a PhD research study on road signs at the Department of Multimedia, Lovely Professional University. It records your answers and how fast you answer, under your player code. It does not ask for your name. Taking part is voluntary, and you can stop at any time without giving a reason. If you have questions, ask the researcher who gave you this link.',
- cBodyC:'This is a road-sign assessment run by Good Drive Road Safety Lab. It records your answers and how fast you answer, under your Participant ID. It does not ask for your name, except an optional name you can type to print your certificate, which stays on your device and is not sent to us. Taking part is voluntary, and you can stop at any time without giving a reason. If you have questions, ask the person who gave you this link.',
+ 
  cQs:'A few questions about your riding',cTick:'I have read the above and I agree to take part.',cAgree:'Agree and start',cNotNow:'Not now',
  cHint:'Please answer all four questions and tick the box to continue.',
  tdTitle:'Test complete',tdBody:'Thank you. This was test {n} for player {pid}. Your answers are saved.',you:'You',
@@ -381,22 +396,26 @@ en:{
 hi:{
  restartBtn:'फिर से',canvasAria:'दोपहिया के हैंडल के ऊपर से दिखती आगे की सड़क',langGroup:'भाषा',
  h1:'संकेत पहचानें। सही कदम उठाएँ।',
- lead:'अपने दोपहिया से दिखने वाले दस भारतीय सड़क संकेत और आठ सड़क मार्किंग। जितनी जल्दी हो सके, चुनें कि आपको क्या करना चाहिए। हर जवाब के बाद एक छोटी क्लिप उसका मतलब समझाती है।',
- pidLabel:'प्लेयर कोड',pidNote:'(शोधकर्ता से, वैकल्पिक)',pidPh:'जैसे R014',pidPhC:'जैसे E014',
+ lead:'दोपहिया वाहन से दिखने वाले सड़क संकेत, सड़क मार्किंग और सवारी की स्थितियाँ। अपना समय लें और वही जवाब चुनें जो आपको सही लगे।',
+ pidLabel:'प्लेयर कोड',pidNote:'(शोधकर्ता से, वैकल्पिक)',pidPh:'जैसे R014',
  grpStudy:'अध्ययन के लिए',grpMain:'खेल के लेवल',grpExtra:'अतिरिक्त मोड',grpMarks:'सड़क की मार्किंग',best:'सर्वश्रेष्ठ {n}',
  startLevel:'लेवल {n} शुरू करें',startTest:'रोड टेस्ट शुरू करें',startMode:'शुरू करें: {name}',
  badgesH:'आपके बैज',legend:'हरे टिक वाला लाल बैज मतलब मिल गया। ग्रे मतलब अभी नहीं मिला। किसी भी बैज पर टैप करके उसके बारे में पढ़ें।',
  bdTap:'बैज पर टैप करके देखें कि उसे कैसे पाएँ।',bdTapNew:'बैज पर टैप करके देखें कि यह किस लिए है।',earnedTag:' (मिल गया)',notEarnedTag:' (अभी नहीं मिला)',notEarnedAria:', अभी नहीं मिला',
  sumTyped:'प्लेयर {pid} को {total} में से {got} बैज मिले।',sumAnon:'{total} में से {got} बैज मिले।',
  playedDays:'{d} दिन खेला।',playedDay:'1 दिन खेला।',notPlayed:'अभी तक नहीं खेला।',anonNote:'कोई प्लेयर कोड नहीं डाला गया, इसलिए यह डिवाइस {pid} के नाम से सेव है।',
- smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं।',
+ goScn:'अगले लेवल पर जाएँ: “सड़क पर”',aboutScn:'अगला लेवल: सड़क पर। आपको रोज़ की सवारी की 12 स्थितियाँ एक-एक करके दिखेंगी। हर स्थिति में वही कदम चुनें जो आप उठाएँगे। हर स्थिति के लिए आपके पास 30 सेकंड हैं। जवाब देते समय सही या ग़लत नहीं बताया जाएगा, और नतीजे आप अंत में देख सकेंगे।',jrK:'सड़क को जानें',jrS:'सड़क पर',jrE:'Explore More',jrAria:'आपके चरण',
+ fbTitle:'कुछ छोटे सवाल',fbLead:'खेल के बारे में छह छोटे कथन। बताइए कि आप कितना सहमत हैं। यह वैकल्पिक है, इसमें कोई सही या गलत जवाब नहीं है, और आपके जवाब क्विज़ के उत्तरों से अलग रखे जाते हैं।',
+ fbQ1:'मुझे यह गेम खेलना अच्छा लगा।',fbQ2:'इस गेम से मुझे ट्रैफ़िक नियमों के बारे में और सीखने का मन हुआ।',fbQ3:'मेरा इरादा है कि मैं सवारी करते समय ट्रैफ़िक नियमों का पालन करूँ।',fbQ4:'मैं ऐसा कोई और गेम फिर से खेलने को तैयार हूँ।',fbQ5:'यह गेम फ़ोन पर इस्तेमाल करना आसान था।',fbQ6:'तस्वीरों से मुझे संकेत और स्थितियाँ समझने में मदद मिली।',
+ fbLo:'पूरी तरह असहमत',fbHi:'पूरी तरह सहमत',fbSend:'भेजें',fbSkip:'छोड़ें',fbScale:'1 से 5, पूरी तरह असहमत से पूरी तरह सहमत तक',
+ resetBtn:'रीसेट',startOver:'इस फ़ोन पर फिर से शुरू करें',startOverAsk:'फिर से शुरू करें? इससे इस फ़ोन पर आपके सारे जवाब, बैज और प्रगति हट जाएँगे और आप शुरुआत पर लौट जाएँगे।',resetTest:'टेस्ट कोड: इस फ़ोन पर इस कोड के सेव किए जवाब हटाएँ',cfmBtn:'जवाब पक्का करें',cfmHint:'एक विकल्प दबाएँ, फिर “जवाब पक्का करें” दबाएँ। पक्का करने से पहले आप अपना चुनाव बदल सकते हैं।',rvBtn:'मेरे नतीजे देखें',rvTitle:'आपके नतीजे',rvLead:'यह सिर्फ़ आपके देखने के लिए है। इससे सेव किए गए जवाब नहीं बदलते।',rvK:'सड़क को जानें',rvS:'सड़क पर',rvOf:'{b} में से {a} सही',rvRight:'सही',rvWrong:'सही नहीं',rvYours:'आपका जवाब',rvAns:'सही जवाब',rvSafest:'सबसे सुरक्षित कदम',rvSafestL:'सबसे सुरक्षित',rvAccL:'ठीक-ठाक',rvUnsafeL:'असुरक्षित',rvNone:'समय पर जवाब नहीं',rvSc:'{a} सबसे सुरक्षित, {b} ठीक-ठाक, {c} असुरक्षित, {d} बिना जवाब',grpAsm:'अध्ययन (कृपया दोनों क्रम से करें)',grpBonus:'Explore More (वैकल्पिक)',noteA0:'कृपया पहले “सड़क को जानें”, फिर “सड़क पर” करें। दोनों अध्ययन का हिस्सा हैं। “Explore More” वैकल्पिक है और दोनों के बाद खुलेगा।',noteA1:'अगला: “सड़क पर”।',noteA2:'अध्ययन के दोनों भाग पूरे हो गए। धन्यवाद। नीचे “Explore More” वैकल्पिक है।',asmDoneHint:'पूरा। धन्यवाद।',asmOrderHint:'पहले “सड़क को जानें” करें।',bonusHint:'अध्ययन के दोनों भाग पूरे होने पर खुलेगा',qDo:'आप क्या करेंगे?',tdTitleP:'भाग पूरा',tdBodyK:'धन्यवाद। प्लेयर {pid} के लिए “सड़क को जानें” सेव हो गया है।',tdBodyS:'धन्यवाद। प्लेयर {pid} के लिए “सड़क पर” सेव हो गया है। अध्ययन का भाग पूरा हुआ। Explore More वैकल्पिक है।',storeWarn:'आपका ब्राउज़र डेटा सहेजने से रोक रहा है (प्राइवेट विंडो में ऐसा हो सकता है)। आपके जवाब फिर भी भेजे जाएँगे, पर हर लेवल पर सहमति दोबारा माँगी जा सकती है। कृपया इस लिंक को सामान्य ब्राउज़र विंडो में खोलें।',smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं।',
  smallSync:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय इसी ब्राउज़र में सेव होते हैं और शोधकर्ता की Google शीट में भेजे जाते हैं, प्लेयर कोड के साथ, बिना नाम के। संकेत IRC:67-2022 के अनुसार हैं।',
  cSync:'आपके जवाब इस अध्ययन के लिए शोधकर्ता की Google शीट में भेजे जाते हैं, आपके प्लेयर कोड या एक रैंडम आईडी के साथ। आपका नाम कभी नहीं भेजा जाता।',
- cSyncC:'आपके जवाब इस मूल्यांकन के लिए गुड ड्राइव रोड सेफ्टी लैब द्वारा सेव किए जाते हैं, आपके प्रतिभागी आईडी या एक रैंडम आईडी के साथ। आपका नाम कभी नहीं भेजा जाता।',
- researcherLink:'शोधकर्ता डेटा',grpStudyC:'आधिकारिक मूल्यांकन',testDescC:'बेंचमार्क टेस्ट: 10 संकेत और 8 सड़क चिह्न, बिना संकेत या स्कोर के।',anonNoteC:'कोई प्रतिभागी आईडी नहीं डाली गई, इसलिए यह डिवाइस {pid} के नाम से सेव है।',smallC:'गुड ड्राइव रोड सेफ्टी लैब • मानक IRC:67-2022 के अनुरूप।',orgBadge:'{org} के लिए आधिकारिक मूल्यांकन',nameLabel:'पूरा नाम (प्रमाणपत्र के लिए, वैकल्पिक)',namePh:'उदा., अमनप्रीत सिंह',nameNote:'सिर्फ़ आपका प्रमाणपत्र छापने के लिए। यह इसी डिवाइस पर रहता है और हमें नहीं भेजा जाता।',certBtn:'रोड रेडीनेस प्रमाणपत्र डाउनलोड करें',tierD:'सड़क के लिए तैयार — विशिष्ट',tierP:'सड़क के लिए तैयार — कुशल',tierN:'अभ्यास की ज़रूरत — दोबारा टेस्ट दें',tierNote:'{n} में से {ok} सही ({p}%), औसत {ms} मिलीसेकंड।',certSaved:'प्रमाणपत्र डाउनलोड हो गया।',certFail:'इस डिवाइस पर प्रमाणपत्र नहीं बन सका।',pidLabelC:'प्रतिभागी / कर्मचारी आईडी',pidNoteC:'(वैकल्पिक)',
+ 
+ researcherLink:'शोधकर्ता डेटा',
  qWhat:'आपको क्या करना चाहिए?',qMean:'इस संकेत का क्या मतलब है?',qMeanMk:'सड़क की इस मार्किंग का क्या मतलब है?',note0:'अध्ययन में भाग ले रहे हैं? कोई भी लेवल खेलने से पहले रोड टेस्ट दें।',note1:'अगला कदम: लेवल 1, 2 और 6 खेलें, फिर रोड टेस्ट दोबारा दें।',noteReady:'अब आप दूसरा रोड टेस्ट दे सकते हैं।',note2:'दोनों रोड टेस्ट पूरे हो गए। भाग लेने के लिए धन्यवाद।',testClosed:'आप दोनों रोड टेस्ट दे चुके हैं।',testsDone:'रोड टेस्ट पूरे',doneTag:'पूरा',tdBody1:'धन्यवाद। प्लेयर {pid} का पहला रोड टेस्ट सेव हो गया है। अब लेवल 1, 2 और 6 खेलें, फिर दूसरा रोड टेस्ट देने वापस आएँ।',tdBody2:'धन्यवाद। प्लेयर {pid} का दूसरा रोड टेस्ट सेव हो गया है। दोनों टेस्ट पूरे हो गए।',qWhich:'कौन-सा संकेत इसकी चेतावनी देता है?',lvLabel:'लेवल {n}: {name}',watch:'सड़क पर नज़र रखें...',paused:'रुका हुआ',
  hudSign:'संकेत {i}/{N}',hudQ:'सवाल {i}/{N}',hudScore:'स्कोर {s}',hudStreak:'लगातार {k} · x2',signOption:'संकेत विकल्प {n}',
- correctPts:'सही, +{p}',timeUp:'समय खत्म',notQuite:'सही नहीं',took:'आपने {t} लिए।',ranOut:'इस बार समय खत्म हो गया।',
+ correctPts:'सही, +{p}',correctOnly:'सही',timeUp:'समय खत्म',notQuite:'सही नहीं',took:'आपने {t} लिए।',ranOut:'इस बार समय खत्म हो गया।',
  tipPrefix:'राइडर के लिए सुझाव: ',nextSign:'अगला संकेत',nextQ:'अगला सवाल',seeResults:'नतीजे देखें',draftRef:'ड्राफ़्ट नया डिज़ाइन। आधिकारिक: {ref}',sec:'{v} सेकंड',
  lvDone:'लेवल {n} पूरा',statScore:'स्कोर',statCorrect:'सही',statAvg:'औसत समय',thSign:'संकेत',thMark:'मार्किंग',thResult:'नतीजा',thTime:'समय',
  resCorrect:'सही',resWrong:'गलत',resTimeUp:'समय खत्म',tagRedesign:'नया डिज़ाइन',tagOfficial:'आधिकारिक',newBadge:'नया बैज',newBadges:'नए बैज',
@@ -406,7 +425,7 @@ hi:{
  shYes:'हाँ, रीसेट करें',shCancel:'रद्द करें',toastReset:'{pid} के बैज, एल्बम और सर्वश्रेष्ठ स्कोर रीसेट हो गए। शोध डेटा सुरक्षित है।',
  cTitle:'शुरू करने से पहले',
  cBody:'यह खेल लवली प्रोफेशनल यूनिवर्सिटी के मल्टीमीडिया विभाग में सड़क संकेतों पर हो रहे एक पीएचडी शोध अध्ययन का हिस्सा है। यह आपके प्लेयर कोड के साथ आपके जवाब और जवाब देने की गति दर्ज करता है। यह आपका नाम नहीं पूछता। भाग लेना आपकी इच्छा पर है, और आप बिना कारण बताए कभी भी रुक सकते हैं। कोई सवाल हो तो उस शोधकर्ता से पूछें जिसने आपको यह लिंक दिया है।',
- cBodyC:'यह गुड ड्राइव रोड सेफ्टी लैब द्वारा कराया जा रहा सड़क संकेत मूल्यांकन है। यह आपकी प्रतिभागी आईडी के साथ आपके जवाब और जवाब देने की गति दर्ज करता है। यह आपका नाम नहीं पूछता, सिर्फ़ प्रमाणपत्र छपवाने के लिए आप चाहें तो अपना नाम लिख सकते हैं, जो आपके डिवाइस पर ही रहता है और हमें नहीं भेजा जाता। भाग लेना आपकी इच्छा पर है, और आप बिना कारण बताए कभी भी रुक सकते हैं। कोई सवाल हो तो उस व्यक्ति से पूछें जिसने आपको यह लिंक दिया है।',
+ 
  cQs:'आपकी सवारी के बारे में कुछ सवाल',cTick:'मैंने ऊपर लिखी बातें पढ़ ली हैं और मैं भाग लेने के लिए सहमत हूँ।',cAgree:'सहमत हूँ, शुरू करें',cNotNow:'अभी नहीं',
  cHint:'आगे बढ़ने के लिए चारों सवालों के जवाब दें और बॉक्स पर टिक करें।',
  tdTitle:'टेस्ट पूरा',tdBody:'धन्यवाद। यह प्लेयर {pid} का टेस्ट {n} था। आपके जवाब सेव हो गए हैं।',you:'आप',
@@ -444,22 +463,25 @@ const SIGN_HI={
  width_limit:{name:'चौड़ाई सीमा',meaning:'दिखाई गई चौड़ाई से अधिक चौड़े वाहन इस जगह से आगे नहीं जा सकते।',tip:'आपका दोपहिया निकल जाएगा, लेकिन यहाँ चौड़े वाहन रुक या मुड़ सकते हैं।',situation:'चौड़े वाहन आगे की जगह से नहीं निकल सकते।',right:'2 मीटर से अधिक चौड़े वाहन नहीं जा सकते',wrong:['आगे सड़क संकरी है','ऊँचाई सीमा 2 मीटर','2 मीटर की दूरी रखें']}
 };
 const LV_HI={
- 0:{name:'रोड टेस्ट',desc:'अध्ययन के लिए। 10 संकेत और 8 सड़क मार्किंग, बिना मदद और बिना स्कोर।'},
  98:{name:'संकेत सीखें',desc:'एक बार में एक संकेत, कोई टाइमर नहीं।'},
- 1:{name:'सड़क पर',desc:'संकेत आपकी ओर आते हैं। चुनने के लिए छह सेकंड।'},
- 2:{name:'भीड़ का समय',desc:'भारी ट्रैफ़िक, और संकेत तेज़ी से निकल जाता है। चुनने के लिए तीन सेकंड।'},
+ 1:{name:'सड़क को जानें',desc:'सड़क संकेतों और सड़क मार्किंग पर 15 सवाल। कोई मदद नहीं।',done:'सड़क को जानें पूरा'},
+ 2:{name:'सड़क पर',desc:'सवारी की 12 स्थितियाँ। चुनें कि आप क्या करेंगे। हर एक के लिए 30 सेकंड।',done:'सड़क पर पूरा'},
+ 8:{name:'भीड़ का समय',desc:'भारी ट्रैफ़िक, और संकेत तेज़ी से निकल जाता है। चुनने के लिए तीन सेकंड।',done:'भीड़ का समय पूरा'},
  7:{name:'कौन-सा संकेत?',desc:'सड़क की स्थिति देखें, फिर वह संकेत चुनें जो उसकी चेतावनी देता है।',done:'संकेत पहचान पूरी'},
  99:{name:'डिज़ाइन टेस्ट',desc:'पाँच संकेत, कुछ नए डिज़ाइन में। हर एक का मतलब चुनें।',done:'डिज़ाइन टेस्ट पूरा'},
- 3:{name:'रात की सवारी',desc:'अंधेरे में लेवल 1। संकेत केवल आपकी हेडलाइट में दिखते हैं।',done:'रात की सवारी पूरी'},
- 4:{name:'मानसून की बारिश',desc:'तेज़ बारिश में लेवल 1। गीली सड़क, कम दिखाई देता है।',done:'बारिश की सवारी पूरी'},
- 5:{name:'सर्दियों का कोहरा',desc:'घने कोहरे में लेवल 1। संकेत देर से दिखते हैं।',done:'कोहरे की सवारी पूरी'},
+ 3:{name:'रात की सवारी',desc:'अंधेरे में संकेतों वाली सवारी। संकेत केवल आपकी हेडलाइट में दिखते हैं।',done:'रात की सवारी पूरी'},
+ 4:{name:'मानसून की बारिश',desc:'तेज़ बारिश में संकेतों वाली सवारी। गीली सड़क, कम दिखाई देता है।',done:'बारिश की सवारी पूरी'},
+ 5:{name:'सर्दियों का कोहरा',desc:'घने कोहरे में संकेतों वाली सवारी। संकेत देर से दिखते हैं।',done:'कोहरे की सवारी पूरी'},
  6:{name:'लाइनों पर नज़र',desc:'सड़क की मार्किंग: ओवरटेक, लेन और चौराहे। चुनने के लिए आठ सेकंड।',done:'लाइनें पढ़ना पूरा'},
  9:{name:'स्मार्ट दोहराई',desc:'जो संकेत आपको सबसे कठिन लगते हैं, वे ज़्यादा बार आते हैं।',done:'दोहराई पूरी'}
 };
 const BADGE_HI={
- first_ride:{name:'पहली सवारी',desc:'कोई भी लेवल पूरा करें।'},
+ first_ride:{name:'पहली सवारी',desc:'Explore More का कोई भी लेवल पूरा करें।'},
  sharp_eyes:{name:'तेज़ नज़र',desc:'एक लेवल में सभी दस सही करें।'},
- quick_hands:{name:'फुर्तीले हाथ',desc:'लेवल 1 या 2 में 8 या ज़्यादा सही करें, औसतन 1.5 सेकंड से कम में।'},
+ quick_hands:{name:'फुर्तीले हाथ',desc:'Explore More के किसी लेवल में 8 या ज़्यादा सही करें, औसतन 1.5 सेकंड से कम में।'},
+ know_done:{name:'सड़क पढ़ने वाला',desc:'“सड़क को जानें” पूरा करें।'},
+ road_done:{name:'सड़क पर',desc:'“सड़क पर” पूरा करें।'},
+ explorer:{name:'खोजी',desc:'Explore More के तीन अलग लेवल पूरे करें।'},
  rush_hero:{name:'भीड़ का हीरो',desc:'“भीड़ का समय” लेवल में 8 या ज़्यादा सही करें।'},
  sign_spotter:{name:'संकेत पहचानकर्ता',desc:'“कौन-सा संकेत?” लेवल में 8 या ज़्यादा सही करें।'},
  sign_master:{name:'संकेत उस्ताद',desc:'हर संकेत कम से कम तीन बार सही करें।'},
@@ -470,7 +492,7 @@ let LANG=(()=>{try{const v=localStorage.getItem('rtr_lang');return v==='"hi"'?'h
 const t=(k,v)=>{let s=(I18N[LANG]&&I18N[LANG][k])??I18N.en[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(String(v[x]));return s};
 const sx=(s,f)=>LANG==='hi'&&SIGN_HI[s.id]?SIGN_HI[s.id][f]:s[f];
 const lvName=L=>LANG==='hi'&&LV_HI[L.n]?LV_HI[L.n].name:L.name;
-const lvDesc=L=>!RESEARCH&&L.task==='test'?t('testDescC'):LANG==='hi'&&LV_HI[L.n]?LV_HI[L.n].desc:L.desc;
+const lvDesc=L=>LANG==='hi'&&LV_HI[L.n]?LV_HI[L.n].desc:L.desc;
 const lvDone=L=>LANG==='hi'&&LV_HI[L.n]&&LV_HI[L.n].done?LV_HI[L.n].done:L.done;
 const bName=b=>LANG==='hi'&&BADGE_HI[b.id]?BADGE_HI[b.id].name:b.name;
 const bDesc=b=>LANG==='hi'&&BADGE_HI[b.id]?BADGE_HI[b.id].desc:b.desc;
@@ -592,6 +614,21 @@ const MARKS=[
  meaning:"Diagonal or chevron stripes mark an area set aside that traffic should keep out of, often before a traffic island or where lanes split.",
  tip:"Don't use it to skip a queue. Nobody expects a vehicle there.",
  what:"The striped area ends at a raised island, and you have to cut back into the queue at the last moment.",cqAt:1.4,cqSnd:'skid'},
+{id:'mk_zebra',name:"Zebra crossing",ref:"IRC:35-2015, cl. 11.3",mk:'zebra',
+ situation:"You are riding towards a crossing with people waiting.",
+ right:"Slow down and be ready to stop for people crossing",wrong:["Speed up to clear it quickly","Overtake the vehicle ahead on it","It marks a lane for slow vehicles"],
+ meaning:"White stripes across the road show where people cross on foot.",
+ tip:"Slow down well before the stripes, and never overtake on or just before a crossing."},
+{id:'mk_speed_bars',name:"Speed-reduction bars",ref:"IRC:35-2015, cl. 11.2",mk:'bars',
+ situation:"You are riding towards bars painted across the whole road.",
+ right:"Slow down, a hazard lies ahead",wrong:["It is a lane for slow vehicles","It marks a no-overtaking zone","It shows where to stop at a signal"],
+ meaning:"A set of white bars across the full width of the road tells riders to reduce speed, because a hazard such as a junction or a hump lies ahead.",
+ tip:"Slow down on the bars and keep the bike upright. Don't brake hard or swerve on them."},
+{id:'mk_turn_arrow',name:"Mandatory turn arrow",ref:"IRC:35-2015, cl. 8.1.4, Fig. 8.1",mk:'arrow',
+ situation:"You are in a lane approaching a junction.",
+ right:"Vehicles in this lane must turn right",wrong:["You may turn right or go straight","The road bends to the right ahead","Right turns are not allowed here"],
+ meaning:"An arrow painted in a lane tells vehicles in that lane which way they must go at the junction.",
+ tip:"Choose your lane before the junction, not at the last moment."},
 {id:'mk_box_junction',name:"Yellow box junction",ref:"IRC:35-2015, cl. 9.1.11, Fig. 9.2",mk:'box',ahead:'queue',
  situation:"Your signal is green, but traffic beyond the junction isn't moving.",
  right:"Wait before the box until your exit is clear",wrong:["Go in, the signal is green","Stop inside the box so you are ready","Only cars must keep out, not two-wheelers"],
@@ -619,6 +656,12 @@ Object.assign(SIGN_HI,{
  mk_hatched:{name:"तिरछी धारियों वाला हिस्सा",situation:"ट्रैफ़िक धीमा है और आपके बगल में धारियों वाला हिस्सा खाली है।",right:"इससे दूर रहें और अपनी लेन में रहें",wrong:["धीमे ट्रैफ़िक से आगे निकलने के लिए इस पर चलें","यह दोपहिया की पार्किंग की जगह है","इस पर सिर्फ़ दाएँ मुड़ते समय चलें"],
   meaning:"तिरछी या शेवरॉन धारियाँ ऐसा हिस्सा बताती हैं जिससे ट्रैफ़िक को दूर रहना है, अक्सर किसी ट्रैफ़िक आइलैंड से पहले या जहाँ लेनें अलग होती हैं।",tip:"कतार से आगे निकलने के लिए इसका इस्तेमाल न करें। वहाँ किसी वाहन की उम्मीद कोई नहीं करता।",
   what:"धारियों वाला हिस्सा एक ऊँचे आइलैंड पर खत्म होता है, और आपको आखिरी पल में कतार में वापस घुसना पड़ता है।"},
+ mk_zebra:{name:"ज़ेबरा क्रॉसिंग",situation:"आप एक ऐसे क्रॉसिंग की ओर जा रहे हैं जहाँ लोग खड़े हैं।",right:"धीमे हों और क्रॉस करते लोगों के लिए रुकने को तैयार रहें",wrong:["जल्दी निकलने के लिए रफ़्तार बढ़ाएँ","उस पर आगे वाले वाहन को ओवरटेक करें","यह धीमे वाहनों की लेन है"],
+  meaning:"सड़क के आर-पार सफ़ेद धारियाँ बताती हैं कि पैदल चलने वाले कहाँ सड़क पार करते हैं।",tip:"धारियों से काफ़ी पहले धीमे हों, और क्रॉसिंग पर या उससे ठीक पहले कभी ओवरटेक न करें।"},
+ mk_speed_bars:{name:"गति कम करने वाली पट्टियाँ",situation:"आप पूरी सड़क पर बनी पट्टियों की ओर जा रहे हैं।",right:"धीमे हों, आगे ख़तरे की जगह है",wrong:["यह धीमे वाहनों की लेन है","यह ओवरटेक मना वाला हिस्सा है","यह सिग्नल पर रुकने की जगह बताती है"],
+  meaning:"सड़क की पूरी चौड़ाई में बनी सफ़ेद पट्टियाँ रफ़्तार कम करने को कहती हैं, क्योंकि आगे चौराहा या स्पीड ब्रेकर जैसी ख़तरे की जगह है।",tip:"पट्टियों पर धीमे चलें और बाइक सीधी रखें। उन पर ज़ोर से ब्रेक न लगाएँ और न मोड़ें।"},
+ mk_turn_arrow:{name:"अनिवार्य मुड़ने का तीर",situation:"आप चौराहे की ओर जा रहे एक लेन में हैं।",right:"इस लेन के वाहनों को दाएँ मुड़ना ही है",wrong:["आप दाएँ मुड़ सकते हैं या सीधे जा सकते हैं","आगे सड़क दाईं ओर मुड़ती है","यहाँ दाएँ मुड़ना मना है"],
+  meaning:"लेन में बना तीर बताता है कि उस लेन के वाहनों को चौराहे पर किस ओर जाना है।",tip:"लेन चौराहे से पहले चुनें, आखिरी पल में नहीं।"},
  mk_box_junction:{name:"पीला बॉक्स जंक्शन",situation:"आपकी बत्ती हरी है, लेकिन चौराहे के आगे ट्रैफ़िक रुका हुआ है।",right:"निकलने की जगह होने तक बॉक्स से पहले रुकें",wrong:["अंदर जाएँ, बत्ती हरी है","तैयार रहने के लिए बॉक्स के अंदर रुकें","सिर्फ़ कारें बाहर रहें, दोपहिया नहीं"],
   meaning:"पीले बॉक्स जंक्शन के अंदर कोई वाहन रुक नहीं सकता। इसमें तभी जाएँ जब दूसरी ओर निकलने की जगह हो।",tip:"सिर्फ़ हरी बत्ती काफ़ी नहीं है। अगर आप बॉक्स में फँस सकते हैं, तो रुकें।",
   what:"बत्ती बदलते समय आप बॉक्स में फँस जाते हैं, और आड़ा ट्रैफ़िक आपके कारण निकल नहीं पाता।"}
@@ -661,6 +704,12 @@ const TESTQ={
   "लाल बत्ती होने पर इस लाइन के पीछे रुकें",["सिग्नल के खंभे से पहले कहीं भी रुकें","जगह हो तो ज़ेबरा पर रुकें","यहाँ धीमे हों, रुकना ज़रूरी नहीं"]],
  mk_hatched:["Traffic should keep off this striped area",["It is a lane for passing slow traffic","It is parking for two-wheelers","It may be used for turning right"],
   "ट्रैफ़िक को इस धारियों वाले हिस्से से दूर रहना चाहिए",["यह धीमे ट्रैफ़िक से आगे निकलने की लेन है","यह दोपहिया की पार्किंग है","इसे दाएँ मुड़ने के लिए इस्तेमाल कर सकते हैं"]],
+ mk_zebra:["People cross here, so slow down and be ready to stop",["It is a lane for slow vehicles","Riders have priority, people must wait","It marks the start of a no-overtaking zone"],
+  "यहाँ लोग सड़क पार करते हैं, इसलिए धीमे हों और रुकने के लिए तैयार रहें",["यह धीमे वाहनों के लिए लेन है","राइडर को प्राथमिकता है, लोग इंतज़ार करें","यह ओवरटेक मना वाले हिस्से की शुरुआत है"]],
+ mk_speed_bars:["Slow down, a hazard lies ahead",["It is a lane for slow vehicles","It marks a no-overtaking zone","It shows where to stop at a signal"],
+  "धीमे हों, आगे ख़तरे की जगह है",["यह धीमे वाहनों के लिए लेन है","यह ओवरटेक मना वाला हिस्सा है","यह सिग्नल पर रुकने की जगह बताती है"]],
+ mk_turn_arrow:["Vehicles in this lane must turn right",["Vehicles in this lane may turn right or go straight","The road bends to the right ahead","Right turns are not allowed here"],
+  "इस लेन के वाहनों को दाएँ मुड़ना ही है",["इस लेन से दाएँ मुड़ सकते हैं या सीधे जा सकते हैं","आगे सड़क दाईं ओर मुड़ती है","यहाँ दाएँ मुड़ना मना है"]],
  mk_box_junction:["Do not stop inside the yellow box",["Wait inside the box for the green signal","Only cars must keep out of the box","Enter the box whenever the signal is green"],
   "पीले बॉक्स के अंदर न रुकें",["हरी बत्ती के लिए बॉक्स के अंदर इंतज़ार करें","सिर्फ़ कारें बॉक्स से बाहर रहें","बत्ती हरी हो तो बॉक्स में कभी भी जाएँ"]]
 };
@@ -681,6 +730,9 @@ function mkIcon(m){
     case 'comboSolid':g=V(45)+V(55,1);break;
     case 'stop':g=`<rect x="8" y="70" width="42" height="6" fill="${W_}"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${10+i*14}" y="34" width="8" height="28" fill="${W_}"/>`).join('');break;
     case 'hatch':g=`<clipPath id="hwc"><path d="M50 92 28 36H72Z"/></clipPath><g clip-path="url(#hwc)" stroke="${W_}" stroke-width="3">`+[0,1,2,3,4,5,6].map(i=>`<path d="M20 ${96-i*10}l60 -34"/>`).join('')+`</g><path d="M50 92 28 36H72Z" fill="none" stroke="${W_}" stroke-width="3" stroke-linejoin="round"/><rect x="28" y="8" width="44" height="26" rx="5" fill="#7fa35f"/>`;break;
+    case 'zebra':g=[0,1,2,3,4,5].map(i=>`<rect x="${12+i*14}" y="30" width="8" height="40" fill="${W_}"/>`).join('');break;
+    case 'bars':g=[0,1,2,3,4,5].map(i=>`<rect x="12" y="${14+i*13}" width="76" height="6" fill="${W_}"/>`).join('');break;
+    case 'arrow':g=`<path d="M38 88V52Q38 40 50 40H62" stroke="${W_}" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M60 28 78 40 60 52Z" fill="${W_}"/>`;break;
     case 'box':g=`<clipPath id="bxc"><rect x="14" y="14" width="72" height="72"/></clipPath><rect x="14" y="14" width="72" height="72" fill="none" stroke="${Y_}" stroke-width="4"/><g clip-path="url(#bxc)" stroke="${Y_}" stroke-width="3">`+[-60,-40,-20,0,20,40,60].map(o=>`<path d="M${14+o} 14l72 72M${86+o} 14l-72 72"/>`).join('')+'</g>';break;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">${bg}${g}</svg>`;
@@ -738,47 +790,140 @@ const SC={
 };
 const legend=()=>`<g transform="translate(8 8)"><rect width="36" height="14" rx="7" fill="#fff" opacity=".92"/><path d="M6 4 14 7 6 10Z" fill="#ff7a1a"/><text x="17" y="10.5" font-size="8" font-family="Hind,Arial" fill="#222">${esc(t('you'))}</text></g>`;
 const sceneSVG=(s,q)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><defs><clipPath id="cl"><rect width="200" height="120" rx="10"/></clipPath></defs><g clip-path="url(#cl)"><rect width="200" height="120" fill="${GR}"/>${s.mk?mkScene(s,'right'):SC[s.scene](q)}</g>${legend()}</svg>`;
+/* ---------- On the Road scenarios (Level 2): top-down scenes, left-hand traffic ----------
+   Each action carries a safety class (safest / acceptable / unsafe) fixed in advance. These classes are a draft that an
+   expert must review before the study. Nothing here says how a rider would act on a real road. */
+const SB=(x,y,r=-90)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(1.4)">${BIKE}</g>`;
+const SCAR=(x,y,r,c='#3d6fd1',k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${car(c)}</g>`;
+const STRK=(x,y,r,c='#e0a530')=>`<g transform="translate(${x} ${y}) rotate(${r})">${truckR(c)}</g>`;
+const SP=(x,y,c='#f2c94c')=>`<circle cx="${x}" cy="${y}" r="2.7" fill="${c}" stroke="#fff" stroke-width=".8"/>`;
+const SZEB=(y,x0,x1)=>{let d='';for(let x=x0;x<x1;x+=6)d+=`<rect x="${x}" y="${y}" width="3.4" height="9" fill="#fff"/>`;return d};
+const SROAD=()=>`<rect x="78" y="-2" width="44" height="124" fill="${RD}"/><path d="M100 -2V122" stroke="#fff" stroke-width="1.2" stroke-dasharray="6 6" opacity=".85"/>`;
+const SBEND=()=>`<path d="M100 125V72Q100 28 150 24H205" fill="none" stroke="${RD}" stroke-width="44"/><path d="M100 125V72Q100 28 150 24H205" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="6 6" opacity=".85"/>`;
+const SBLINK=(x,y)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#ffb000" stroke="#fff" stroke-width=".6"/>`;
+const STREES=a=>a.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3f7d3a" stroke="#2c5a28" stroke-width="1"/>`).join('');
+const SCEN=[
+{id:"sc_ped_zebra_bus",name:"Bus stopped before a zebra crossing",
+ sc:()=>SROAD()+SZEB(24,78,122)+SP(84,28)+SP(97,32)+STRK(89,58,-90,'#d9534f')+SB(89,106),
+ sit:{e:"A bus has stopped just before a zebra crossing. You cannot see the crossing past it, and people may be walking across.",h:"एक बस ज़ेबरा क्रॉसिंग से ठीक पहले रुकी है। उसके पीछे से आपको क्रॉसिंग दिखाई नहीं देती और लोग सड़क पार कर रहे हो सकते हैं।"},
+ acts:[{c:"safest",e:"Slow down and stop short of the crossing until you can see it is clear",h:"धीमे हो जाएँ और क्रॉसिंग से पहले रुकें, जब तक वह साफ़ न दिखे"},
+  {c:"acceptable",e:"Slow down a lot, pass the bus slowly and watch for people stepping out",h:"बहुत धीमे हो जाएँ, बस के पास से धीरे निकलें और सड़क पर आते लोगों पर नज़र रखें"},
+  {c:"unsafe",e:"Keep your speed and sound the horn as you pass the bus",h:"रफ़्तार बनाए रखें और बस के पास से गुज़रते समय हॉर्न बजाएँ"},
+  {c:"unsafe",e:"Move to the right and overtake the bus quickly",h:"दाईं ओर जाकर बस को जल्दी से ओवरटेक करें"}]},
+{id:"sc_jn_blind_market",name:"Crossroad with a parked truck",
+ sc:()=>SROAD()+`<rect x="-2" y="40" width="80" height="26" fill="${RD}"/><rect x="122" y="40" width="82" height="26" fill="${RD}"/>`+`<rect x="40" y="76" width="14" height="10" fill="#e07a5f"/><rect x="58" y="90" width="12" height="9" fill="#81b29a"/>`+STRK(132,92,-90,'#e0a530')+SCAR(172,53,180,'#3d6fd1')+`<text x="150" y="38" font-size="12" font-weight="800" text-anchor="middle" fill="#fff" stroke="#333" stroke-width=".6">?</text>`+SB(89,106),
+ sit:{e:"You are about to cross a junction in a busy market. A parked truck on your right hides the side road, and you cannot see if anything is coming.",h:"आप भीड़ वाले बाज़ार में एक चौराहा पार करने वाले हैं। आपकी दाईं ओर खड़ा ट्रक साइड रोड को छिपा रहा है और आपको नहीं दिखता कि कुछ आ रहा है या नहीं।"},
+ acts:[{c:"safest",e:"Slow down, creep forward until you can see, and go only when it is clear",h:"धीमे हो जाएँ, दिखने तक धीरे-धीरे आगे बढ़ें और रास्ता साफ़ होने पर ही निकलें"},
+  {c:"acceptable",e:"Slow down, sound the horn and go ahead carefully",h:"धीमे हो जाएँ, हॉर्न बजाएँ और सावधानी से आगे बढ़ें"},
+  {c:"unsafe",e:"Keep your speed because you are on the main road",h:"रफ़्तार बनाए रखें क्योंकि आप मुख्य सड़क पर हैं"},
+  {c:"unsafe",e:"Speed up to cross before anything comes",h:"कुछ आने से पहले पार करने के लिए रफ़्तार बढ़ाएँ"}]},
+{id:"sc_ov_bend_tractor",name:"Slow tractor before a bend",
+ sc:()=>SBEND()+STREES([[128,56,9],[140,44,10],[122,72,8],[154,52,8],[132,34,7]])+STRK(89,72,-90,'#6a994e')+SCAR(89,52,-90,'#c0392b',1.1)+SB(89,108),
+ sit:{e:"A tractor with a trolley is moving slowly ahead on a two-lane road. The road bends ahead and trees block your view of what is coming.",h:"दो लेन वाली सड़क पर आगे एक ट्रैक्टर-ट्रॉली धीरे चल रही है। आगे सड़क मुड़ती है और पेड़ों के कारण आपको सामने से आता ट्रैफ़िक नहीं दिखता।"},
+ acts:[{c:"safest",e:"Stay behind it at a safe distance and wait for a clear, straight stretch",h:"सुरक्षित दूरी पर पीछे रहें और सीधी, साफ़ सड़क मिलने का इंतज़ार करें"},
+  {c:"acceptable",e:"Stay behind and sound the horn so the driver knows you are there",h:"पीछे रहें और हॉर्न बजाएँ ताकि ड्राइवर को पता चले कि आप वहाँ हैं"},
+  {c:"unsafe",e:"Overtake on the right before the bend, quickly",h:"मोड़ से पहले दाईं ओर से जल्दी ओवरटेक करें"},
+  {c:"unsafe",e:"Overtake on the left side, where there is more room",h:"बाईं ओर से ओवरटेक करें, जहाँ ज़्यादा जगह है"}]},
+{id:"sc_unx_cow",name:"Cow stepping onto the road",
+ sc:()=>SROAD()+`<g><ellipse cx="82" cy="50" rx="9" ry="5" fill="#f5f1e8" stroke="#555" stroke-width=".8"/><circle cx="90" cy="50" r="3.3" fill="#f5f1e8" stroke="#555" stroke-width=".8"/><circle cx="80" cy="48" r="1.8" fill="#8a6d4b"/></g><path d="M94 50h8" stroke="${RED}" stroke-width="2" stroke-linecap="round"/>`+SCAR(89,122,-90,'#3d6fd1')+SB(89,98),
+ sit:{e:"A cow is walking onto the road from the left, about 20 metres ahead. A vehicle is close behind you.",h:"लगभग 20 मीटर आगे एक गाय बाईं ओर से सड़क पर आ रही है। आपके ठीक पीछे एक गाड़ी है।"},
+ acts:[{c:"safest",e:"Brake smoothly, slow right down and let the cow clear the road",h:"धीरे-धीरे ब्रेक लगाएँ, काफ़ी धीमे हो जाएँ और गाय को सड़क खाली करने दें"},
+  {c:"acceptable",e:"Slow down, sound the horn and pass slowly behind it",h:"धीमे हो जाएँ, हॉर्न बजाएँ और उसके पीछे से धीरे निकलें"},
+  {c:"unsafe",e:"Swerve right across the centre line to go around it",h:"बीच की लाइन पार करके दाईं ओर मुड़ते हुए उसके पास से निकलें"},
+  {c:"unsafe",e:"Speed up to pass in front of it",h:"उसके सामने से निकलने के लिए रफ़्तार बढ़ाएँ"}]},
+{id:"sc_ped_school_gate",name:"School gate at closing time",
+ sc:()=>SROAD()+`<rect x="30" y="22" width="40" height="46" fill="#c9b79c" stroke="#8d7b5f" stroke-width="1"/><rect x="62" y="36" width="8" height="18" fill="#7fa35f"/>`+SP(75,40,'#e63946')+SP(76,47,'#4361ee')+SP(74,54,'#f2c94c')+SP(81,50,'#2a9d8f')+SB(89,100),
+ sit:{e:"It is closing time. Many children are standing at the school gate and some are close to the edge of the road.",h:"छुट्टी का समय है। स्कूल के गेट पर बहुत से बच्चे खड़े हैं और कुछ सड़क के किनारे के पास हैं।"},
+ acts:[{c:"safest",e:"Slow down to walking pace and keep as far from them as you safely can",h:"पैदल चलने जितनी रफ़्तार तक धीमे हो जाएँ और सुरक्षित रूप से जितना हो सके उनसे दूर रहें"},
+  {c:"acceptable",e:"Slow down a little and sound the horn once",h:"थोड़ा धीमे हों और एक बार हॉर्न बजाएँ"},
+  {c:"unsafe",e:"Keep your speed because they are on the footpath",h:"रफ़्तार बनाए रखें क्योंकि वे फ़ुटपाथ पर हैं"},
+  {c:"unsafe",e:"Sound the horn continuously and ride through quickly",h:"लगातार हॉर्न बजाते हुए तेज़ी से निकल जाएँ"}]},
+{id:"sc_haz_wet_bend",name:"First rain on a bend",
+ sc:()=>SBEND()+`<ellipse cx="97" cy="62" rx="10" ry="4" fill="#1d2127" opacity=".6"/><ellipse cx="104" cy="50" rx="7" ry="3" fill="#1d2127" opacity=".5"/>`+[[20,10],[52,28],[160,70],[40,90],[176,100],[140,10],[120,96],[64,60],[188,40]].map(([x,y])=>`<path d="M${x} ${y}l-3 7" stroke="#cfe6ff" stroke-width="1.2" stroke-linecap="round"/>`).join('')+STREES([[128,56,9],[140,44,10],[122,72,8]])+SB(89,108),
+ sit:{e:"Light rain has just started. You are coming to a bend, and there are dark oil patches on the road.",h:"हल्की बारिश अभी शुरू हुई है। आप एक मोड़ के पास आ रहे हैं और सड़क पर तेल के काले धब्बे हैं।"},
+ acts:[{c:"safest",e:"Slow down before the bend, avoid the patches and keep the bike upright through the turn",h:"मोड़ से पहले धीमे हो जाएँ, धब्बों से बचें और मोड़ पर बाइक को सीधा रखें"},
+  {c:"acceptable",e:"Slow down a little and brake gently in the bend",h:"थोड़ा धीमे हों और मोड़ के बीच में हल्का ब्रेक लगाएँ"},
+  {c:"unsafe",e:"Keep your speed and lean more into the bend",h:"रफ़्तार बनाए रखें और मोड़ में ज़्यादा झुकें"},
+  {c:"unsafe",e:"Brake hard in the middle of the bend",h:"मोड़ के बीच में ज़ोर से ब्रेक लगाएँ"}]},
+{id:"sc_haz_parked_cars",name:"Passing a row of parked cars",
+ sc:()=>SROAD()+SCAR(77,32,-90,'#8e44ad')+SCAR(77,58,-90,'#27ae60')+SCAR(77,84,-90,'#c0392b')+SP(70,58,'#f2c94c')+SP(70,84,'#f4a261')+SCAR(111,40,90,'#3d6fd1')+SB(89,108),
+ sit:{e:"A row of cars is parked on the left, and some have people sitting inside.",h:"बाईं ओर कारें कतार में खड़ी हैं और कुछ में लोग बैठे हैं।"},
+ acts:[{c:"safest",e:"Slow down and keep a wide gap from the parked cars, ready to brake",h:"धीमे हो जाएँ, खड़ी कारों से काफ़ी दूरी रखें और ब्रेक के लिए तैयार रहें"},
+  {c:"acceptable",e:"Slow down a little and sound the horn near the cars",h:"थोड़ा धीमे हों और कारों के पास हॉर्न बजाएँ"},
+  {c:"unsafe",e:"Ride close to the parked cars to stay clear of traffic on your right",h:"दाईं ओर के ट्रैफ़िक से बचने के लिए खड़ी कारों के बहुत पास से चलें"},
+  {c:"unsafe",e:"Speed up to get past the row quickly",h:"कतार से जल्दी निकलने के लिए रफ़्तार बढ़ाएँ"}]},
+{id:"sc_trf_left_truck",name:"Truck turning left",
+ sc:()=>SROAD()+`<rect x="-2" y="42" width="80" height="22" fill="${RD}"/>`+STRK(88,58,-108,'#e0a530')+SBLINK(80,50)+`<path d="M92 56Q80 56 64 53" fill="none" stroke="${RED}" stroke-width="1.8" stroke-dasharray="3 3"/>`+SB(89,106),
+ sit:{e:"A truck ahead is signalling left and moving towards a side road on the left. There is a gap between the truck and the road edge.",h:"आगे एक ट्रक बायाँ इंडिकेटर दे रहा है और बाईं ओर की साइड रोड की ओर बढ़ रहा है। ट्रक और सड़क के किनारे के बीच जगह दिख रही है।"},
+ acts:[{c:"safest",e:"Slow down and stay well behind until the truck has finished turning",h:"धीमे हो जाएँ और ट्रक का मोड़ पूरा होने तक काफ़ी पीछे रहें"},
+  {c:"acceptable",e:"Slow down and wait where the driver can see you",h:"धीमे हो जाएँ और ऐसी जगह रुकें जहाँ ड्राइवर आपको देख सके"},
+  {c:"unsafe",e:"Squeeze through the gap on the truck’s left",h:"ट्रक के बाईं ओर की जगह से निकल जाएँ"},
+  {c:"unsafe",e:"Speed up to get past before the truck turns",h:"ट्रक के मुड़ने से पहले निकलने के लिए रफ़्तार बढ़ाएँ"}]},
+{id:"sc_jn_right_turner",name:"Oncoming car turning right",
+ sc:()=>SROAD()+`<rect x="-2" y="40" width="80" height="26" fill="${RD}"/><rect x="122" y="40" width="82" height="26" fill="${RD}"/>`+`<rect x="128" y="72" width="8" height="18" rx="2" fill="#222"/><circle cx="132" cy="85" r="2.3" fill="#3ddc84"/><circle cx="132" cy="77" r="2.3" fill="#555"/>`+SCAR(111,52,90,'#e0a530',1.15)+SBLINK(106,59)+`<path d="M111 62Q111 53 98 53H66" fill="none" stroke="${RED}" stroke-width="1.8" stroke-dasharray="3 3"/>`+SB(89,104),
+ sit:{e:"You have a green signal and are going straight. An oncoming car is waiting in the middle of the junction to turn right across your path.",h:"आपके लिए हरा सिग्नल है और आप सीधे जा रहे हैं। सामने से आती एक कार जंक्शन के बीच में आपके रास्ते को काटकर दाएँ मुड़ने के लिए रुकी है।"},
+ acts:[{c:"safest",e:"Slow down and be ready to brake, watching the car’s front wheels",h:"धीमे हो जाएँ, ब्रेक के लिए तैयार रहें और कार के अगले पहियों पर नज़र रखें"},
+  {c:"acceptable",e:"Slow down a little and sound the horn so the driver sees you",h:"थोड़ा धीमे हों और हॉर्न बजाएँ ताकि ड्राइवर आपको देख ले"},
+  {c:"unsafe",e:"Speed up to cross before the car turns",h:"कार के मुड़ने से पहले निकलने के लिए रफ़्तार बढ़ाएँ"},
+  {c:"unsafe",e:"Keep your speed without looking, because you have the green",h:"बिना देखे रफ़्तार बनाए रखें, क्योंकि आपके लिए हरा सिग्नल है"}]},
+{id:"sc_unx_dog",name:"Dog running at the front wheel",
+ sc:()=>SROAD()+`<g><ellipse cx="68" cy="70" rx="6" ry="3" fill="#a0693d" stroke="#fff" stroke-width=".6"/><circle cx="74" cy="72" r="2.6" fill="#a0693d" stroke="#fff" stroke-width=".6"/></g><path d="M74 74L84 88" stroke="${RED}" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>`+SB(89,98),
+ sit:{e:"A dog suddenly runs towards your front wheel from the side of the road.",h:"सड़क के किनारे से एक कुत्ता अचानक आपके अगले पहिये की ओर दौड़ता है।"},
+ acts:[{c:"safest",e:"Ease off the throttle, brake smoothly and keep the handlebar steady",h:"एक्सीलरेटर ढीला करें, धीरे-धीरे ब्रेक लगाएँ और हैंडल को सीधा रखें"},
+  {c:"acceptable",e:"Slow down and sound the horn to scare it away",h:"धीमे हों और उसे भगाने के लिए हॉर्न बजाएँ"},
+  {c:"unsafe",e:"Swerve sharply to the right",h:"दाईं ओर तेज़ी से मुड़ें"},
+  {c:"unsafe",e:"Speed up to get past it",h:"उसे पार करने के लिए रफ़्तार बढ़ाएँ"}]},
+{id:"sc_haz_parked_truck_dusk",name:"Unlit truck parked on the road",
+ sc:()=>SROAD()+STRK(86,54,-90,'#7f8c8d')+SCAR(111,10,90,'#e8e8e8')+`<circle cx="111" cy="18" r="2" fill="#fff6c8"/>`+SCAR(89,124,-90,'#3d6fd1')+`<path d="M89 100L80 74H98Z" fill="#ffe08a" opacity=".45"/>`+`<rect width="200" height="120" fill="#1b2433" opacity=".3"/>`+SB(89,102),
+ sit:{e:"It is dusk. A truck without lights is parked partly on your side of the road, and a vehicle is behind you.",h:"शाम का धुंधलका है। बिना लाइट वाला एक ट्रक आपकी ओर सड़क पर आधा खड़ा है और आपके पीछे एक गाड़ी है।"},
+ acts:[{c:"safest",e:"Slow down early, check behind, then pass with a wide gap when the road is clear",h:"पहले से धीमे हो जाएँ, पीछे देखें और सड़क खाली होने पर काफ़ी दूरी रखकर निकलें"},
+  {c:"acceptable",e:"Slow down and wait behind it until the road is clear",h:"धीमे हो जाएँ और सड़क खाली होने तक उसके पीछे रुकें"},
+  {c:"unsafe",e:"Keep your speed and swerve around it at the last moment",h:"रफ़्तार बनाए रखें और आख़िरी पल में उसके पास से मुड़कर निकलें"},
+  {c:"unsafe",e:"Pass very close to it and rely on the horn",h:"उसके बहुत पास से निकलें और हॉर्न पर भरोसा करें"}]},
+{id:"sc_ov_signal_right",name:"Vehicle ahead signalling right",
+ sc:()=>SROAD()+`<rect x="122" y="46" width="82" height="22" fill="${RD}"/>`+SCAR(89,58,-90,'#e0a530',1.45)+SBLINK(95,45)+SBLINK(95,71)+`<path d="M96 58Q112 58 130 57" fill="none" stroke="${RED}" stroke-width="1.8" stroke-dasharray="3 3"/>`+SB(89,104),
+ sit:{e:"A car ahead is signalling right and slowing near a side road on the right. You would like to overtake.",h:"आगे एक कार दायाँ इंडिकेटर दे रही है और दाईं ओर की साइड रोड के पास धीमी हो रही है। आप ओवरटेक करना चाहते हैं।"},
+ acts:[{c:"safest",e:"Stay behind and wait until it has turned",h:"पीछे रहें और उसके मुड़ने तक इंतज़ार करें"},
+  {c:"acceptable",e:"Slow down and keep a safe distance while you watch what it does",h:"धीमे हों और सुरक्षित दूरी रखते हुए देखें कि वह क्या करती है"},
+  {c:"unsafe",e:"Overtake it on the right before it turns",h:"उसके मुड़ने से पहले दाईं ओर से ओवरटेक करें"},
+  {c:"unsafe",e:"Overtake it on the left",h:"बाईं ओर से ओवरटेक करें"}]}
+];
+const scnTxt=o=>LANG==='hi'?o.h:o.e;
+const scnSVG=s=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" role="img" aria-label="${esc(s.name)}"><defs><clipPath id="cl"><rect width="200" height="120" rx="10"/></clipPath></defs><g clip-path="url(#cl)"><rect width="200" height="120" fill="${GR}"/>${s.sc()}</g>${legend()}</svg>`;
 
 /* ---------- levels: 1 to 3 main, 4 to 6 extra modes, each saved under its own level number and task ---------- */
 const LV=[
- {n:98,group:'main',task:'action',name:'Learn the signs',desc:'One sign at a time, no timer.',speed:4,mode:'static',limit:0},
- {n:1,group:'main',task:'action',name:'On the road',desc:'Signs come towards you. Six seconds to choose.',speed:12,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
- {n:2,group:'main',task:'action',name:'Rush hour',desc:'Heavy traffic, and the sign rushes past. Three seconds to choose.',speed:20,mode:'approach',zStart:55,zReady:18,zEnd:1.2,approachMs:700,passMs:2500,limit:3000,traffic:true},
- {n:7,group:'extra',task:'which',name:'Which sign is it?',done:'Sign spotting done',desc:'Watch a road situation, then pick the sign that warns you about it.',speed:4,mode:'static',limit:0},
- {n:99,group:'extra',task:'design',name:'Design test',done:'Design test done',desc:'Five signs, some in a new design. Pick what each one means.',speed:4,mode:'static',limit:0},
- {n:9,group:'extra',task:'review',name:'Smart review',done:'Review done',desc:'The signs you find hardest come back more often.',speed:4,mode:'static',limit:0},
- {n:0,group:'study',task:'test',name:'Road test',desc:'For the study. 10 signs and 8 road markings, no hints and no scores.',speed:4,mode:'static',limit:0},
- {n:3,group:'cond',task:'action',cond:'night',name:'Night ride',done:'Night ride done',desc:'Level 1 after dark. Signs show up only in your headlight.',speed:11,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
- {n:4,group:'cond',task:'action',cond:'rain',name:'Monsoon rain',done:'Monsoon ride done',desc:'Level 1 in heavy rain. Wet road, poor visibility.',speed:11,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
- {n:5,group:'cond',task:'action',cond:'fog',name:'Winter fog',done:'Fog ride done',desc:'Level 1 in thick fog. Signs appear late.',speed:10,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
- {n:6,group:'marks',task:'marking',name:'Eyes on the lines',done:'Eyes on the lines done',desc:'Road markings: overtaking, lanes and junctions. Eight seconds to choose.',speed:11,mode:'approach',zStart:30,zReady:3.6,zEnd:2.4,approachMs:1800,limit:8000}
+ {n:1,group:'study',task:'know',name:'Know the Road',done:'Know the Road done',desc:'15 questions on road signs and road markings. No hints.',speed:4,mode:'static',limit:0},
+ {n:2,group:'study',task:'scenario',name:'On the Road',done:'On the Road done',desc:'12 riding situations. Pick what you would do. 30 seconds for each.',speed:4,mode:'static',limit:30000},
+ {n:3,group:'cond',task:'action',cond:'night',name:'Night ride',done:'Night ride done',desc:'The sign ride after dark. Signs show up only in your headlight.',speed:11,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
+ {n:4,group:'cond',task:'action',cond:'rain',name:'Monsoon rain',done:'Monsoon ride done',desc:'The sign ride in heavy rain. Wet road, poor visibility.',speed:11,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
+ {n:5,group:'cond',task:'action',cond:'fog',name:'Winter fog',done:'Fog ride done',desc:'The sign ride in thick fog. Signs appear late.',speed:10,mode:'approach',zStart:60,zReady:10,zEnd:4.5,approachMs:1500,limit:6000},
+ {n:8,group:'cond',task:'action',name:'Rush hour',done:'Rush hour done',desc:'Heavy traffic, and the sign rushes past. Three seconds to choose.',speed:20,mode:'approach',zStart:55,zReady:18,zEnd:1.2,approachMs:700,passMs:2500,limit:3000,traffic:true},
+ /* below: older levels kept in the code only so their numbers never clash; they are not shown or played in this version */
+ {n:98,group:'main',task:'action',name:'Learn the signs',desc:'',speed:4,mode:'static',limit:0},
+ {n:7,group:'extra',task:'which',name:'Which sign is it?',done:'Sign spotting done',desc:'',speed:4,mode:'static',limit:0},
+ {n:99,group:'extra',task:'design',name:'Design test',done:'Design test done',desc:'',speed:4,mode:'static',limit:0},
+ {n:9,group:'extra',task:'review',name:'Smart review',done:'Review done',desc:'',speed:4,mode:'static',limit:0},
+ {n:6,group:'marks',task:'marking',name:'Eyes on the lines',done:'Eyes on the lines done',desc:'',speed:11,mode:'approach',zStart:30,zReady:3.6,zEnd:2.4,approachMs:1800,limit:8000}
 ];
-const TEST_IDX=LV.findIndex(L=>L.task==='test');
+const SHOWN=[0,1,2,3,4,5];/* indexes of the levels the participant sees */
 const LVBYN=Object.fromEntries(LV.map(L=>[L.n,L]));
 
 /* ---------- storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-/* ---------- URL options: no parameters = research study; ?org=Name = client link with badge, name field and certificate ---------- */
+/* ---------- URL options ---------- */
 const urlParams=new URLSearchParams(window.location.search);
-const ORG=(()=>{const o=urlParams.get('org');if(!o)return'';
-  /* plain text only: no control characters, no leading = + - @ (spreadsheet formulas), 60 characters at most */
-  return o.replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').replace(/\s+/g,' ').trim().slice(0,60).replace(/^[=+\-@\s]+/,'').trim().replace(/^default$/i,'Default (client)')})();
-/* mode: the plain address is the research study; ?org=Name makes it a client (commercial) link; ?mode=research or ?mode=commercial force one or the other */
-const RESEARCH=(()=>{const m=urlParams.get('mode');return m==='research'||(m!=='commercial'&&!ORG)})();
-let RES_UI=RESEARCH;/* the Researcher data button: always on in research mode, hidden otherwise until Ctrl+Shift+R */
+const ORG='',RESEARCH=true;/* research edition: no client mode, no URL switches */
+let RES_UI=urlParams.has('researcher');/* Researcher data stays hidden from participants; open it with ?researcher or Ctrl/Cmd/Alt+Shift+R */
 /* ---------- study sheet: sends each answer to the researcher's Google Sheet ----------
    Paste the Apps Script web app link (ends in /exec) into SHEET_URL. Sending only happens on the
    GitHub Pages copy; the Claude link and local copies keep answers in the browser as before. */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbwCF7vf1RJoNbS9kWsEtLsB4Y5KjSVNABHlFQGSCYy0Q97sHW41liLxftLKp20kiVYdNw/exec';
 const SHEET_KEY='rtr-sheet-1';
-/* Client (?org=) answers go to their own sheet, never to the study sheet. Paste that sheet's script link (ends in /exec)
-   between the quotes. While it is empty, client answers stay in the browser and nothing is sent. */
-const SHEET_URL_B2B='https://script.google.com/macros/s/AKfycbwpJjYE8hwPWP2hAvVd8ILwfzz3IH2DBQBN2aB0vinuX04e9QXrlI-V1F44tR9U5_6jVw/exec';
-const SHEET_KEY_B2B='rtr-b2b-1';
 const hostOk=()=>!(window.claude&&typeof window.claude.use==='function')&&/(^|\.)github\.io$|^(readtheroad|roadsafety)\.gooddrive\.in$/.test(location.hostname);
-const urlFor=d=>d==='b'?SHEET_URL_B2B:SHEET_URL;
-const keyFor=d=>d==='b'?SHEET_KEY_B2B:SHEET_KEY;
-const MYDEST=RESEARCH?'r':'b';
+const urlFor=()=>SHEET_URL;
+const keyFor=()=>SHEET_KEY;
+const MYDEST='r';
 const syncOn=()=>!!urlFor(MYDEST)&&hostOk();
 const CONSENT_V=syncOn()?2:1;/* 2 = wording that says answers go to the sheet */
 let OUTBOX=store.get('rtr_outbox_v1',[])||[],SENT=Number(store.get('rtr_sent_v1',0))||0,sending=false,syncErr='';
@@ -812,7 +957,7 @@ setTimeout(flush,2500);
 
 let ALL=store.get('rtr_rows_v1',[]);if(!Array.isArray(ALL))ALL=[];
 let storeOK=true;
-const COLS=['timestamp','player','session','level','trial','sign_id','sign_name','options_shown','chosen','correct','timed_out','rt_ms','points','device','version','task','design_version','lang','test_round','consent_at','ride_type','riding_years','licence','ride_freq','condition','ride_view','org_name'];
+const COLS=['timestamp','player','session','level','trial','sign_id','sign_name','options_shown','chosen','correct','timed_out','rt_ms','points','device','version','task','design_version','lang','test_round','consent_at','ride_type','riding_years','licence','ride_freq','condition','ride_view','org_name','safety_class','confirm_ms','changes'];
 const profiles=()=>store.get('rtr_profile_v1',{})||{};
 const profileFor=pid=>{const p=profiles()[pid];return p&&p.consent_at&&(p.consent_v||1)>=CONSENT_V?p:null};
 const cell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
@@ -835,40 +980,41 @@ const IC={
  back:'<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/>',
  cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',lines:'<path d="M8 3v18M16 3v4M16 10v4M16 17v4"/>'};
 const BADGES=[
- {id:'first_ride',ic:'flag',name:'First ride',desc:'Finish any level.',test:S=>S.list.some(s=>s.n>=5)},
- {id:'sharp_eyes',ic:'eye',name:'Sharp eyes',desc:'Get all ten right in one level.',test:S=>S.list.some(s=>s.n>=10&&s.ok===s.n)},
- {id:'quick_hands',ic:'bolt',name:'Quick hands',desc:'Get 8 or more right in level 1 or 2, averaging under 1.5 seconds.',test:S=>S.list.some(s=>(s.level===1||s.level===2)&&s.ok>=8&&s.okRt<1500)},
- {id:'rush_hero',ic:'gauge',name:'Rush hour hero',desc:'Get 8 or more right in the “Rush hour” level.',test:S=>S.list.some(s=>s.level===2&&s.ok>=8)},
- {id:'sign_spotter',ic:'sign',name:'Sign spotter',desc:'Get 8 or more right in the “Which sign is it?” level.',test:S=>S.list.some(s=>s.task==='which'&&s.ok>=8)},
- {id:'sign_master',ic:'star',name:'Sign master',desc:'Get every sign right at least three times.',test:S=>SIGNS.every(s=>S.rows.filter(r=>r.sign_id===s.id&&isOk(r)).length>=3)},
- {id:'line_reader',ic:'lines',name:'Line reader',desc:'Get 7 or more right in the “Eyes on the lines” level.',test:S=>S.list.some(s=>s.task==='marking'&&s.ok>=7)},
+ {id:'know_done',ic:'eye',name:'Road reader',desc:'Finish “Know the Road”.',test:S=>asmDone(S.pid,'know')},
+ {id:'road_done',ic:'star',name:'On the road',desc:'Finish “On the Road”.',test:S=>asmDone(S.pid,'scenario')},
+ {id:'first_ride',ic:'flag',name:'First ride',desc:'Finish any Explore More level.',test:S=>S.list.some(s=>s.n>=5)},
+ {id:'explorer',ic:'sign',name:'Explorer',desc:'Finish three different Explore More levels.',test:S=>new Set(S.list.filter(s=>s.n>=5).map(s=>s.level)).size>=3},
+ {id:'rush_hero',ic:'gauge',name:'Rush hour hero',desc:'Get 8 or more right in the “Rush hour” level.',test:S=>S.list.some(s=>s.level===8&&s.ok>=8)},
  {id:'daily_rider',ic:'cal',name:'Daily rider',desc:'Play on three different days.',test:S=>S.days>=3}
 ];
 const dayOf=t=>{const d=new Date(t);return isNaN(d)?'':d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const resetAt=pid=>{const m=store.get('rtr_reset_v1',{})||{};return typeof m[pid]==='string'?m[pid]:''};
 const sinceReset=pid=>{const c=resetAt(pid);return ALL.filter(r=>r.player===pid&&String(r.timestamp)>c)};
 function statsFor(pid){
-  const rows=sinceReset(pid).filter(r=>taskOf(r)!=='test'),ses={};
+  const rows=sinceReset(pid).filter(r=>!ASM.includes(taskOf(r))),ses={};
   for(const r of rows)(ses[r.session]||(ses[r.session]={level:Number(r.level),task:taskOf(r),rows:[]})).rows.push(r);
   const list=Object.values(ses).map(s=>{const ok=s.rows.filter(isOk);return {level:s.level,task:s.task,n:s.rows.length,ok:ok.length,okRt:ok.length?mean(ok.map(r=>Number(r.rt_ms))):Infinity}});
-  return {rows,list,days:new Set(rows.map(r=>dayOf(r.timestamp)).filter(Boolean)).size};
+  return {pid,rows,list,days:new Set(rows.map(r=>dayOf(r.timestamp)).filter(Boolean)).size};
 }
 const earned=pid=>{const S=statsFor(pid);return new Set(BADGES.filter(b=>b.test(S)).map(b=>b.id))};
 /* stars per stop: best complete round (10 answers) since the last reset; Sign test excluded */
 function starsFor(pid,n){const N=LVBYN[n]&&LVBYN[n].task==='marking'?MARKS.length:10;let best=-1;for(const x of statsFor(pid).list)if(x.level===n&&x.n>=N)best=Math.max(best,x.ok);return best>=N?3:best>=Math.ceil(N*.8)?2:best>=Math.ceil(N*.5)?1:0}
 const UNLOCK={2:1,3:2,4:3,5:4,6:1,7:[5,6]},needs=n=>[].concat(UNLOCK[n]||[]),fullN=n=>LVBYN[n]&&LVBYN[n].task==='marking'?MARKS.length:10,
   roundsOf=(pid,n)=>statsFor(pid).list.filter(x=>x.level===n&&x.n>=fullN(n)).length,passedL=(pid,k)=>starsFor(pid,k)>=1||roundsOf(pid,k)>=3,isKey=pid=>/^TEST/i.test(String(pid||''));
-const testsTaken=pid=>new Set(ALL.filter(r=>r.player===pid&&taskOf(r)==='test').map(r=>r.session)).size;
-const POST_LEVELS=[1,2,6];
-function readyForPost(pid){const rs=ALL.filter(r=>r.player===pid),tst=rs.filter(r=>taskOf(r)==='test');if(!tst.length)return false;
-  const s1=tst.reduce((a,r)=>String(r.timestamp)<String(a.timestamp)?r:a).session,t1=tst.filter(r=>r.session===s1).map(r=>String(r.timestamp)).sort().pop(),ses={};
-  for(const r of rs)if(taskOf(r)!=='test'&&String(r.timestamp)>t1)(ses[r.session]=ses[r.session]||{n:Number(r.level),c:0}).c++;
-  return POST_LEVELS.every(n=>Object.values(ses).some(x=>x.n===n&&x.c>=(LVBYN[n]&&LVBYN[n].task==='marking'?MARKS.length:10)))}
-function studyNote(pid){const k=testsTaken(pid),m=k===0?t('note0'):k===1?(readyForPost(pid)?t('noteReady'):t('note1')):t('note2');return `<p class="snote">${esc(m)}</p>`}
-function unlockedL(L,pid){if(isKey(pid))return true;if(L.task==='test')return testsTaken(pid)<2;return needs(L.n).every(k=>passedL(pid,k))}
-const lockNeed=(L,pid)=>{const all=needs(L.n),left=all.filter(k=>!passedL(pid,k));return left.length?left:all},qNames=ks=>ks.map(k=>'“'+lvName(LVBYN[k])+'”').join(t('andW'));
-const lockHint=(L,pid)=>{if(L.task==='test')return t('testClosed');const nm=lockNeed(L,pid);return t('unlockHint',{name:qNames(nm),lv:t(nm.length>1?'lvWs':'lvW')})+' '+t(nm.length>1?'orRounds2':'orRounds1')};
-const unlockSet=pid=>new Set(LV.filter(L=>UNLOCK[L.n]&&unlockedL(L,pid)).map(L=>L.n));
+const ASM=['know','scenario'],isAsm=L=>ASM.includes(L.task);
+/* Know the Road: 8 signs and 7 markings, chosen from the existing bank (IRC:67-2022 and IRC:35-2015); On the Road: the scenarios above */
+const KNOW_S=['t_junction','right_hairpin','staggered','ahead_or_right','dangerous_dip','loose_gravel','sound_horn','gap_in_median'].map(id=>IDX[id]);
+const KNOW_M=['mk_broken_centre','mk_double_solid','mk_combo_solid','mk_box_junction','mk_solid_centre','mk_hatched','mk_combo_broken'].map(id=>MARKS.findIndex(m=>m.id===id));
+const ASM_N={know:KNOW_S.length+KNOW_M.length,scenario:SCEN.length};
+/* a part counts as done only when every question of one session was answered */
+function asmDoneSessions(pid,task){const c={};for(const r of ALL)if(r.player===pid&&taskOf(r)===task)c[r.session]=(c[r.session]||0)+1;return Object.keys(c).filter(k=>c[k]>=ASM_N[task])}
+const asmDone=(pid,task)=>asmDoneSessions(pid,task).length>0;
+function studyNote(pid){const a=asmDone(pid,'know'),b=asmDone(pid,'scenario'),st=[[a,'jrK'],[b,'jrS'],[a&&b&&earned(pid).has('first_ride'),'jrE']],cur=!a?0:!b?1:2;
+  return `<ol class="jr" aria-label="${esc(t('jrAria'))}">${st.map((x,i)=>`<li class="${x[0]?'done':i===cur?'cur':''}"><b>${x[0]?'✓':i+1}</b>${esc(t(x[1]))}</li>`).join('')}</ol><p class="snote">${esc(t(!a?'noteA0':!b?'noteA1':'noteA2'))}</p>${isKey(pid)&&(a||b)?`<button type="button" class="btn alt" id="resetTest">${esc(t('resetTest'))}</button>`:''}`}
+$('#levels').addEventListener('click',e=>{if(!e.target.closest('#resetTest'))return;const pid=shownPid();if(!isKey(pid))return;ALL=ALL.filter(r=>r.player!==pid);storeOK=store.set('rtr_rows_v1',ALL);OUTBOX=OUTBOX.filter(r=>r.player!==pid);store.set('rtr_outbox_v1',OUTBOX);renderLevels()});
+function unlockedL(L,pid){if(isKey(pid))return true;const a=asmDone(pid,'know'),b=asmDone(pid,'scenario');if(L.task==='know')return !a;if(L.task==='scenario')return a&&!b;return a&&b}
+const lockHint=(L,pid)=>isAsm(L)?t(asmDone(pid,L.task)?'asmDoneHint':'asmOrderHint'):t('bonusHint');
+const unlockSet=()=>new Set();
 const RIDE_COLORS=[['red','#c8312b',0],['blue','#2f62c9',0],['black','#2a2c31',0],['white','#e6e9ec',0],['yellow','#eeb02a',0],['chrome','#b4bec9',3],['gold','#d4a537',6]];
 let RIDE={type:'scooter',color:'red',hex:'#c8312b'};
 function renderRide(){
@@ -904,7 +1050,7 @@ function renderBadges(){
   const pid=shownPid(),got=earned(pid),S=statsFor(pid);
   $('#badges').innerHTML=BADGES.map(b=>badgeHTML(b,got.has(b.id),b.id===selBadge)).join('');
   const typed=cleanPid($('#pid').value),played=S.days?(S.days===1?t('playedDay'):t('playedDays',{d:S.days})):t('notPlayed'),v={got:got.size,total:BADGES.length,pid};
-  $('#bdSum').textContent=typed?`${t('sumTyped',v)} ${played}`:`${t('sumAnon',v)} ${played} ${t(RESEARCH?'anonNote':'anonNoteC',v)}`;
+  $('#bdSum').textContent=typed?`${t('sumTyped',v)} ${played}`:`${t('sumAnon',v)} ${played} ${t('anonNote',v)}`;
   showBadgeInfo($('#bdInfo'),selBadge,got);
   $('#toAlbum').textContent=t('albumBtn',{n:albumSet(pid).size});
   renderRide();
@@ -922,30 +1068,29 @@ function pickBadge(list,info,id,pid){
 }
 
 /* ---------- game state ---------- */
-const G={mode:'idle',sel:1,level:0,plan:[],N:10,i:0,score:0,streak:0,rows:[],trial:null,signZ:60,signImg:IMG[0],player:'',session:'',before:new Set()};
+const G={mode:'idle',sel:0,level:0,plan:[],N:10,i:0,score:0,streak:0,rows:[],trial:null,signZ:60,signImg:IMG[0],player:'',session:'',before:new Set()};
 let idleSign=0,aheadZ=15,oncZ=70,oncZ2=44,oncZ3=17;
 const show=id=>{for(const p of document.querySelectorAll('.panel'))p.classList.toggle('on',p.id===id)};
 const fmtS=ms=>t('sec',{v:(ms/1000).toFixed(1)});
 
 function renderLevels(){
   const best=store.get('rtr_best_v1',{})||{};
-  const item=(L,i)=>{const b=Number(best[L.n])||0;return `<button class="lv" data-l="${i}" aria-pressed="${i===G.sel}"><span class="n">${L.task==='test'?'T':L.n}</span><span><span class="t">${esc(lvName(L))}</span><span class="d">${esc(lvDesc(L))}</span></span><span class="best">${b&&L.task!=='test'?esc(t('best',{n:b})):''}</span></button>`};
-  const pid=shownPid(),order=[TEST_IDX,1,2,7,8,9,10,3],head={[TEST_IDX]:RESEARCH?'grpStudy':'grpStudyC',1:'grpMain',7:'grpCond',10:'grpMarks',3:'grpExtra'};
-  const item2=(L,i)=>{if(unlockedL(L,pid))return item(L,i);return `<button class="lv locked" data-l="${i}" aria-pressed="${i===G.sel}" aria-disabled="true"><span class="n">${L.task==='test'?'T':L.n}</span><span><span class="t">${esc(lvName(L))} · ${esc(L.task==='test'?t('doneTag'):t('locked'))}</span><span class="d">${esc(L.task==='test'?lockHint(L,pid):lvDesc(L))}</span>${L.task==='test'?'':`<span class="lk"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.2" width="8" height="6" rx="1.3" fill="currentColor"/><path d="M3.9 5.4V3.9a2.1 2.1 0 0 1 4.2 0v1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>${esc(t('opensAfter',{name:qNames(lockNeed(L,pid))}))}</span>`}</span><span class="best"></span></button>`};
-  $('#levels').innerHTML=order.map(i=>(head[i]?`<p class="group">${esc(t(head[i]))}</p>`:'')+item2(LV[i],i)+(i===TEST_IDX?studyNote(pid):'')).join('');
+  const item=(L,i)=>{const b=Number(best[L.n])||0;return `<button class="lv" data-l="${i}" aria-pressed="${i===G.sel}"><span class="n">${isAsm(L)?L.n:'+'}</span><span><span class="t">${esc(lvName(L))}</span><span class="d">${esc(lvDesc(L))}</span></span><span class="best">${b&&!isAsm(L)?esc(t('best',{n:b})):''}</span></button>`};
+  const pid=shownPid(),order=SHOWN,head={0:'grpAsm',2:'grpBonus'};if(isAsm(LV[G.sel])&&asmDone(pid,LV[G.sel].task)&&!isKey(pid)){const nx=SHOWN.find(i=>unlockedL(LV[i],pid));if(nx!==undefined)G.sel=nx}
+  const item2=(L,i)=>{if(unlockedL(L,pid))return item(L,i);const dn=isAsm(L)&&asmDone(pid,L.task);return `<button class="lv locked" data-l="${i}" aria-pressed="${i===G.sel}" aria-disabled="true"><span class="n">${isAsm(L)?L.n:'+'}</span><span><span class="t">${esc(lvName(L))} · ${esc(dn?t('doneTag'):t('locked'))}</span><span class="d">${esc(isAsm(L)?lockHint(L,pid):lvDesc(L))}</span>${isAsm(L)?'':`<span class="lk"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.2" width="8" height="6" rx="1.3" fill="currentColor"/><path d="M3.9 5.4V3.9a2.1 2.1 0 0 1 4.2 0v1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>${esc(t('bonusHint'))}</span>`}</span><span class="best"></span></button>`};
+  $('#levels').innerHTML=order.map(i=>(head[i]?`<p class="group">${esc(t(head[i]))}</p>`:'')+item2(LV[i],i)+(i===1?studyNote(pid):'')).join('');
   const L=LV[G.sel],un=unlockedL(L,pid);$('#go').disabled=!un;
-  $('#go').textContent=!un?(L.task==='test'?t('testsDone'):t('locked')):L.task==='test'?t('startTest'):G.sel<3?t('startLevel',{n:L.n}):t('startMode',{name:lvName(L)});
+  $('#go').textContent=!un?(isAsm(L)&&asmDone(pid,L.task)?t('doneTag'):t('locked')):t('startMode',{name:lvName(L)});
   $('#lockMsg').textContent=un?'':lockHint(L,pid);
-  renderJourney();
 }
 function hud(on){
   for(const id of ['#hProg','#hScore'])$(id).hidden=!on;
   $('.hud').classList.toggle('play',on);
   if(!on){$('#hStreak').hidden=true;return}
-  const test=LV[G.level].task==='test';
-  $('#hProg').textContent=t(['marking','test'].includes(LV[G.level].task)?'hudQ':'hudSign',{i:Math.min(G.i+1,G.N),N:G.N});
-  $('#hScore').hidden=test;$('#hScore').textContent=t('hudScore',{s:G.score});
-  $('#hStreak').hidden=test||G.streak<3;$('#hStreak').textContent=t('hudStreak',{k:G.streak});
+  const test=isAsm(LV[G.level]);
+  $('#hProg').textContent=t(['marking','know','scenario'].includes(LV[G.level].task)?'hudQ':'hudSign',{i:Math.min(G.i+1,G.N),N:G.N});
+  $('#hScore').hidden=true;
+  $('#hStreak').hidden=true;
 }
 function reviewPlan(pid){
   const hist=sinceReset(pid).filter(r=>taskOf(r)!=='which');/* includes Sign test answers, so a weak pre-test sign gets more practice */
@@ -960,7 +1105,8 @@ function reviewPlan(pid){
   return plan;
 }
 function buildPlan(L,pid){
-  if(L.task==='test')return [...shuffle(SIGNS.map((_,i)=>i)).map(si=>({si})),...shuffle(MARKS.map((_,i)=>i)).map(si=>({si,mk:true}))];
+  if(L.task==='know')return shuffle([...KNOW_S.map(si=>({si})),...KNOW_M.map(si=>({si,mk:true}))]);/* order is shuffled each time */
+  if(L.task==='scenario')return shuffle(SCEN.map((_,i)=>({si:i})));
   if(L.task==='marking')return shuffle(MARKS.map((_,i)=>i)).map(si=>({si}));
   if(L.task==='review')return reviewPlan(pid);
   if(L.task==='design'){let vs=DESIGN.map((_,k)=>k%2?'redesign':'official');if(Math.random()<.5)vs=vs.map(v=>v==='official'?'redesign':'official');vs=shuffle(vs);return shuffle(DESIGN).map((si,k)=>({si,variant:vs[k]}))}
@@ -969,24 +1115,34 @@ function buildPlan(L,pid){
 function startLevel(li){
   const L=LV[li];G.level=li;G.player=getPid();G.plan=buildPlan(L,G.player);G.N=G.plan.length;
   G.i=0;G.score=0;G.streak=0;G.rows=[];G.before=earned(G.player);G.albumBefore=albumSet(G.player);G.unlockBefore=unlockSet(G.player);hideConseq();
-  G.cond=L.cond||(L.task==='test'?'day':isDark()?'dark_theme':'day');G.rideView=RIDE.type+':'+RIDE.color;
+  G.cond=L.cond||(isAsm(L)?'day':isDark()?'dark_theme':'day');G.rideView=RIDE.type+':'+RIDE.color;
   G.session=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  G.testRound=L.task==='test'?new Set(ALL.filter(r=>r.player===G.player&&taskOf(r)==='test').map(r=>r.session)).size+1:'';
+  G.testRound=isAsm(L)?asmDoneSessions(G.player,L.task).length+1:'';
   G.profile=profileFor(G.player)||{};G.lang=LANG;
-  $('#lvName').textContent=L.task==='test'||L.task==='which'?'':L.n<4?t('lvLabel',{n:L.n,name:lvName(L)}):lvName(L);
+  $('#lvName').textContent=isAsm(L)||L.task==='which'?'':lvName(L);
   window.scrollTo({top:0});startTrial();
 }
 function startTrial(){
-  const L=LV[G.level],spec=G.plan[G.i],s=(L.task==='marking'||spec.mk)?MARKS[spec.si]:SIGNS[spec.si],which=L.task==='which',red=spec.variant==='redesign',mkq=!!s.mk;
-  G.trial={s,si:spec.si,variant:spec.variant||'',kind:which?'sign':'text',test:L.task==='test',
+  const L=LV[G.level],spec=G.plan[G.i];
+  if(L.task==='scenario'){
+    const s=SCEN[spec.si];
+    G.trial={s,si:spec.si,variant:'',kind:'scn',test:true,opts:shuffle([0,1,2,3]),tStart:performance.now(),t0:0,shown:false,done:false};
+    G.signImg=null;G.signZ=0;G.mode='trial';
+    const a=$('#anim');a.innerHTML=scnSVG(s);a.classList.add('on');
+    $('#qText').textContent=t('qDo');$('#situ').hidden=false;$('#situ').textContent=scnTxt(s.sit);
+    $('#opts').className='opts';$('#opts').innerHTML=`<p class="wait">${esc(t('watch'))}</p>`;
+    $('#timer').hidden=false;setTimer(1);show('pPlay');hud(true);return;
+  }
+  const s=(L.task==='marking'||spec.mk)?MARKS[spec.si]:SIGNS[spec.si],which=L.task==='which',red=spec.variant==='redesign',mkq=!!s.mk;
+  G.trial={s,si:spec.si,variant:spec.variant||'',kind:which?'sign':'text',test:L.task==='know',
     opts:which?shuffle([spec.si,...s.confuse.map(id=>IDX[id])]):shuffle([0,1,2,3]),
     tStart:performance.now(),t0:0,shown:false,done:false};
   G.signImg=mkq?null:red?IMGR[spec.si]:IMG[spec.si];
   G.signZ=which?0:L.mode==='static'?5.2:L.zStart;G.mode='trial';
   const a=$('#anim');
   if(which){a.innerHTML=sceneSVG(s,true);a.classList.add('on');stillIfReduced(a)}else{a.classList.remove('on');a.innerHTML=''}
-  $('#qText').textContent=which?t('qWhich'):L.task==='test'?t(mkq?'qMeanMk':'qMean'):t('qWhat');
-  const sit=which||(mkq&&L.task!=='test');$('#situ').hidden=!sit;$('#situ').textContent=sit?sx(s,'situation'):'';
+  $('#qText').textContent=which?t('qWhich'):L.task==='know'?t(mkq?'qMeanMk':'qMean'):t('qWhat');
+  const sit=which||(mkq&&L.task!=='know');$('#situ').hidden=!sit;$('#situ').textContent=sit?sx(s,'situation'):'';
   $('#opts').className='opts'+(which?' signs':'');
   $('#opts').innerHTML=`<p class="wait">${esc(t('watch'))}</p>`;
   $('#timer').hidden=!L.limit;setTimer(1);
@@ -997,34 +1153,46 @@ function showOpts(){
   const T=G.trial,kb=i=>coarse?'':`<kbd>${i+1}</kbd>`;
   $('#opts').innerHTML=T.kind==='sign'
     ?T.opts.map((si,i)=>`<button class="opt sgn" data-i="${i}" aria-label="${esc(t('signOption',{n:i+1}))}">${kb(i)}${signSVG(SIGNS[si])}</button>`).join('')
+    :T.kind==='scn'
+    ?T.opts.map((o,i)=>`<button class="opt" data-i="${i}">${kb(i)}<span>${esc(scnTxt(T.s.acts[o]))}</span></button>`).join('')
     :T.opts.map((o,i)=>`<button class="opt" data-i="${i}">${kb(i)}<span>${esc(optText(T.s,o,T.test))}</span></button>`).join('');
-  T.shown=true;T.t0=performance.now();
+  T.shown=true;T.t0=performance.now();T.sel=-1;T.first={};T.changes=0;
+  const two=isAsm(LV[G.level]);$('#cfmRow').hidden=!two;if(two){$('#cfmBtn').textContent=t('cfmBtn');$('#cfmHint').textContent=t('cfmHint');$('#cfmBtn').disabled=true}
 }
+/* Study levels: a tap only selects. The answer is saved when Confirm is pressed. Time is measured to the first tap on the option that is finally confirmed. */
+function pickOpt(idx,stamp){
+  const T=G.trial;if(!T||T.done||!T.shown||!(idx>=0&&idx<T.opts.length))return;
+  if(!(idx in T.first))T.first[idx]=(typeof stamp==='number'&&stamp>T.t0-50&&stamp<=performance.now()+50)?stamp:performance.now();
+  if(T.sel>=0&&T.sel!==idx)T.changes++;
+  T.sel=idx;document.querySelectorAll('.opt').forEach((b,i)=>{b.classList.toggle('picked',i===idx);b.setAttribute('aria-pressed',i===idx?'true':'false')});$('#cfmBtn').disabled=false;
+}
+function tapOpt(idx,stamp){if(G.trial&&isAsm(LV[G.level]))pickOpt(idx,stamp);else answer(idx,stamp)}
+$('#cfmBtn').addEventListener('click',()=>{const T=G.trial;if(T&&!T.done&&T.sel>=0)answer(T.sel,T.first[T.sel])});
 function setTimer(fr){const b=$('#tbar');fr=Math.max(0,Math.min(1,fr));b.style.transform=`scaleX(${fr})`;b.classList.toggle('low',fr<.3)}
 
 function answer(idx,stamp){
-  const T=G.trial;if(!T||T.done||!T.shown)return;T.done=true;
+  const T=G.trial;if(!T||T.done||!T.shown)return;T.done=true;$('#cfmRow').hidden=true;
   const L=LV[G.level],now=performance.now();
   const t=(typeof stamp==='number'&&stamp>T.t0-50&&stamp<=now+50)?stamp:now;
   const timedOut=idx<0,rt=timedOut?L.limit:Math.max(0,Math.round(t-T.t0));
-  const target=T.kind==='sign'?T.si:0,correct=!timedOut&&T.opts[idx]===target,test=L.task==='test';
+  const scn=T.kind==='scn',target=T.kind==='sign'?T.si:0,correct=!timedOut&&(scn?T.s.acts[T.opts[idx]].c==='safest':T.opts[idx]===target),test=isAsm(L);
   let pts=0;
-  if(!test){if(correct){G.streak++;const lim=L.limit||8000;pts=(100+Math.round(100*Math.max(0,1-rt/lim)))*(G.streak>=3?2:1);G.score+=pts}else G.streak=0}
+  /* no points and no streaks: nothing is ever rewarded for speed */
   document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(test){if(i===idx)b.classList.add('picked')}else if(T.opts[i]===target)b.classList.add('right');else if(i===idx)b.classList.add('wrong')});
-  const label=o=>T.kind==='sign'?SIGNS[o].id:optEN(T.s,o,T.test),P=G.profile||{};
+  const label=o=>T.kind==='sign'?SIGNS[o].id:scn?T.s.acts[o].e:optEN(T.s,o,T.test),P=G.profile||{};
   const row={player:G.player,session:G.session,level:L.n,trial:G.i+1,sign_id:T.s.id,sign_name:T.s.name,options_shown:T.opts.map(label).join(' | '),chosen:timedOut?'':label(T.opts[idx]),correct:correct?1:0,timed_out:timedOut?1:0,rt_ms:rt,points:pts,timestamp:new Date().toISOString(),device:coarse?'touch':'mouse',version:VERSION,task:L.task,design_version:T.variant,
-    lang:G.lang,test_round:G.testRound,consent_at:P.consent_at||'',ride_type:P.ride_type||'',riding_years:P.riding_years||'',licence:P.licence||'',ride_freq:P.ride_freq||'',condition:G.cond,ride_view:G.rideView,org_name:ORG||(RESEARCH?'default':'Demo')};
+    lang:G.lang,test_round:G.testRound,consent_at:P.consent_at||'',ride_type:P.ride_type||'',riding_years:P.riding_years||'',licence:P.licence||'',ride_freq:P.ride_freq||'',condition:G.cond,ride_view:G.rideView,org_name:'default',safety_class:scn&&!timedOut?T.s.acts[T.opts[idx]].c:'',confirm_ms:test&&!timedOut?Math.max(0,Math.round(now-T.t0)):'',changes:test?(T.changes||0):''};
   G.rows.push(row);ALL.push(row);storeOK=store.set('rtr_rows_v1',ALL);queueRow(row);
   G.mode='lock';hud(true);
   if(test){setTimeout(()=>{if(G.mode==='lock'&&G.trial===T){G.i++;if(G.i<G.N)startTrial();else testDone()}},350);return}
-  if(correct){sfx('right');if(G.streak===3)setTimeout(()=>sfx('streak'),260)}else{sfx('wrong');buzz([70,50,70])}
+  if(correct){sfx('right')}else{sfx('wrong');buzz([70,50,70])}
   const cq=!correct&&L.mode==='approach'&&(!T.s.mk||!!T.s.what);/* 'What could happen' only after wrong answers in Levels 2 and 3 */
   setTimeout(()=>{if(G.mode==='lock'&&G.trial===T){if(cq)consequence(row);else feedback(row)}},correct?650:cq?650:1100);
 }
 function feedback(r){
   const T=G.trial,s=T.s,red=T.variant==='redesign';G.mode='fb';G.signZ=0;$('#timer').hidden=true;
   const v=$('#verdict');v.className='verdict '+(r.correct?'ok':'no');
-  v.textContent=r.correct?t('correctPts',{p:r.points}):r.timed_out?t('timeUp'):t('notQuite');
+  v.textContent=r.correct?t('correctOnly'):r.timed_out?t('timeUp'):t('notQuite');
   $('#fbTime').textContent=r.timed_out?t('ranOut'):t('took',{t:fmtS(r.rt_ms)});
   $('#fbSign').innerHTML=signSVG(s,false,red);$('#fbName').textContent=sx(s,'name');
   $('#fbRef').textContent=red?t('draftRef',{ref:s.ref}):s.ref;
@@ -1036,8 +1204,8 @@ function feedback(r){
 function results(){
   G.mode='res';$('#anim').classList.remove('on');$('#timer').hidden=true;
   const L=LV[G.level],ok=G.rows.filter(isOk).length,ans=G.rows.filter(r=>!r.timed_out);
-  $('#resTitle').textContent=L.n<4?t('lvDone',{n:L.n}):lvDone(L);$('[data-i18n="thSign"]').textContent=t(L.task==='marking'?'thMark':'thSign');
-  $('#rScore').textContent=G.score;$('#rRight').textContent=`${ok} / ${G.N}`;
+  $('#resTitle').textContent=lvDone(L);$('[data-i18n="thSign"]').textContent=t(L.task==='marking'?'thMark':'thSign');
+  $('#rScore').parentNode.hidden=true;$('#rRight').textContent=`${ok} / ${G.N}`;
   $('#rTime').textContent=ans.length?fmtS(mean(ans.map(r=>r.rt_ms))):'-';
   $('#rRows').innerHTML=G.rows.map(r=>{const s=BYID[r.sign_id],red=r.design_version==='redesign';return `<tr><td><span class="sg">${signSVG(s,false,red)}<span>${esc(sx(s,'name'))}${r.design_version?` <span class="tag">${esc(red?t('tagRedesign'):t('tagOfficial'))}</span>`:''}</span></span></td><td class="${r.correct?'res-ok':'res-no'}">${esc(r.correct?t('resCorrect'):r.timed_out?t('resTimeUp'):t('resWrong'))}</td><td class="num">${r.timed_out?'':fmtS(r.rt_ms)}</td></tr>`}).join('');
   const best=store.get('rtr_best_v1',{})||{};if(G.score>(Number(best[L.n])||0)){best[L.n]=G.score;store.set('rtr_best_v1',best)}
@@ -1063,9 +1231,10 @@ function dataPanel(){
   G.mode='data';hud(false);
   const ses=new Set(ALL.map(r=>r.session)).size;
   $('#dCount').textContent=`${ALL.length} answer${ALL.length===1?'':'s'} from ${ses} session${ses===1?'':'s'} saved in this browser.`+(storeOK?'':' Saving is blocked here, so data lasts only until this page closes.');
-  $('#dModes').innerHTML=[LV[TEST_IDX],...LV.filter(L=>L.task!=='test'&&L.task!=='design'&&L.task!=='review'&&L.n!==98).sort((a,b)=>a.n-b.n)].map(L=>{const rs=ALL.filter(r=>Number(r.level)===L.n);return `<tr><td>${L.n}. ${esc(L.name)}</td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
+  $('#dModes').innerHTML=SHOWN.map(i=>LV[i]).map(L=>{const rs=ALL.filter(r=>Number(r.level)===L.n);return `<tr><td>${L.n}. ${esc(L.name)}</td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
   const dcell=rs=>rs.length?`${pct(rs.filter(isOk).length,rs.length)}<br>${okTime(rs)||'-'}<br><span class="tag">n = ${rs.length}</span>`:'';
   $('#dRows').innerHTML=SIGNS.map(s=>{const rs=ALL.filter(r=>r.sign_id===s.id);return `<tr><td><span class="sg">${signSVG(s)}${esc(s.name)}</span></td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
+  $('#dScn').innerHTML=SCEN.map(s=>{const rs=ALL.filter(r=>r.sign_id===s.id),sf=rs.filter(r=>r.safety_class==='safest').length,ac=rs.filter(r=>r.safety_class==='acceptable').length,us=rs.filter(r=>r.safety_class==='unsafe').length;return `<tr><td>${esc(s.name)}</td><td class="num">${rs.length}</td><td class="num">${sf}/${ac}/${us}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
   $('#dMarks').innerHTML=MARKS.map(m=>{const rs=ALL.filter(r=>r.sign_id===m.id);return `<tr><td><span class="sg">${mkIcon(m)}${esc(m.name)}</span></td><td class="num">${rs.length}</td><td class="num">${pct(rs.filter(isOk).length,rs.length)}</td><td class="num">${okTime(rs)}</td></tr>`}).join('');
   $('#dMsg').textContent='';$('#dText').hidden=true;$('#dConfirm').hidden=true;$('#dDown').hidden=!(dl||standalone());syncStatus();flush();
   show('pData');window.scrollTo({top:0});
@@ -1079,11 +1248,11 @@ $('#go').addEventListener('click',()=>requestStart(G.sel));
 $('#pid').addEventListener('input',()=>{renderBadges();renderLevels()});
 $('#badges').addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;selBadge=selBadge===b.dataset.b?'':b.dataset.b;pickBadge($('#badges'),$('#bdInfo'),selBadge,shownPid())});
 $('#newBList').addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;const id=b.getAttribute('aria-pressed')==='true'?'':b.dataset.b;pickBadge($('#newBList'),$('#newBInfo'),id,G.player)});
-$('#opts').addEventListener('pointerdown',e=>{const b=e.target.closest('.opt');if(b&&e.isPrimary)answer(+b.dataset.i,e.timeStamp)});
-$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i,e.timeStamp)});
-document.addEventListener('keydown',e=>{if(G.mode==='trial'&&G.trial&&G.trial.shown&&/^[1-4]$/.test(e.key))answer(+e.key-1,e.timeStamp)});
+$('#opts').addEventListener('pointerdown',e=>{const b=e.target.closest('.opt');if(b&&e.isPrimary)tapOpt(+b.dataset.i,e.timeStamp)});
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)tapOpt(+b.dataset.i,e.timeStamp)});
+document.addEventListener('keydown',e=>{if(G.mode==='trial'&&G.trial&&G.trial.shown&&/^[1-4]$/.test(e.key))tapOpt(+e.key-1,e.timeStamp)});
 $('#next').addEventListener('click',()=>{G.i++;if(G.i<G.N)startTrial();else results()});
-const NEXT_LV={1:2,2:7,7:8,8:9,9:10,10:3};
+const NEXT_LV={2:3,3:4,4:5};
 $('#rNext').addEventListener('click',()=>{const nx=NEXT_LV[G.level];if(nx===undefined)return;G.sel=nx;startLevel(nx)});
 $('#rAgain').addEventListener('click',()=>startLevel(G.level));
 $('#rHome').addEventListener('click',home);
@@ -1104,6 +1273,8 @@ $('#dDown').addEventListener('click',async()=>{
 });
 $('#dClear').addEventListener('click',()=>{$('#dConfirm').hidden=false});
 $('#dNo').addEventListener('click',()=>{$('#dConfirm').hidden=true});
+const startOverAll=()=>{if(!window.confirm(t('startOverAsk')))return;for(const k of ['rtr_rows_v1','rtr_profile_v1','rtr_outbox_v1','rtr_sent_v1','rtr_best_v1','rtr_reset_v1','rtr_feed_v1','rtr_auto'])try{localStorage.removeItem(k)}catch(e){}location.reload()};
+$('#startOver').addEventListener('click',startOverAll);$('#resetTop').addEventListener('click',startOverAll);
 $('#dYes').addEventListener('click',()=>{ALL=[];storeOK=store.set('rtr_rows_v1',ALL);store.set('rtr_profile_v1',{});OUTBOX=[];store.set('rtr_outbox_v1',OUTBOX);SENT=0;store.set('rtr_sent_v1',0);dataPanel();$('#dMsg').textContent='All saved answers and consent records were deleted.'});
 function home(){G.mode='idle';hud(false);hideConseq();$('#anim').classList.remove('on');$('#timer').hidden=true;renderLevels();renderBadges();show('pStart');window.scrollTo({top:0})}
 
@@ -1115,9 +1286,9 @@ function openSheet(){
   sheetFrom=G.mode;
   if(G.mode==='trial'){G.mode='paused';$('#opts').innerHTML=`<p class="wait">${esc(t('paused'))}</p>`;$('#timer').hidden=true}
   const inLevel=['paused','lock','fb','res','done','conseq'].includes(sheetFrom==='trial'?'paused':sheetFrom);renderSound();
-  $('#shLevel').hidden=!inLevel;$('#shLevel').textContent=LV[G.level].task==='test'?t('shTest'):t('shLevel');$('#shHome').hidden=sheetFrom==='idle';
+  $('#shLevel').hidden=!inLevel||isAsm(LV[G.level]);$('#shLevel').textContent=t('shLevel');$('#shHome').hidden=sheetFrom==='idle';
   $('#shConfirm').hidden=true;$('#shReset').hidden=false;
-  $('#sheet').hidden=false;(inLevel?$('#shLevel'):sheetFrom==='idle'?$('#shReset'):$('#shHome')).focus();
+  $('#sheet').hidden=false;(inLevel&&!$('#shLevel').hidden?$('#shLevel'):sheetFrom==='idle'?$('#shReset'):$('#shHome')).focus();
 }
 function closeSheet(resume){
   $('#sheet').hidden=true;$('#menuBtn').focus({preventScroll:true});
@@ -1151,9 +1322,8 @@ function applyLang(){
   for(const el of document.querySelectorAll('[data-i18n-ph]'))el.placeholder=t(el.dataset.i18nPh);
   for(const el of document.querySelectorAll('[data-i18n-aria]'))el.setAttribute('aria-label',t(el.dataset.i18nAria));
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false');
-  renderLevels();renderBadges();renderSound();renderOrg();renderTier();if(G.mode==='consent')buildConsent(true);
+  renderLevels();renderBadges();renderSound();if(G.mode==='consent')buildConsent(true);
 }
-function renderOrg(){for(const el of document.querySelectorAll('[data-orgb]')){el.hidden=!ORG;el.textContent=ORG?t('orgBadge',{org:ORG}):''}}
 function setLang(l){LANG=l==='hi'?'hi':'en';store.set('rtr_lang',LANG);applyLang()}
 for(const g of document.querySelectorAll('.lang'))g.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
 let pendingLevel=0;
@@ -1178,89 +1348,50 @@ $('#cAgree').addEventListener('click',()=>{
 });
 $('#cNo').addEventListener('click',home);
 $('#dSend').addEventListener('click',()=>{syncErr='';flush();$('#dSync').textContent='Sending...'});
+const FB_IDS=['fb_enjoy','fb_learn','fb_follow','fb_replay','fb_phone','fb_pictures'];
+let FEEDSHOWN=new Set(),FB={};
+function showFeed(){
+  FB={};$('#fbQs').innerHTML=FB_IDS.map((id,q)=>`<fieldset class="fq" data-q="${id}"><legend>${esc(t('fbQ'+(q+1)))}</legend><div class="sc" role="group" aria-label="${esc(t('fbScale'))}">${[1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div><div class="ends"><span>${esc(t('fbLo'))}</span><span>${esc(t('fbHi'))}</span></div></fieldset>`).join('');
+  G.mode='feed';$('#anim').classList.remove('on');$('#timer').hidden=true;hud(false);show('pFeed');window.scrollTo({top:0});
+}
+$('#fbQs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const f=b.closest('.fq');FB[f.dataset.q]=+b.dataset.v;f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))});
+function finishFeed(skipped){
+  FEEDSHOWN.add(G.session);const P=G.profile||{};
+  const row={task:'feedback',player:G.player,session:G.session,timestamp:new Date().toISOString(),version:VERSION,lang:G.lang,skipped:skipped?1:0};
+  for(const k of FB_IDS)row[k]=skipped?'':(FB[k]||'');
+  if(!skipped&&!FB_IDS.some(k=>row[k]!==''))row.skipped=1;
+  const all=store.get('rtr_feed_v1',[])||[];all.push(row);store.set('rtr_feed_v1',all);
+  if(syncOn()){const q=Object.assign({dest:MYDEST},row);OUTBOX.push(q);store.set('rtr_outbox_v1',OUTBOX);setTimeout(flush,1200)}
+  testDone();
+}
+$('#fbSend').addEventListener('click',()=>finishFeed(false));$('#fbSkip').addEventListener('click',()=>finishFeed(true));
 function testDone(){
+  if(LV[G.level].task==='scenario'&&!FEEDSHOWN.has(G.session)){showFeed();return}
   G.mode='done';$('#anim').classList.remove('on');$('#timer').hidden=true;hud(false);
-  $('#tdBody').textContent=t(G.testRound===1?'tdBody1':G.testRound===2?'tdBody2':'tdBody',{n:G.testRound,pid:G.player});
-  setupCert();show('pTestDone');window.scrollTo({top:0});
+  $('#tdBody').textContent=t(LV[G.level].task==='know'?'tdBodyK':'tdBodyS',{pid:G.player});
+  $('#tdReview').hidden=!bothDone(G.player);$('#tdNext').hidden=!(asmDone(G.player,'know')&&!asmDone(G.player,'scenario')&&LV[G.level].task==='know');$('#tdHome').hidden=!$('#tdNext').hidden?true:false;$('#tdAbout').hidden=$('#tdNext').hidden;$('#tdAbout').textContent=t('aboutScn');show('pTestDone');window.scrollTo({top:0});
 }
 $('#tdHome').addEventListener('click',home);
+$('#tdNext').addEventListener('click',()=>requestStart(1));
+const bothDone=pid=>asmDone(pid,'know')&&asmDone(pid,'scenario');
+function lastSession(pid,task){const ss=asmDoneSessions(pid,task);let best=null,bt='';for(const k of ss){const rs=ALL.filter(r=>r.player===pid&&r.session===k);const ts=rs.reduce((m,r)=>r.timestamp>m?r.timestamp:m,'');if(!best||ts>bt){best=k;bt=ts}}return best?ALL.filter(r=>r.player===pid&&r.session===best).sort((a,b)=>a.trial-b.trial):[]}
+function showReview(){
+  const pid=G.player||getPid(),esc2=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const kr=lastSession(pid,'know'),sr=lastSession(pid,'scenario'),all=[...SIGNS,...MARKS];
+  let h=`<h3>${esc2(t('rvK'))}</h3><p class="lead"><b>${esc2(t('rvOf',{a:kr.filter(isOk).length,b:kr.length}))}</b></p><ul class="rvl">`;
+  for(const r of kr){const x=all.find(q=>q.id===r.sign_id);if(!x)continue;const ok=isOk(r);let mine='';for(let o=0;o<=x.tWrong.length;o++)if(optEN(x,o,true)===r.chosen)mine=optText(x,o,true);
+    h+=`<li class="${ok?'rok':'rno'}"><div>${ok?'✓':'✗'} ${esc2(sx(x,'name'))}</div>`+(ok?'':`<div class="rs">${esc2(t('rvYours'))}: ${esc2(mine||r.chosen)}<br>${esc2(t('rvAns'))}: ${esc2(optText(x,0,true))}</div>`)+`</li>`}
+  h+=`</ul><h3>${esc2(t('rvS'))}</h3>`;
+  const n=c=>sr.filter(r=>r.safety_class===c).length;
+  h+=`<p class="lead">${esc2(t('rvSc',{a:n('safest'),b:n('acceptable'),c:n('unsafe'),d:sr.filter(r=>!r.safety_class).length}))}</p><ul class="rvl">`;
+  const lab={safest:'rvSafestL',acceptable:'rvAccL',unsafe:'rvUnsafeL'};
+  for(const r of sr){const sc=SCEN.find(q=>q.id===r.sign_id);if(!sc)continue;const mine=sc.acts.find(a=>a.e===r.chosen),best=sc.acts.find(a=>a.c==='safest');
+    h+=`<li class="${r.safety_class==='safest'?'rok':'rno'}"><div>${r.safety_class==='safest'?'✓':'•'} ${esc2(sc.name)} <span class="tag">${esc2(r.safety_class?t(lab[r.safety_class]):t('rvNone'))}</span></div>`
+     +`<div class="rs">${mine?esc2(t('rvYours'))+': '+esc2(LANG==='hi'?mine.h:mine.e)+'<br>':''}`+(r.safety_class==='safest'?'':esc2(t('rvSafest'))+': '+esc2(LANG==='hi'?best.h:best.e))+`</div></li>`}
+  h+='</ul>';$('#rvBody').innerHTML=h;show('pReview');window.scrollTo({top:0});
+}
+$('#tdReview').addEventListener('click',showReview);$('#rvHome').addEventListener('click',home);
 
-/* ---------- Road Readiness Certificate: commercial mode only, drawn on a canvas, nothing leaves the device ---------- */
-const cleanName=v=>String(v||'').replace(/[\u0000-\u001f\u007f-\u009f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,40);
-$('#fname').value=cleanName(store.get('rtr_name_v1',''));
-$('#fname').addEventListener('input',()=>store.set('rtr_name_v1',cleanName($('#fname').value)));
-const TIERS={D:{k:'tierD',cls:'g',col:'#1d8048'},P:{k:'tierP',cls:'t',col:'#0f6d8c'},N:{k:'tierN',cls:'a',col:'#b36b00'}};
-const TIER_EN={D:'Road Ready — Distinction',P:'Road Ready — Proficient',N:'Needs Practice — Retake Recommended'};
-function setupCert(){
-  if(RESEARCH){G.cert=null;renderTier();return}
-  const rows=G.rows,n=rows.length,ok=rows.filter(isOk).length,pct=n?ok/n*100:0,avg=n?Math.round(mean(rows.map(r=>Number(r.rt_ms)))):0;
-  G.cert={n,ok,pct,avg,tier:pct>=85&&avg<=2500?'D':pct>=65?'P':'N',session:G.session,player:G.player,ride:RIDE.type};
-  renderTier();
-}
-function renderTier(){
-  const c=G.cert;$('#tdTier').hidden=!c;$('#tdCertRow').hidden=!c;if(!c)return;
-  const b=$('#tdTierBadge');b.className='tierb '+TIERS[c.tier].cls;b.textContent=t(TIERS[c.tier].k);
-  $('#tdTierNote').textContent=t('tierNote',{ok:c.ok,n:c.n,p:Math.round(c.pct),ms:c.avg.toLocaleString('en-US')});
-}
-function verCode(c,year){let h=2166136261;const s=c.player+'|'+c.session;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
-  const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let k='';for(let i=0;i<4;i++){k+=A[h%32];h=Math.floor(h/32)}return 'GD-'+year+'-'+k}
-async function makeCert(){
-  const c=G.cert;if(!c)return null;
-  try{await Promise.all([document.fonts.load('800 60px "Baloo 2"'),document.fonts.load('600 30px Hind')])}catch(e){}
-  const CW=1600,CH=1130,cv2=document.createElement('canvas');cv2.width=CW;cv2.height=CH;const g=cv2.getContext('2d');if(!g)return null;
-  const NAVY='#12233f',IVORY='#fbf8f1',GOLD='#c9a227',INK='#1b1d21',MUTE='#5b6475',FT="'Baloo 2','Hind',system-ui,sans-serif",FB="'Hind','Baloo 2',system-ui,sans-serif";
-  const fit=(txt,w,size,wt,fam,min=20)=>{let z=size;for(;;){g.font=wt+' '+z+'px '+fam;if(g.measureText(txt).width<=w||z<=min)return z;z-=2}};
-  const put=(txt,x,y,w,size,wt,fam,col,al)=>{fit(txt,w,size,wt,fam);g.fillStyle=col;g.textAlign=al||'center';g.textBaseline='alphabetic';g.fillText(txt,x,y)};
-  const nm=cleanName($('#fname').value),id=cleanPid($('#pid').value),who=nm||id||'Verified Rider';
-  const d=new Date(),MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],date=String(d.getDate()).padStart(2,'0')+' '+MON[d.getMonth()]+' '+d.getFullYear();
-  const T=TIERS[c.tier],off=ORG?0:-30;
-  g.fillStyle=IVORY;g.fillRect(0,0,CW,CH);
-  /* faint lane marks down both sides */
-  g.save();g.strokeStyle='rgba(18,35,63,.07)';g.lineWidth=6;g.setLineDash([34,26]);for(const x of [112,CW-112]){g.beginPath();g.moveTo(x,250);g.lineTo(x,1000);g.stroke()}g.restore();
-  g.strokeStyle=NAVY;g.lineWidth=14;g.strokeRect(36,36,CW-72,CH-72);g.strokeStyle=GOLD;g.lineWidth=3;g.strokeRect(58,58,CW-116,CH-116);
-  /* header band */
-  g.fillStyle=NAVY;g.fillRect(58,58,CW-116,172);
-  put('GOOD DRIVE — ROAD SAFETY & DRIVER ASSESSMENT LAB',CW/2,120,1380,32,700,FT,'#ffffff');
-  put('CERTIFICATE OF ROAD READINESS',CW/2,196,1380,70,800,FT,'#f2c200');
-  if(ORG)put('Issued in partnership with: '+ORG,CW/2,296,1300,38,700,FT,NAVY);
-  put('This certifies that',CW/2,370+off,1000,30,500,FB,MUTE);
-  put(who,CW/2,462+off,1260,96,800,FT,INK);
-  g.strokeStyle=GOLD;g.lineWidth=3;g.beginPath();g.moveTo(330,486+off);g.lineTo(CW-330,486+off);g.stroke();
-  const idLine=(id&&nm?'Participant / Employee ID: '+id+'     •     ':'')+'Vehicle: '+(c.ride==='motorcycle'?'Motorcycle':'Scooter');
-  put(idLine,CW/2,538+off,1300,30,600,FB,MUTE);
-  put('has completed the Road Test and achieved the following result.',CW/2,584+off,1300,28,500,FB,MUTE);
-  /* scorecard */
-  const bx=150,by=620+off,bw=1300,bh=300,cw=bw/2,ch=bh/2;
-  g.fillStyle='#ffffff';g.fillRect(bx,by,bw,bh);g.strokeStyle=NAVY;g.lineWidth=3;g.strokeRect(bx,by,bw,bh);
-  g.strokeStyle='rgba(18,35,63,.25)';g.lineWidth=2;g.beginPath();g.moveTo(bx+cw,by);g.lineTo(bx+cw,by+bh);g.moveTo(bx,by+ch);g.lineTo(bx+bw,by+ch);g.stroke();
-  const lab=(txt,cx0,cy0)=>put(txt,cx0+40,cy0+46,cw-80,22,700,FB,MUTE,'left');
-  lab('ACCURACY SCORE',bx,by);put(c.ok+' / '+c.n+' ('+Math.round(c.pct)+'%)',bx+40,by+112,cw-80,56,800,FT,INK,'left');
-  lab('AVG. REACTION TIME',bx+cw,by);put(c.avg.toLocaleString('en-US')+' ms',bx+cw+40,by+112,cw-80,56,800,FT,INK,'left');
-  lab('READINESS RATING',bx,by+ch);g.fillStyle=T.col;g.beginPath();g.arc(bx+54,by+ch+96,13,0,7);g.fill();put(TIER_EN[c.tier],bx+82,by+ch+112,cw-122,40,800,FT,T.col,'left');
-  lab('ASSESSMENT STANDARD',bx+cw,by+ch);
-  const lines=['IRC:67-2022 Road Signs & Markings','(18 Scenarios)'],sz=Math.min(...lines.map(ln=>fit(ln,cw-80,34,700,FB,24)));g.font='700 '+sz+'px '+FB;
-  g.fillStyle=INK;g.textAlign='left';lines.forEach((ln,i)=>g.fillText(ln,bx+cw+40,by+ch+98+i*(sz+10)));
-  /* footer */
-  const code=verCode(c,d.getFullYear());
-  put('Issue date: '+date,150,982,640,30,600,FB,INK,'left');
-  put('Verification code: '+code,CW-150,982,700,30,600,FB,INK,'right');
-  put('roadsafety.gooddrive.in',CW/2,1018,900,32,700,FT,NAVY);
-  /* road strip with a dashed centre line */
-  g.fillStyle=NAVY;g.fillRect(58,1034,CW-116,38);g.save();g.strokeStyle='#f2c200';g.lineWidth=5;g.setLineDash([36,26]);g.beginPath();g.moveTo(58,1053);g.lineTo(CW-58,1053);g.stroke();g.restore();
-  return cv2;
-}
-$('#tdCert').addEventListener('click',async()=>{
-  const btn=$('#tdCert');btn.disabled=true;
-  try{
-    const cv2=await makeCert();
-    if(!cv2||!cv2.toBlob){toast(t('certFail'));return}
-    cv2.toBlob(b=>{
-      if(!b){toast(t('certFail'));return}
-      const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='GoodDrive-Road-Readiness-Certificate.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(t('certSaved'));
-    },'image/png');
-  }catch(e){toast(t('certFail'))}
-  finally{btn.disabled=false}
-});
 
 
 
@@ -1350,7 +1481,7 @@ const DAY={sky0:'#7fb7e6',sky1:'#dcecf7',hill:'#9bbd8a',ground:'#b5cc8e',shoulde
 const RAIN={sky0:'#66717d',sky1:'#a3acb5',hill:'#77867d',ground:'#8b9c7a',shoulder:'#988c71',road:'#4b5057',line:'#d5d8db',shrub:'#56734a',shrubD:'#425b39',bar:'#1c1e22'};
 const FOG={sky0:'#ccd2d6',sky1:'#e2e6e8',hill:'#d3d9d6',ground:'#c5cdc0',shoulder:'#cfc8b7',road:'#959ba1',line:'#eceeef',shrub:'#a3b39b',shrubD:'#93a28b',bar:'#1c1e22'};
 const HAZE={night:{c:'5,8,18',f:z=>Math.min(.86,Math.max(0,(z-7)/22))},rain:{c:'140,149,159',f:z=>Math.min(.55,Math.max(0,(z-9)/45))},fog:{c:'226,230,233',f:z=>Math.min(.9,Math.max(0,(z-5)/24))}};
-function sceneCond(){const L=LV[G.level],inLv=['trial','lock','fb','paused','conseq'].includes(G.mode);if(inLv&&L.cond)return L.cond;if(inLv&&L.task==='test')return 'day';return 'theme'}
+function sceneCond(){const L=LV[G.level],inLv=['trial','lock','fb','paused','conseq'].includes(G.mode);if(inLv&&L.cond)return L.cond;if(inLv&&isAsm(L))return 'day';return 'theme'}
 function shade(hex,k){const v=parseInt(hex.slice(1),16),f=c=>Math.round(k<0?c*(1+k):c+(255-c)*k);return `rgb(${f(v>>16)},${f(v>>8&255)},${f(v&255)})`}
 const NIGHT={sky0:'#0b1330',sky1:'#27335a',hill:'#18243a',ground:'#17231c',shoulder:'#2a2a26',road:'#2b2e34',line:'#c9ccd2',shrub:'#18301f',shrubD:'#10221a',bar:'#0d0e11'};
 const mq=matchMedia('(prefers-color-scheme: dark)');
@@ -1461,7 +1592,6 @@ function markGround(M,P){
     case 'stop':{
       band(-.97,-.02,Z,Z+.35,W_);
       band(-6,6,Z+5.6,Z+13,P.road);gpoly([[-6,Z+9.2],[6,Z+9.2],[6,Z+9.35],[-6,Z+9.35]],'rgba(255,255,255,.7)');
-      for(let u=-.95;u<.95;u+=.286)band(u,u+.143,Z+1.3,Z+4.3,W_);
       break;}
     case 'hatch':{
       mkDashed(0,W_,1,Z);
@@ -1472,6 +1602,19 @@ function markGround(M,P){
       gline(0,A,.4,B,W_,.04);gline(0,A,-.16,B,W_,.04);
       gpoly([[-.16,B],[.4,B],[.4,B+40],[-.16,B+40]],P.shrub);band(-.18,-.14,B,B+40,'#e8e8e8');band(.38,.42,B,B+40,'#e8e8e8');
       break;}
+    case 'zebra':{
+      mkDashed(0,W_,1,Z-.3);
+      for(let u=-.97;u<.95;u+=.2)band(u,u+.1,Z,Z+3.4,W_);
+      mkDashed(0,W_,Z+3.8,MKFAR);break;}
+    case 'bars':{
+      mkDashed(0,W_,1,Z-.3);
+      for(let k=0;k<6;k++)band(-.97,.97,Z+k*1.0,Z+k*1.0+.38,W_);
+      mkDashed(0,W_,Z+6.2,MKFAR);break;}
+    case 'arrow':{
+      mkDashed(0,W_);
+      const a=-.5;gpoly([[a-.06,Z],[a+.06,Z],[a+.06,Z+2.4],[a-.06,Z+2.4]],W_);
+      gline(a,Z+2.4,a+.42,Z+4.0,W_,.13);
+      gpoly([[a+.2,Z+5.0],[a+.62,Z+4.15],[a+.12,Z+3.6]],W_);break;}
     case 'box':{
       mkDashed(0,W_,1,Z-.5);
       band(-6,6,Z,Z+9,P.road);
@@ -1496,13 +1639,17 @@ function signalPost(z,lit,n,k=1){const y=yAt(z),s=(y-hy)*1.6*k,x=cx(y)-hw(y)*1.0
   ctx.fillStyle=n?'#80858e':'#5c626a';ctx.fillRect(x-s*.025,top,s*.05,y-top);
   const bw=s*.2,bh=s*.54;ctx.fillStyle='#1d1f23';ctx.fillRect(x-bw/2,top-bh*.15,bw,bh);
   ['#ff3b30','#ffb300','#2ecc40'].forEach((c,i)=>{ctx.fillStyle=i===lit?c:'#3a3d43';ctx.beginPath();ctx.arc(x,top-bh*.15+bh*(.18+i*.32),bw*.3,0,7);ctx.fill()})}
+function walker(u,z,n){const [x,y]=gp(u,z),m=hw(y)/3.5,h=1.8*m;
+  ctx.fillStyle='#16181c';ctx.fillRect(x-h*.07,y-h*.45,h*.05,h*.45);ctx.fillRect(x+h*.02,y-h*.45,h*.05,h*.45);
+  ctx.fillStyle=n?'#7a3a52':'#c0392b';ctx.fillRect(x-h*.11,y-h*.85,h*.22,h*.42);
+  ctx.fillStyle='#e0b48a';ctx.beginPath();ctx.arc(x,y-h*.94,h*.09,0,7);ctx.fill()}
 /* vehicles, posts and cross traffic, depth-sorted with the trees */
 function markObjs(M,obj,n){
   const Z=G.signZ;
   const tz=11+1.5*Math.sin(clock*.45);
   if(M.ahead==='truck')obj.push({z:tz,d:()=>truck(tz,-.56,n)});
-  if(M.mk==='hatch')for(const z of [6.5,10,14])obj.push({z,d:()=>vehicle(z,-.6,false,n)});
   if(M.mk==='stop'&&Z>1.5){obj.push({z:Z+4.6,d:()=>signalPost(Z+4.6,0,n)});const u=((clock*.55)%6)-3,u2=3-((clock*.42+1.7)%6);obj.push({z:Z+7.4,d:()=>sideCar(u2,Z+7.4,'#e0a530')});obj.push({z:Z+11,d:()=>sideCar(u,Z+11,'#3d6fd1')})}
+  if(M.mk==='zebra'&&Z>1.5){const z=Z+1.7,u=-1.05+((clock*.09)%1)*2.1;obj.push({z,d:()=>walker(u,z,n)})}
   if(M.mk==='box'&&Z>1.5){obj.push({z:Z-.4,d:()=>signalPost(Z-.4,2,n,.6)});for(const d of [10.5,16])obj.push({z:Z+d,d:()=>vehicle(Z+d,-.52,false,n)})}
 }
 /* ---------- night sky, rain and fog: textures are drawn once and cached, then moved each frame ---------- */
@@ -1599,13 +1746,14 @@ function draw(){
   if(cond==='fog')fogBanks();
   bars(P,speedNow,n);
 }
-function target(){return G.mode==='paused'||G.mode==='conseq'?3:G.mode==='trial'?LV[G.level].speed:G.mode==='lock'?LV[G.level].speed*.6:G.mode==='fb'?3:8}
+function target(){
+  return G.mode==='paused'||G.mode==='conseq'?3:G.mode==='trial'?LV[G.level].speed:G.mode==='lock'?LV[G.level].speed*.6:G.mode==='fb'?3:8}
 function update(now,dt){
   if(['idle','res','data','consent','done','album','card'].includes(G.mode)){G.signZ-=speedNow*dt*1.1;if(!(G.signZ>2.2)){G.signZ=70;idleSign=(idleSign+1)%SIGNS.length;G.signImg=IMG[idleSign]}}
   else if(G.mode==='trial'){
     const L=LV[G.level],T=G.trial,e=now-T.tStart;
-    if(L.task==='which'){G.signZ=0;if(!T.shown)showOpts()}
-    else if(L.mode==='static'){G.signZ=5.2;if(!T.shown)showOpts()}
+    if(L.task==='which'||L.task==='scenario'){G.signZ=0;if(!T.shown)showOpts()}
+    else if(L.mode==='static'){if(L.task==='know'){/* the sign or painted marking comes towards the rider with the scenery, then the road repeats */if(T.sz===undefined)T.sz=16;T.sz-=speedNow*dt*1.1;if(!(T.sz>2.4))T.sz=40;G.signZ=T.sz}else G.signZ=5.2;if(!T.shown)showOpts()}
     else if(e<L.approachMs)G.signZ=L.zStart+(L.zReady-L.zStart)*(e/L.approachMs);
     else{if(!T.shown)showOpts();G.signZ=L.zReady+(L.zEnd-L.zReady)*Math.min(1,(now-T.t0)/(L.passMs||L.limit))}
     if(L.limit&&T.shown&&!T.done){const left=1-(now-T.t0)/L.limit;setTimer(left);if(left<=0)answer(-1)}
@@ -1616,14 +1764,14 @@ let last=performance.now();
 function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;clock+=dt;
   speedNow+=(target()-speedNow)*Math.min(1,dt*2.5);dist+=speedNow*dt;
   update(performance.now(),dt);if(W>0&&H>0)draw();requestAnimationFrame(frame)}
-if(syncOn()){$('#cSync').hidden=false;if(!RESEARCH)$('#cSync').dataset.i18n='cSyncC';document.querySelector('[data-i18n="smallPrint"]').setAttribute('data-i18n','smallSync')}
-if(!RESEARCH){$('#nameRow').hidden=!ORG;document.querySelector('[data-i18n="cBody"]').dataset.i18n='cBodyC';document.querySelector('[data-i18n="smallSync"],[data-i18n="smallPrint"]').dataset.i18n='smallC';$('[data-i18n="pidLabel"]').dataset.i18n='pidLabelC';$('[data-i18n="pidNote"]').dataset.i18n='pidNoteC';$('#pid').dataset.i18nPh='pidPhC'}
+if(syncOn()){$('#cSync').hidden=false;document.querySelector('[data-i18n="smallPrint"]').setAttribute('data-i18n','smallSync')}
 function applyRes(){$('#toData').style.display=RES_UI?'':'none';if(!RES_UI&&G.mode==='data')home()}
 document.addEventListener('keydown',e=>{
-  if(RESEARCH||!e.shiftKey||e.code!=='KeyR'||!(e.ctrlKey||e.metaKey||e.altKey))return;
+  if(!e.shiftKey||e.code!=='KeyR'||!(e.ctrlKey||e.metaKey||e.altKey))return;
   e.preventDefault();RES_UI=!RES_UI;applyRes();toast(RES_UI?'Researcher data: on':'Researcher data: off');
 });
 applyRes();
+if(!store.set('rtr_probe',1))$('#storeWarn').hidden=false;
 applyLang();requestAnimationFrame(frame);
 caps();window.addEventListener('load',caps);
 }
