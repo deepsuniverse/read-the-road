@@ -28,7 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-u
 .stage{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#2b2f36;box-shadow:0 12px 30px -16px rgba(0,0,0,.5)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .anim{position:absolute;inset:0;display:none;place-items:center;background:light-dark(rgba(255,255,255,.92),rgba(20,22,26,.92))}
-.anim.on{display:grid}
+.anim.on{display:grid}.anlab{position:absolute;top:10px;left:10px;z-index:3;background:var(--red);color:#fff;font:700 14px/1 Hind,sans-serif;padding:6px 12px;border-radius:999px}.anlab.ok{background:#1b7a3a}#lnCheck button:disabled:not([aria-pressed="true"]){opacity:.4;cursor:default}
 .anim svg{width:94%;height:auto;max-height:94%}
 .timer{height:8px;border-radius:99px;background:var(--line);margin:10px 0 0;overflow:hidden}
 .timer i{display:block;height:100%;background:var(--ink);border-radius:inherit;transform-origin:left center}
@@ -46,7 +46,7 @@ input{width:100%;font:16px Hind,sans-serif;padding:10px 12px;border-radius:12px;
 input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .levels{display:grid;gap:8px;margin:14px 0}
 .group{font-weight:600;font-size:14px;color:var(--mute);margin:8px 0 -2px}
-.jr{display:flex;gap:6px;list-style:none;margin:0 0 8px;padding:0}.jr li{flex:1;display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12.5px;line-height:1.2;color:var(--mute,#667)}
+.jr{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 8px;padding:0}.jr li{flex:1 1 calc(33.333% - 6px);display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12.5px;line-height:1.2;color:var(--mute,#667)}
 .jr li b{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--line);color:var(--ink)}
 .jr li.done{color:var(--ink)}.jr li.done b{background:#2e9b5b;color:#fff}.jr li.cur{border-color:#c8312b;color:var(--ink);font-weight:600}.jr li.cur b{background:#c8312b;color:#fff}
 .opt{min-height:52px}.btn{min-height:48px}
@@ -188,7 +188,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <button class="hbtn" id="resetTop" aria-label="Reset everything on this phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span data-i18n="resetBtn">Reset</span></button>
   </div>
 
-  <div class="stage"><canvas id="cv" role="img" data-i18n-aria="canvasAria" aria-label="Road ahead, seen over a two-wheeler's handlebars"></canvas><div class="anim" id="anim" aria-hidden="true"></div><div class="conseq" id="conseq" hidden role="alert"><span class="cqt" id="cqTitle"></span><div class="cqart" id="cqArt"></div><p class="cqtext" id="cqText"></p><span class="cqskip" id="cqSkip"></span></div></div>
+  <div class="stage"><canvas id="cv" role="img" data-i18n-aria="canvasAria" aria-label="Road ahead, seen over a two-wheeler's handlebars"></canvas><div class="anim" id="anim" aria-hidden="true"></div><span class="anlab" id="anLab" hidden></span><div class="conseq" id="conseq" hidden role="alert"><span class="cqt" id="cqTitle"></span><div class="cqart" id="cqArt"></div><p class="cqtext" id="cqText"></p><span class="cqskip" id="cqSkip"></span></div></div>
   <div class="timer" id="timer" hidden><i id="tbar"></i></div>
 
   <section class="panel on" id="pStart">
@@ -237,7 +237,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
   <section class="panel" id="pTestDone">
     <h2 data-i18n="tdTitleP">Part complete</h2>
     <p class="lead" id="tdBody"></p>
-    <p class="lead" id="tdAbout" hidden></p>
+    <p class="lead" id="tdAbout" hidden style="white-space:pre-line"></p>
     <div class="row"><button class="btn" id="tdNext" data-i18n="goScn" hidden>Continue to “On the Road”</button><button class="btn" id="tdReview" data-i18n="rvBtn" hidden>See my results</button><button class="btn alt" id="tdHome" data-i18n="backStart">Back to start</button></div>
   </section>
 
@@ -268,6 +268,18 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <p class="situ" id="situ" hidden></p>
     <div class="opts" id="opts"></div>
     <div id="cfmRow" hidden style="position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -10px 14px -10px rgba(0,0,0,.25)"><p class="msg" id="cfmHint" style="margin:8px 0 6px"></p><button class="btn wide" id="cfmBtn" disabled></button></div>
+  </section>
+
+  <section class="panel" id="pLearn">
+    <p class="q"><span id="lnQ" style="font:inherit;color:inherit"></span></p>
+    <p class="situ" id="lnSitu" hidden></p>
+    <div id="lnAsk"><button class="btn wide" id="lnShow">Show</button></div>
+    <div id="lnBody" hidden aria-live="polite">
+      <div class="signline"><span id="lnSign"></span><div><b id="lnName"></b><small id="lnRef"></small></div></div>
+      <p class="situ" id="lnSitu2" hidden style="margin:6px 0 0"></p>
+      <p class="tip" id="lnKey" style="font-weight:600;font-size:18px;line-height:1.4"></p>
+      <fieldset class="fq" style="margin-top:16px"><legend id="lnCheckQ"></legend><div class="sc" id="lnCheck" role="group"><button type="button" data-v="yes" aria-pressed="false"></button><button type="button" data-v="partly" aria-pressed="false"></button><button type="button" data-v="no" aria-pressed="false"></button></div></fieldset>
+    </div>
   </section>
 
   <section class="panel" id="pFb" aria-live="polite">
@@ -308,7 +320,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
     <h3>Road markings</h3>
     <table><thead><tr><th>Marking</th><th class="num">Answers</th><th class="num">Correct</th><th class="num">Avg. time</th></tr></thead><tbody id="dMarks"></tbody></table>
     <p class="small">Avg. time counts correct answers only. The CSV has one row per answer: player, session, level, trial, sign, options in the order shown, choice, correct, timed out, response time in ms, points, timestamp, device, version, task, design version, language, test round, consent time and the four riding answers. Options and choices are always saved in English, whatever language was shown. In Eyes on the lines (task marking, level 6, eight markings), sign_id and sign_name hold the road marking; the same mk_ ids appear in Road test rows (task test).</p>
-    <p class="small">The CSV has one row per answer. The column org_name is always "default" in this edition. The column safety_class is filled only in On the Road. The sheet adds received_at after it. The sheet keeps Know the Road and On the Road in the Answers tab and the Explore More levels in the Bonus tab.</p>
+    <p class="small">The CSV has one row per answer. The column org_name is always "default" in this edition. The column safety_class is filled only in On the Road. The sheet adds received_at after it. The sheet keeps Know the Road and On the Road in the Answers tab and the Explore More levels in the Bonus tab. Learn the Road (task learn, level 11) saves one row per card: chosen is the rider's answer to "Did you know this?" (yes, partly, no), rt_ms is the time from the card appearing to Show, confirm_ms is the time from the card appearing to that answer, and correct is empty. Know the Road rows carry test_round 1 (before) or 2 (after).</p>
     <div class="row"><button class="btn" id="dDown" hidden>Download CSV</button><button class="btn alt" id="dCopy">Copy CSV</button></div>
     <p class="msg" id="dMsg"></p>
     <textarea id="dText" hidden readonly aria-label="CSV data"></textarea>
@@ -343,7 +355,7 @@ legend.ql{font-weight:600;font-size:16px;margin:0 0 8px;padding:0}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const RED='#d42a2a',K='#111',VERSION='0.11.0';
+const RED='#d42a2a',K='#111',VERSION='0.12.0';
 /* ---------- language: English and Hindi ---------- */
 const I18N={
 en:{
@@ -361,7 +373,7 @@ en:{
  fbTitle:'A few quick questions',fbLead:'Six short statements about the game. Pick how much you agree. This is optional, there are no right or wrong answers, and your replies are kept apart from your quiz answers.',
  fbQ1:'I enjoyed playing this game.',fbQ2:'This game made me want to learn more about traffic rules.',fbQ3:'I intend to follow traffic rules when I ride.',fbQ4:'I would play a similar game again.',fbQ5:'The game was easy to use on my phone.',fbQ6:'The pictures helped me understand the signs and situations.',
  fbLo:'Strongly disagree',fbHi:'Strongly agree',fbSend:'Send',fbSkip:'Skip',fbScale:'1 to 5, from strongly disagree to strongly agree',
- resetBtn:'Reset',startOver:'Start over on this phone',startOverAsk:'Start over? This clears all your answers, badges and progress on this phone and takes you back to the beginning.',resetTest:'Test code: clear this code\'s saved answers on this phone',cfmBtn:'Confirm answer',cfmHint:'Tap an option, then press Confirm. You can change your choice before you confirm.',rvBtn:'See my results',rvTitle:'Your results',rvLead:'This is for you to look at. It does not change what was saved.',rvK:'Know the Road',rvS:'On the Road',rvOf:'{a} of {b} correct',rvRight:'Right',rvWrong:'Not right',rvYours:'Your answer',rvAns:'Correct answer',rvSafest:'Safest action',rvSafestL:'Safest',rvAccL:'Acceptable',rvUnsafeL:'Unsafe',rvNone:'No answer in time',rvSc:'{a} safest, {b} acceptable, {c} unsafe, {d} not answered',grpAsm:'The study (please do both, in order)',grpBonus:'Explore More (optional)',noteA0:'Please do “Know the Road” first, then “On the Road”. Both are part of the study. “Explore More” is optional and opens after both.',noteA1:'Next: “On the Road”.',noteA2:'Both parts of the study are done. Thank you. “Explore More” below is optional.',asmDoneHint:'Done. Thank you.',asmOrderHint:'Do “Know the Road” first.',bonusHint:'Opens after both parts of the study',qDo:'What would you do?',tdTitleP:'Part complete',tdBodyK:'Thank you. Know the Road is saved for player {pid}.',tdBodyS:'Thank you. On the Road is saved for player {pid}. The study part is done. Explore More is optional.',storeWarn:'Your browser is blocking storage (a private window can do this). Your answers are still sent, but you may be asked to agree again at each level. Please open this link in a normal browser window.',smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022.',
+ resetBtn:'Reset',startOver:'Start over on this phone',startOverAsk:'Start over? This clears all your answers, badges and progress on this phone and takes you back to the beginning.',resetTest:'Test code: clear this code\'s saved answers on this phone',cfmBtn:'Confirm answer',cfmHint:'Tap an option, then press Confirm. You can change your choice before you confirm.',rvBtn:'See my results',rvTitle:'Your results',rvLead:'This is for you to look at. It does not change what was saved.',rvK:'Know the Road',rvS:'On the Road',rvOf:'{a} of {b} correct',rvRight:'Right',rvWrong:'Not right',rvYours:'Your answer',rvAns:'Correct answer',rvSafest:'Safest action',rvSafestL:'Safest',rvAccL:'Acceptable',rvUnsafeL:'Unsafe',rvNone:'No answer in time',rvSc:'{a} safest, {b} acceptable, {c} unsafe, {d} not answered',grpAsm:'The study (please do these in order)',grpBonus:'Explore More (optional)',noteA0:'Please do the study parts in order: Know the Road, Learn the Road, Know the Road again, then On the Road. “Explore More” is optional and opens after them.',noteA1:'Next: “On the Road”.',noteA2:'All parts of the study are done. Thank you. “Explore More” below is optional.',asmDoneHint:'Done. Thank you.',asmOrderHint:'Do “Know the Road” first.',bonusHint:'Opens after all parts of the study',qDo:'What would you do?',tdTitleP:'Part complete',tdBodyK:'Thank you. Know the Road is saved for player {pid}.',tdBodyS:'Thank you. On the Road is saved for player {pid}. The study part is done. Explore More is optional.',storeWarn:'Your browser is blocking storage (a private window can do this). Your answers are still sent, but you may be asked to agree again at each level. Please open this link in a normal browser window.',smallPrint:'Research prototype. Answers and response times are saved in this browser only, under the player code, with no names. Signs follow IRC:67-2022.',
  smallSync:'Research prototype. Answers and response times are saved in this browser and sent to the researcher\'s Google Sheet, under the player code, with no names. Signs follow IRC:67-2022.',
  cSync:'Your answers are sent to the researcher\'s Google Sheet for this study, with your player code or a random ID. Your name is never sent.',
  
@@ -385,12 +397,18 @@ en:{
  albumBtn:'Sign album: {n} of 10 collected',albumH:'Sign album',albumLead:'Get a sign right three times to add its card to your album. Tap a card to watch its clip again.',
  albumProg:'{k} of 3 correct',albumLocked:'get it right {r} more times to add this card.',albumLocked1:'get it right 1 more time to add this card.',albumBack:'Back to album',albumNew:'New in your album',
  soundOn:'Sound on',soundOff:'Sound off',shSoundOn:'Sound and vibration: on',shSoundOff:'Sound and vibration: off',
- whatTitle:'What could happen',tapContinue:'Tap to continue',
+ whatTitle:'What could happen',rightWay:'The right way',tapContinue:'Tap to continue',
  grpCond:'Ride conditions',locked:'Locked',unlockHint:'Get at least half right in the {name} {lv} to unlock.',lvW:'level',opensAfter:'Opens after {name}',lvWs:'levels',andW:' and ',orRounds1:'Or play 3 full rounds of it.',orRounds2:'Or play 3 full rounds of each.',newUnlock:'New level unlocked',
  journeyH:'Your journey',journeyLead:'Earn up to three stars at each stop: 5 right for one, 8 for two, all 10 for three. Tap a stop to pick it.',
  stop1:'Campus',stop2:'Phagwara town',stop3:'GT Road',stop4:'Night ride',stop5:'Monsoon',stop6:'Winter fog',stop7:'City junction',starsAria:'{n} of 3 stars',
  rideH:'Your ride',scooter:'Scooter',motorcycle:'Motorcycle',rideNote:'Chrome unlocks with 3 badges and gold with 6.',colLocked:'{c}, needs {n} badges',
- c_red:'Red',c_blue:'Blue',c_black:'Black',c_white:'White',c_yellow:'Yellow',c_chrome:'Chrome',c_gold:'Gold'
+ c_red:'Red',c_blue:'Blue',c_black:'Black',c_white:'White',c_yellow:'Yellow',c_chrome:'Chrome',c_gold:'Gold',
+ hudCard:'Card {i}/{N}',lnAsk:'What does this sign mean? Think first, then tap Show.',lnAskMk:'What should you do here? Think first, then tap Show.',lnShow:'Show',lnRule:'The line nearer to you decides.',lnCheckQ:'Did you know this?',lnYes:'Yes',lnPartly:'Partly',lnNo:'No',
+ tdBodyK1:'Thank you. Your first Know the Road is saved for player {pid}.',tdBodyL:'Thank you. Learn the Road is done for player {pid}.',tdBodyK2:'Thank you. Your second Know the Road is saved for player {pid}.',
+ goLearn:'Continue to next level: “Learn the Road”',goK2:'Continue: “Know the Road”, second time',
+ aboutLearn:"Next level: Learn the Road.\n\nMany riders see these signs every day but aren't sure what some of them mean. This short level shows you what each sign and road marking means and what to do. Afterwards, you'll answer the Know the Road questions once more. This will show whether your understanding of road signs and markings has improved. Just answer honestly, as you did the first time.\n\nThink of the answer, then tap Show to check. No timer, no score.",
+ aboutK2:"Next: Know the Road once more. You'll get the same 15 questions. This will show whether your understanding of road signs and markings has improved. Just answer honestly, as you did the first time.",
+ secondTime:' (second time)',jrL:'Learn the Road',jrK2:'Know it again',hintLearn:'Opens after “Know the Road”',hintK2:'Opens again after “Learn the Road”',hintScn:'Opens after the second “Know the Road”',noteL:'Next: “Learn the Road”.',noteK2:'Next: “Know the Road”, second time.'
 },
 hi:{
  restartBtn:'फिर से',canvasAria:'दोपहिया के हैंडल के ऊपर से दिखती आगे की सड़क',langGroup:'भाषा',
@@ -407,7 +425,7 @@ hi:{
  fbTitle:'कुछ छोटे सवाल',fbLead:'खेल के बारे में छह छोटे कथन। बताइए कि आप कितना सहमत हैं। यह वैकल्पिक है, इसमें कोई सही या गलत जवाब नहीं है, और आपके जवाब क्विज़ के उत्तरों से अलग रखे जाते हैं।',
  fbQ1:'मुझे यह गेम खेलना अच्छा लगा।',fbQ2:'इस गेम से मुझे ट्रैफ़िक नियमों के बारे में और सीखने का मन हुआ।',fbQ3:'मेरा इरादा है कि मैं सवारी करते समय ट्रैफ़िक नियमों का पालन करूँ।',fbQ4:'मैं ऐसा कोई और गेम फिर से खेलने को तैयार हूँ।',fbQ5:'यह गेम फ़ोन पर इस्तेमाल करना आसान था।',fbQ6:'तस्वीरों से मुझे संकेत और स्थितियाँ समझने में मदद मिली।',
  fbLo:'पूरी तरह असहमत',fbHi:'पूरी तरह सहमत',fbSend:'भेजें',fbSkip:'छोड़ें',fbScale:'1 से 5, पूरी तरह असहमत से पूरी तरह सहमत तक',
- resetBtn:'रीसेट',startOver:'इस फ़ोन पर फिर से शुरू करें',startOverAsk:'फिर से शुरू करें? इससे इस फ़ोन पर आपके सारे जवाब, बैज और प्रगति हट जाएँगे और आप शुरुआत पर लौट जाएँगे।',resetTest:'टेस्ट कोड: इस फ़ोन पर इस कोड के सेव किए जवाब हटाएँ',cfmBtn:'जवाब पक्का करें',cfmHint:'एक विकल्प दबाएँ, फिर “जवाब पक्का करें” दबाएँ। पक्का करने से पहले आप अपना चुनाव बदल सकते हैं।',rvBtn:'मेरे नतीजे देखें',rvTitle:'आपके नतीजे',rvLead:'यह सिर्फ़ आपके देखने के लिए है। इससे सेव किए गए जवाब नहीं बदलते।',rvK:'सड़क को जानें',rvS:'सड़क पर',rvOf:'{b} में से {a} सही',rvRight:'सही',rvWrong:'सही नहीं',rvYours:'आपका जवाब',rvAns:'सही जवाब',rvSafest:'सबसे सुरक्षित कदम',rvSafestL:'सबसे सुरक्षित',rvAccL:'ठीक-ठाक',rvUnsafeL:'असुरक्षित',rvNone:'समय पर जवाब नहीं',rvSc:'{a} सबसे सुरक्षित, {b} ठीक-ठाक, {c} असुरक्षित, {d} बिना जवाब',grpAsm:'अध्ययन (कृपया दोनों क्रम से करें)',grpBonus:'Explore More (वैकल्पिक)',noteA0:'कृपया पहले “सड़क को जानें”, फिर “सड़क पर” करें। दोनों अध्ययन का हिस्सा हैं। “Explore More” वैकल्पिक है और दोनों के बाद खुलेगा।',noteA1:'अगला: “सड़क पर”।',noteA2:'अध्ययन के दोनों भाग पूरे हो गए। धन्यवाद। नीचे “Explore More” वैकल्पिक है।',asmDoneHint:'पूरा। धन्यवाद।',asmOrderHint:'पहले “सड़क को जानें” करें।',bonusHint:'अध्ययन के दोनों भाग पूरे होने पर खुलेगा',qDo:'आप क्या करेंगे?',tdTitleP:'भाग पूरा',tdBodyK:'धन्यवाद। प्लेयर {pid} के लिए “सड़क को जानें” सेव हो गया है।',tdBodyS:'धन्यवाद। प्लेयर {pid} के लिए “सड़क पर” सेव हो गया है। अध्ययन का भाग पूरा हुआ। Explore More वैकल्पिक है।',storeWarn:'आपका ब्राउज़र डेटा सहेजने से रोक रहा है (प्राइवेट विंडो में ऐसा हो सकता है)। आपके जवाब फिर भी भेजे जाएँगे, पर हर लेवल पर सहमति दोबारा माँगी जा सकती है। कृपया इस लिंक को सामान्य ब्राउज़र विंडो में खोलें।',smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं।',
+ resetBtn:'रीसेट',startOver:'इस फ़ोन पर फिर से शुरू करें',startOverAsk:'फिर से शुरू करें? इससे इस फ़ोन पर आपके सारे जवाब, बैज और प्रगति हट जाएँगे और आप शुरुआत पर लौट जाएँगे।',resetTest:'टेस्ट कोड: इस फ़ोन पर इस कोड के सेव किए जवाब हटाएँ',cfmBtn:'जवाब पक्का करें',cfmHint:'एक विकल्प दबाएँ, फिर “जवाब पक्का करें” दबाएँ। पक्का करने से पहले आप अपना चुनाव बदल सकते हैं।',rvBtn:'मेरे नतीजे देखें',rvTitle:'आपके नतीजे',rvLead:'यह सिर्फ़ आपके देखने के लिए है। इससे सेव किए गए जवाब नहीं बदलते।',rvK:'सड़क को जानें',rvS:'सड़क पर',rvOf:'{b} में से {a} सही',rvRight:'सही',rvWrong:'सही नहीं',rvYours:'आपका जवाब',rvAns:'सही जवाब',rvSafest:'सबसे सुरक्षित कदम',rvSafestL:'सबसे सुरक्षित',rvAccL:'ठीक-ठाक',rvUnsafeL:'असुरक्षित',rvNone:'समय पर जवाब नहीं',rvSc:'{a} सबसे सुरक्षित, {b} ठीक-ठाक, {c} असुरक्षित, {d} बिना जवाब',grpAsm:'अध्ययन (कृपया इन्हें क्रम से करें)',grpBonus:'Explore More (वैकल्पिक)',noteA0:'कृपया अध्ययन के भाग इसी क्रम में करें: सड़क को जानें, सड़क के संकेत सीखें, फिर से सड़क को जानें, और फिर सड़क पर। “Explore More” वैकल्पिक है और इनके बाद खुलेगा।',noteA1:'अगला: “सड़क पर”।',noteA2:'अध्ययन के सभी भाग पूरे हो गए। धन्यवाद। नीचे “Explore More” वैकल्पिक है।',asmDoneHint:'पूरा। धन्यवाद।',asmOrderHint:'पहले “सड़क को जानें” करें।',bonusHint:'अध्ययन के सभी भाग पूरे होने पर खुलेगा',qDo:'आप क्या करेंगे?',tdTitleP:'भाग पूरा',tdBodyK:'धन्यवाद। प्लेयर {pid} के लिए “सड़क को जानें” सेव हो गया है।',tdBodyS:'धन्यवाद। प्लेयर {pid} के लिए “सड़क पर” सेव हो गया है। अध्ययन का भाग पूरा हुआ। Explore More वैकल्पिक है।',storeWarn:'आपका ब्राउज़र डेटा सहेजने से रोक रहा है (प्राइवेट विंडो में ऐसा हो सकता है)। आपके जवाब फिर भी भेजे जाएँगे, पर हर लेवल पर सहमति दोबारा माँगी जा सकती है। कृपया इस लिंक को सामान्य ब्राउज़र विंडो में खोलें।',smallPrint:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय केवल इसी ब्राउज़र में, प्लेयर कोड के साथ, बिना नाम के सेव होते हैं। संकेत IRC:67-2022 के अनुसार हैं।',
  smallSync:'शोध प्रोटोटाइप। जवाब और जवाब देने का समय इसी ब्राउज़र में सेव होते हैं और शोधकर्ता की Google शीट में भेजे जाते हैं, प्लेयर कोड के साथ, बिना नाम के। संकेत IRC:67-2022 के अनुसार हैं।',
  cSync:'आपके जवाब इस अध्ययन के लिए शोधकर्ता की Google शीट में भेजे जाते हैं, आपके प्लेयर कोड या एक रैंडम आईडी के साथ। आपका नाम कभी नहीं भेजा जाता।',
  
@@ -431,12 +449,18 @@ hi:{
  albumBtn:'संकेत एल्बम: 10 में से {n} जमा',albumH:'संकेत एल्बम',albumLead:'किसी संकेत को तीन बार सही करें और उसका कार्ड अपने एल्बम में जोड़ें। कार्ड पर टैप करके उसकी क्लिप फिर से देखें।',
  albumProg:'3 में से {k} सही',albumLocked:'यह कार्ड पाने के लिए इसे {r} बार और सही करें।',albumLocked1:'यह कार्ड पाने के लिए इसे 1 बार और सही करें।',albumBack:'एल्बम पर लौटें',albumNew:'आपके एल्बम में नया',
  soundOn:'आवाज़ चालू',soundOff:'आवाज़ बंद',shSoundOn:'आवाज़ और कंपन: चालू',shSoundOff:'आवाज़ और कंपन: बंद',
- whatTitle:'क्या हो सकता है',tapContinue:'आगे बढ़ने के लिए टैप करें',
+ whatTitle:'क्या हो सकता है',rightWay:'सही तरीका',tapContinue:'आगे बढ़ने के लिए टैप करें',
  grpCond:'सवारी की स्थितियाँ',locked:'बंद',unlockHint:'खोलने के लिए {name} {lv} में कम से कम आधे सही करें।',lvW:'लेवल',opensAfter:'{name} के बाद खुलेगा',lvWs:'लेवल',andW:' और ',orRounds1:'या इसके 3 पूरे राउंड खेलें।',orRounds2:'या हर एक के 3 पूरे राउंड खेलें।',newUnlock:'नया लेवल खुला',
  journeyH:'आपका सफ़र',journeyLead:'हर पड़ाव पर तीन तक सितारे पाएँ: 5 सही पर एक, 8 पर दो, सभी 10 पर तीन। चुनने के लिए पड़ाव पर टैप करें।',
  stop1:'कैंपस',stop2:'फगवाड़ा शहर',stop3:'जीटी रोड',stop4:'रात की सवारी',stop5:'मानसून',stop6:'सर्दियों का कोहरा',stop7:'शहर का चौराहा',starsAria:'3 में से {n} सितारे',
  rideH:'आपकी सवारी',scooter:'स्कूटर',motorcycle:'मोटरसाइकिल',rideNote:'क्रोम 3 बैज पर और गोल्ड 6 बैज पर खुलता है।',colLocked:'{c}, {n} बैज चाहिए',
- c_red:'लाल',c_blue:'नीला',c_black:'काला',c_white:'सफ़ेद',c_yellow:'पीला',c_chrome:'क्रोम',c_gold:'गोल्ड'
+ c_red:'लाल',c_blue:'नीला',c_black:'काला',c_white:'सफ़ेद',c_yellow:'पीला',c_chrome:'क्रोम',c_gold:'गोल्ड',
+ hudCard:'कार्ड {i}/{N}',lnAsk:'इस संकेत का क्या मतलब है? पहले सोचें, फिर “दिखाएँ” दबाएँ।',lnAskMk:'यहाँ आपको क्या करना चाहिए? पहले सोचें, फिर “दिखाएँ” दबाएँ।',lnShow:'दिखाएँ',lnRule:'आपके पास वाली लाइन तय करती है।',lnCheckQ:'क्या आपको यह पता था?',lnYes:'हाँ',lnPartly:'कुछ-कुछ',lnNo:'नहीं',
+ tdBodyK1:'धन्यवाद। प्लेयर {pid} के लिए पहला “सड़क को जानें” सेव हो गया है।',tdBodyL:'धन्यवाद। प्लेयर {pid} के लिए “सड़क के संकेत सीखें” पूरा हुआ।',tdBodyK2:'धन्यवाद। प्लेयर {pid} के लिए दूसरा “सड़क को जानें” सेव हो गया है।',
+ goLearn:'अगले लेवल पर जाएँ: “सड़क के संकेत सीखें”',goK2:'आगे बढ़ें: “सड़क को जानें”, दूसरी बार',
+ aboutLearn:'अगला लेवल: सड़क के संकेत सीखें।\n\nकई राइडर ये संकेत रोज़ देखते हैं, पर कुछ का सही मतलब उन्हें पक्का नहीं पता होता। इस छोटे लेवल में आप सीखेंगे कि हर संकेत और सड़क मार्किंग का क्या मतलब है और वहाँ क्या करना है। इसके बाद आप “सड़क को जानें” के सवालों के जवाब एक बार फिर देंगे। इससे पता चलेगा कि सड़क संकेतों और मार्किंग की आपकी समझ में सुधार हुआ है या नहीं। बस पहले की तरह ईमानदारी से जवाब दें।\n\nजवाब सोचें, फिर जाँचने के लिए “दिखाएँ” दबाएँ। कोई टाइमर नहीं, कोई स्कोर नहीं।',
+ aboutK2:'अगला: “सड़क को जानें” एक बार फिर। आपको वही 15 सवाल मिलेंगे। इससे पता चलेगा कि सड़क संकेतों और मार्किंग की आपकी समझ में सुधार हुआ है या नहीं। बस पहले की तरह ईमानदारी से जवाब दें।',
+ secondTime:' (दूसरी बार)',jrL:'सड़क के संकेत सीखें',jrK2:'फिर से जानें',hintLearn:'“सड़क को जानें” के बाद खुलेगा',hintK2:'“सड़क के संकेत सीखें” के बाद फिर से खुलेगा',hintScn:'दूसरे “सड़क को जानें” के बाद खुलेगा',noteL:'अगला: “सड़क के संकेत सीखें”।',noteK2:'अगला: “सड़क को जानें”, दूसरी बार।'
 }};
 /* riding questions: codes are saved in the data, labels follow the language; no age questions */
 const QUESTIONS=[
@@ -463,6 +487,7 @@ const SIGN_HI={
 };
 const LV_HI={
  98:{name:'संकेत सीखें',desc:'एक बार में एक संकेत, कोई टाइमर नहीं।'},
+ 11:{name:'सड़क के संकेत सीखें',desc:'15 कार्ड: हर संकेत और सड़क मार्किंग का मतलब सीखें। कोई टाइमर या स्कोर नहीं।',done:'सड़क के संकेत सीखें पूरा'},
  1:{name:'सड़क को जानें',desc:'सड़क संकेतों और सड़क मार्किंग पर 15 सवाल। कोई मदद नहीं।',done:'सड़क को जानें पूरा'},
  2:{name:'सड़क पर',desc:'सवारी की 12 स्थितियाँ। चुनें कि आप क्या करेंगे। हर एक के लिए 30 सेकंड।',done:'सड़क पर पूरा'},
  8:{name:'भीड़ का समय',desc:'भारी ट्रैफ़िक, और संकेत तेज़ी से निकल जाता है। चुनने के लिए तीन सेकंड।',done:'भीड़ का समय पूरा'},
@@ -903,9 +928,12 @@ const LV=[
  {n:7,group:'extra',task:'which',name:'Which sign is it?',done:'Sign spotting done',desc:'',speed:4,mode:'static',limit:0},
  {n:99,group:'extra',task:'design',name:'Design test',done:'Design test done',desc:'',speed:4,mode:'static',limit:0},
  {n:9,group:'extra',task:'review',name:'Smart review',done:'Review done',desc:'',speed:4,mode:'static',limit:0},
- {n:6,group:'marks',task:'marking',name:'Eyes on the lines',done:'Eyes on the lines done',desc:'',speed:11,mode:'approach',zStart:30,zReady:3.6,zEnd:2.4,approachMs:1800,limit:8000}
+ {n:6,group:'marks',task:'marking',name:'Eyes on the lines',done:'Eyes on the lines done',desc:'',speed:11,mode:'approach',zStart:30,zReady:3.6,zEnd:2.4,approachMs:1800,limit:8000},
+ /* Learn the Road (v0.12.0): required teaching step between the two Know the Road tests */
+ {n:11,group:'study',task:'learn',name:'Learn the Road',done:'Learn the Road done',desc:'15 cards: learn what each sign and road marking means. No timer, no score.',speed:4,mode:'static',limit:0}
 ];
-const SHOWN=[0,1,2,3,4,5];/* indexes of the levels the participant sees */
+const LEARN_I=11;/* index of Learn the Road in LV */
+const SHOWN=[0,LEARN_I,1,2,3,4,5];/* indexes of the levels the participant sees, in this order */
 const LVBYN=Object.fromEntries(LV.map(L=>[L.n,L]));
 
 /* ---------- storage ---------- */
@@ -1000,19 +1028,32 @@ const earned=pid=>{const S=statsFor(pid);return new Set(BADGES.filter(b=>b.test(
 function starsFor(pid,n){const N=LVBYN[n]&&LVBYN[n].task==='marking'?MARKS.length:10;let best=-1;for(const x of statsFor(pid).list)if(x.level===n&&x.n>=N)best=Math.max(best,x.ok);return best>=N?3:best>=Math.ceil(N*.8)?2:best>=Math.ceil(N*.5)?1:0}
 const UNLOCK={2:1,3:2,4:3,5:4,6:1,7:[5,6]},needs=n=>[].concat(UNLOCK[n]||[]),fullN=n=>LVBYN[n]&&LVBYN[n].task==='marking'?MARKS.length:10,
   roundsOf=(pid,n)=>statsFor(pid).list.filter(x=>x.level===n&&x.n>=fullN(n)).length,passedL=(pid,k)=>starsFor(pid,k)>=1||roundsOf(pid,k)>=3,isKey=pid=>/^TEST/i.test(String(pid||''));
-const ASM=['know','scenario'],isAsm=L=>ASM.includes(L.task);
+const ASM=['know','learn','scenario'],isAsm=L=>ASM.includes(L.task);
 /* Know the Road: 8 signs and 7 markings, chosen from the existing bank (IRC:67-2022 and IRC:35-2015); On the Road: the scenarios above */
 const KNOW_S=['t_junction','right_hairpin','staggered','ahead_or_right','dangerous_dip','loose_gravel','sound_horn','gap_in_median'].map(id=>IDX[id]);
 const KNOW_M=['mk_broken_centre','mk_double_solid','mk_combo_solid','mk_box_junction','mk_solid_centre','mk_hatched','mk_combo_broken'].map(id=>MARKS.findIndex(m=>m.id===id));
-const ASM_N={know:KNOW_S.length+KNOW_M.length,scenario:SCEN.length};
+const ASM_N={know:KNOW_S.length+KNOW_M.length,learn:KNOW_S.length+KNOW_M.length,scenario:SCEN.length};
 /* a part counts as done only when every question of one session was answered */
 function asmDoneSessions(pid,task){const c={};for(const r of ALL)if(r.player===pid&&taskOf(r)===task)c[r.session]=(c[r.session]||0)+1;return Object.keys(c).filter(k=>c[k]>=ASM_N[task])}
 const asmDone=(pid,task)=>asmDoneSessions(pid,task).length>0;
-function studyNote(pid){const a=asmDone(pid,'know'),b=asmDone(pid,'scenario'),st=[[a,'jrK'],[b,'jrS'],[a&&b&&earned(pid).has('first_ride'),'jrE']],cur=!a?0:!b?1:2;
-  return `<ol class="jr" aria-label="${esc(t('jrAria'))}">${st.map((x,i)=>`<li class="${x[0]?'done':i===cur?'cur':''}"><b>${x[0]?'✓':i+1}</b>${esc(t(x[1]))}</li>`).join('')}</ol><p class="snote">${esc(t(!a?'noteA0':!b?'noteA1':'noteA2'))}</p>${isKey(pid)&&(a||b)?`<button type="button" class="btn alt" id="resetTest">${esc(t('resetTest'))}</button>`:''}`}
+/* study order (v0.12.0): Know the Road, Learn the Road, Know the Road again, On the Road; Explore More opens after all four */
+const knowN=pid=>asmDoneSessions(pid,'know').length;
+const studyDone=pid=>knowN(pid)>=2&&asmDone(pid,'learn')&&asmDone(pid,'scenario');
+function studyNote(pid){const k=knowN(pid),l=asmDone(pid,'learn'),b=asmDone(pid,'scenario'),all=studyDone(pid),
+    st=[[k>=1,'jrK'],[l,'jrL'],[k>=2,'jrK2'],[b,'jrS'],[all&&earned(pid).has('first_ride'),'jrE']],cur=st.findIndex(x=>!x[0]);
+  const note=k===0?'noteA0':!l?'noteL':k<2?'noteK2':!b?'noteA1':'noteA2';
+  return `<ol class="jr" aria-label="${esc(t('jrAria'))}">${st.map((x,i)=>`<li class="${x[0]?'done':i===cur?'cur':''}"><b>${x[0]?'✓':i+1}</b>${esc(t(x[1]))}</li>`).join('')}</ol><p class="snote">${esc(t(note))}</p>${isKey(pid)&&(k||l||b)?`<button type="button" class="btn alt" id="resetTest">${esc(t('resetTest'))}</button>`:''}`}
 $('#levels').addEventListener('click',e=>{if(!e.target.closest('#resetTest'))return;const pid=shownPid();if(!isKey(pid))return;ALL=ALL.filter(r=>r.player!==pid);storeOK=store.set('rtr_rows_v1',ALL);OUTBOX=OUTBOX.filter(r=>r.player!==pid);store.set('rtr_outbox_v1',OUTBOX);renderLevels()});
-function unlockedL(L,pid){if(isKey(pid))return true;const a=asmDone(pid,'know'),b=asmDone(pid,'scenario');if(L.task==='know')return !a;if(L.task==='scenario')return a&&!b;return a&&b}
-const lockHint=(L,pid)=>isAsm(L)?t(asmDone(pid,L.task)?'asmDoneHint':'asmOrderHint'):t('bonusHint');
+function unlockedL(L,pid){if(isKey(pid))return true;const k=knowN(pid),l=asmDone(pid,'learn'),b=asmDone(pid,'scenario');
+  if(L.task==='know')return k===0||(k===1&&l);
+  if(L.task==='learn')return k>=1&&!l;
+  if(L.task==='scenario')return k>=2&&l&&!b;
+  return studyDone(pid)}
+const fullyDone=(L,pid)=>L.task==='know'?knowN(pid)>=2:asmDone(pid,L.task);
+function lockHint(L,pid){if(!isAsm(L))return t('bonusHint');if(fullyDone(L,pid))return t('asmDoneHint');
+  return t(L.task==='know'?'hintK2':L.task==='learn'?'hintLearn':'hintScn')}
+const stepNo=(L,pid)=>L.task==='know'?(knowN(pid)===1&&asmDone(pid,'learn')?3:1):({learn:2,scenario:4})[L.task]||'+';
+const shownName=(L,pid)=>lvName(L)+(L.task==='know'&&knowN(pid)===1&&asmDone(pid,'learn')?t('secondTime'):'');
 const unlockSet=()=>new Set();
 const RIDE_COLORS=[['red','#c8312b',0],['blue','#2f62c9',0],['black','#2a2c31',0],['white','#e6e9ec',0],['yellow','#eeb02a',0],['chrome','#b4bec9',3],['gold','#d4a537',6]];
 let RIDE={type:'scooter',color:'red',hex:'#c8312b'};
@@ -1075,12 +1116,12 @@ const fmtS=ms=>t('sec',{v:(ms/1000).toFixed(1)});
 function renderLevels(){
   syncReset();
   const best=store.get('rtr_best_v1',{})||{};
-  const item=(L,i)=>{const b=Number(best[L.n])||0;return `<button class="lv" data-l="${i}" aria-pressed="${i===G.sel}"><span class="n">${isAsm(L)?L.n:'+'}</span><span><span class="t">${esc(lvName(L))}</span><span class="d">${esc(lvDesc(L))}</span></span><span class="best">${b&&!isAsm(L)?esc(t('best',{n:b})):''}</span></button>`};
-  const pid=shownPid(),order=SHOWN,head={0:'grpAsm',2:'grpBonus'};if(isAsm(LV[G.sel])&&asmDone(pid,LV[G.sel].task)&&!isKey(pid)){const nx=SHOWN.find(i=>unlockedL(LV[i],pid));if(nx!==undefined)G.sel=nx}
-  const item2=(L,i)=>{if(unlockedL(L,pid))return item(L,i);const dn=isAsm(L)&&asmDone(pid,L.task);return `<button class="lv locked" data-l="${i}" aria-pressed="${i===G.sel}" aria-disabled="true"><span class="n">${isAsm(L)?L.n:'+'}</span><span><span class="t">${esc(lvName(L))} · ${esc(dn?t('doneTag'):t('locked'))}</span><span class="d">${esc(isAsm(L)?lockHint(L,pid):lvDesc(L))}</span>${isAsm(L)?'':`<span class="lk"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.2" width="8" height="6" rx="1.3" fill="currentColor"/><path d="M3.9 5.4V3.9a2.1 2.1 0 0 1 4.2 0v1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>${esc(t('bonusHint'))}</span>`}</span><span class="best"></span></button>`};
+  const item=(L,i)=>{const b=Number(best[L.n])||0;return `<button class="lv" data-l="${i}" aria-pressed="${i===G.sel}"><span class="n">${stepNo(L,pid)}</span><span><span class="t">${esc(shownName(L,pid))}</span><span class="d">${esc(lvDesc(L))}</span></span><span class="best">${b&&!isAsm(L)?esc(t('best',{n:b})):''}</span></button>`};
+  const pid=shownPid(),order=SHOWN,head={0:'grpAsm',2:'grpBonus'};if(isAsm(LV[G.sel])&&!unlockedL(LV[G.sel],pid)&&!isKey(pid)){const nx=SHOWN.find(i=>unlockedL(LV[i],pid));if(nx!==undefined)G.sel=nx}
+  const item2=(L,i)=>{if(unlockedL(L,pid))return item(L,i);const dn=isAsm(L)&&fullyDone(L,pid);return `<button class="lv locked" data-l="${i}" aria-pressed="${i===G.sel}" aria-disabled="true"><span class="n">${stepNo(L,pid)}</span><span><span class="t">${esc(lvName(L))} · ${esc(dn?t('doneTag'):t('locked'))}</span><span class="d">${esc(isAsm(L)?lockHint(L,pid):lvDesc(L))}</span>${isAsm(L)?'':`<span class="lk"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.2" width="8" height="6" rx="1.3" fill="currentColor"/><path d="M3.9 5.4V3.9a2.1 2.1 0 0 1 4.2 0v1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>${esc(t('bonusHint'))}</span>`}</span><span class="best"></span></button>`};
   $('#levels').innerHTML=order.map(i=>(head[i]?`<p class="group">${esc(t(head[i]))}</p>`:'')+item2(LV[i],i)+(i===1?studyNote(pid):'')).join('');
   const L=LV[G.sel],un=unlockedL(L,pid);$('#go').disabled=!un;
-  $('#go').textContent=!un?(isAsm(L)&&asmDone(pid,L.task)?t('doneTag'):t('locked')):t('startMode',{name:lvName(L)});
+  $('#go').textContent=!un?(isAsm(L)&&fullyDone(L,pid)?t('doneTag'):t('locked')):t('startMode',{name:shownName(L,pid)});
   $('#lockMsg').textContent=un?'':lockHint(L,pid);
 }
 /* Reset is only for researchers and testers: test codes and the empty (anonymous) code. Real participant codes never see it. */
@@ -1090,7 +1131,7 @@ function hud(on){syncReset();
   $('.hud').classList.toggle('play',on);
   if(!on){$('#hStreak').hidden=true;return}
   const test=isAsm(LV[G.level]);
-  $('#hProg').textContent=t(['marking','know','scenario'].includes(LV[G.level].task)?'hudQ':'hudSign',{i:Math.min(G.i+1,G.N),N:G.N});
+  $('#hProg').textContent=t(LV[G.level].task==='learn'?'hudCard':['marking','know','scenario'].includes(LV[G.level].task)?'hudQ':'hudSign',{i:Math.min(G.i+1,G.N),N:G.N});
   $('#hScore').hidden=true;
   $('#hStreak').hidden=true;
 }
@@ -1107,7 +1148,7 @@ function reviewPlan(pid){
   return plan;
 }
 function buildPlan(L,pid){
-  if(L.task==='know')return shuffle([...KNOW_S.map(si=>({si})),...KNOW_M.map(si=>({si,mk:true}))]);/* order is shuffled each time */
+  if(L.task==='know'||L.task==='learn')return shuffle([...KNOW_S.map(si=>({si})),...KNOW_M.map(si=>({si,mk:true}))]);/* order is shuffled each time */
   if(L.task==='scenario')return shuffle(SCEN.map((_,i)=>({si:i})));
   if(L.task==='marking')return shuffle(MARKS.map((_,i)=>i)).map(si=>({si}));
   if(L.task==='review')return reviewPlan(pid);
@@ -1126,6 +1167,7 @@ function startLevel(li){
 }
 function startTrial(){
   const L=LV[G.level],spec=G.plan[G.i];
+  if(L.task==='learn'){startCard();return}
   if(L.task==='scenario'){
     const s=SCEN[spec.si];
     G.trial={s,si:spec.si,variant:'',kind:'scn',test:true,opts:shuffle([0,1,2,3]),tStart:performance.now(),t0:0,shown:false,done:false};
@@ -1150,6 +1192,63 @@ function startTrial(){
   $('#timer').hidden=!L.limit;setTimer(1);
   show('pPlay');hud(true);
 }
+/* ---------- Learn the Road: one study card per sign or marking (no options, no score, no timer) ----------
+   The rider thinks of the meaning, taps Show, watches 'What could happen' (where one exists) and the explainer clip,
+   reads one key line (the meaning of a sign, or what to do at a marking), then answers 'Did you know this?'. One row per card: chosen = yes / partly / no,
+   rt_ms = time from the card appearing to Show, confirm_ms = time from the card appearing to the self-check. */
+let lnEnd=null;
+const LN_RULE=['mk_combo_broken','mk_combo_solid'];
+function startCard(){
+  const spec=G.plan[G.i],s=spec.mk?MARKS[spec.si]:SIGNS[spec.si];
+  hideConseq();lnEnd=null;const a=$('#anim');a.classList.remove('on');a.innerHTML='';$('#anLab').hidden=true;$('#timer').hidden=true;$('#cfmRow').hidden=true;
+  G.trial={s,si:spec.si,kind:'learn',t0:performance.now(),tShow:0,revealed:false,done:false};
+  G.signImg=s.mk?null:IMG[spec.si];G.signZ=16;G.mode='learn';
+  $('#lnQ').textContent=t(s.mk?'lnAskMk':'lnAsk');$('#lnQ').hidden=false;
+  $('#lnSitu').hidden=!s.mk;$('#lnSitu').textContent=s.mk?sx(s,'situation'):'';
+  $('#lnShow').textContent=t('lnShow');$('#lnShow').disabled=false;$('#lnAsk').hidden=false;$('#lnBody').hidden=true;
+  show('pLearn');hud(true);window.scrollTo({top:0});
+}
+function lnReveal(){
+  const T=G.trial;if(!T||G.mode!=='learn'||T.revealed)return;
+  T.revealed=true;T.tShow=performance.now();$('#lnShow').disabled=true;
+  const s=T.s,what=sx(s,'what'),a=$('#anim'),lab=$('#anLab'),btns=[...document.querySelectorAll('#lnCheck button')];
+  /* text: name and ref; plain box = situation (marking) or meaning (sign); bold line = what to do; then the self-check */
+  $('#lnAsk').hidden=true;$('#lnQ').hidden=true;$('#lnSitu').hidden=true;
+  $('#lnSign').innerHTML=signSVG(s);$('#lnName').textContent=sx(s,'name');$('#lnRef').textContent=s.ref;
+  $('#lnSitu2').hidden=false;$('#lnSitu2').textContent=s.mk?sx(s,'situation'):sx(s,'meaning');
+  const stop=x=>/[.!?।]$/.test(x)?x:x+(LANG==='hi'?'।':'.');
+  $('#lnKey').textContent=s.mk?stop(sx(s,'right'))+(LN_RULE.includes(s.id)?' '+t('lnRule'):''):stop(sx(s,'tip'));
+  $('#lnCheckQ').textContent=t('lnCheckQ');
+  for(const b of btns){b.disabled=true;b.setAttribute('aria-pressed','false');b.textContent=t(b.dataset.v==='yes'?'lnYes':b.dataset.v==='partly'?'lnPartly':'lnNo')}
+  $('#lnBody').hidden=false;
+  const right=()=>{
+    if(G.trial!==T)return;$('.stage').classList.remove('shake');
+    a.innerHTML=sceneSVG(s,false);a.classList.add('on');stillIfReduced(a);
+    lab.textContent=t('rightWay');lab.classList.add('ok');lab.hidden=false;
+    for(const b of btns)b.disabled=false;T.tOpen=performance.now();
+  };
+  if(!what){right();return}
+  /* 'What could happen' plays first in the road scene; the self-check opens when it ends */
+  const C=s.mk?{at:s.cqAt,snd:s.cqSnd}:CQ[s.scene];
+  a.innerHTML=cqSVG(s);a.classList.add('on');
+  lab.textContent=t('whatTitle');lab.classList.remove('ok');lab.hidden=false;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){const sv=a.querySelector('svg');try{sv.pauseAnimations();sv.setCurrentTime(C.at+.4)}catch(e){}}
+  cqTimers.push(setTimeout(()=>{if(G.trial!==T)return;sfx(C.snd);if(!reduce){const st=$('.stage');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake')}},C.at*1000));
+  cqTimers.push(setTimeout(right,(C.at+1.7)*1000));
+}
+function lnSave(v){
+  const T=G.trial;if(!T||G.mode!=='learn'||!T.revealed||T.done||$('#lnBody').hidden)return;T.done=true;
+  for(const b of document.querySelectorAll('#lnCheck button')){b.disabled=true;b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')}
+  const L=LV[G.level],s=T.s,now=performance.now(),P=G.profile||{};
+  const row={player:G.player,session:G.session,level:L.n,trial:G.i+1,sign_id:s.id,sign_name:s.name,options_shown:'',chosen:v,correct:'',timed_out:0,rt_ms:Math.max(0,Math.round(T.tShow-T.t0)),points:0,timestamp:new Date().toISOString(),device:coarse?'touch':'mouse',version:VERSION,task:L.task,design_version:'',
+    lang:G.lang,test_round:'',consent_at:P.consent_at||'',ride_type:P.ride_type||'',riding_years:P.riding_years||'',licence:P.licence||'',ride_freq:P.ride_freq||'',condition:G.cond,ride_view:G.rideView,org_name:'default',safety_class:'',confirm_ms:Math.max(0,Math.round(now-T.t0)),changes:''};
+  G.rows.push(row);ALL.push(row);storeOK=store.set('rtr_rows_v1',ALL);queueRow(row);
+  setTimeout(()=>{if(G.trial!==T||G.mode!=='learn')return;G.i++;if(G.i<G.N)startCard();else{hideConseq();$('#anim').classList.remove('on');$('#anim').innerHTML='';testDone()}},350);
+}
+$('#lnShow').addEventListener('click',lnReveal);
+$('#lnCheck').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b&&!b.disabled)lnSave(b.dataset.v)});
+$('#conseq').addEventListener('click',()=>{if(G.mode==='learn'&&lnEnd)lnEnd()});
 function stillIfReduced(a){if(matchMedia('(prefers-reduced-motion: reduce)').matches){const sv=a.querySelector('svg');try{sv.pauseAnimations();sv.setCurrentTime(1.4)}catch(e){}}}
 function showOpts(){
   const T=G.trial,kb=i=>coarse?'':`<kbd>${i+1}</kbd>`;
@@ -1367,15 +1466,27 @@ function finishFeed(skipped){
   testDone();
 }
 $('#fbSend').addEventListener('click',()=>finishFeed(false));$('#fbSkip').addEventListener('click',()=>finishFeed(true));
+let TD_NEXT=-1;
 function testDone(){
-  if(LV[G.level].task==='scenario'&&!FEEDSHOWN.has(G.session)){showFeed();return}
+  const task=LV[G.level].task;
+  if(task==='scenario'&&!FEEDSHOWN.has(G.session)){showFeed();return}
   G.mode='done';$('#anim').classList.remove('on');$('#timer').hidden=true;hud(false);
-  $('#tdBody').textContent=t(LV[G.level].task==='know'?'tdBodyK':'tdBodyS',{pid:G.player});
-  $('#tdReview').hidden=!bothDone(G.player);$('#tdNext').hidden=!(asmDone(G.player,'know')&&!asmDone(G.player,'scenario')&&LV[G.level].task==='know');$('#tdHome').hidden=!$('#tdNext').hidden?true:false;$('#tdAbout').hidden=$('#tdNext').hidden;$('#tdAbout').textContent=t('aboutScn');show('pTestDone');window.scrollTo({top:0});
+  const pid=G.player,l=asmDone(pid,'learn');let body='tdBodyS',next=-1,go='',about='';
+  /* after Know the Road, the next step depends on whether Learn the Road is done, not on how many tests are saved */
+  if(task==='know'&&!l){body='tdBodyK1';next=LEARN_I;go='goLearn';about='aboutLearn'}
+  else if(task==='learn'){body='tdBodyL';next=0;go='goK2';about='aboutK2'}
+  else if(task==='know'){body='tdBodyK2';next=1;go='goScn';about='aboutScn'}
+  if(next>=0&&!unlockedL(LV[next],pid))next=-1;
+  TD_NEXT=next;
+  $('#tdBody').textContent=t(body,{pid});
+  $('#tdNext').hidden=next<0;if(next>=0)$('#tdNext').textContent=t(go);
+  $('#tdAbout').hidden=next<0;$('#tdAbout').textContent=next>=0?t(about):'';
+  $('#tdReview').hidden=!studyDone(pid);$('#tdHome').hidden=next>=0;
+  show('pTestDone');window.scrollTo({top:0});
 }
 $('#tdHome').addEventListener('click',home);
-$('#tdNext').addEventListener('click',()=>requestStart(1));
-const bothDone=pid=>asmDone(pid,'know')&&asmDone(pid,'scenario');
+$('#tdNext').addEventListener('click',()=>{if(TD_NEXT>=0)requestStart(TD_NEXT)});
+const bothDone=pid=>studyDone(pid);
 function lastSession(pid,task){const ss=asmDoneSessions(pid,task);let best=null,bt='';for(const k of ss){const rs=ALL.filter(r=>r.player===pid&&r.session===k);const ts=rs.reduce((m,r)=>r.timestamp>m?r.timestamp:m,'');if(!best||ts>bt){best=k;bt=ts}}return best?ALL.filter(r=>r.player===pid&&r.session===best).sort((a,b)=>a.trial-b.trial):[]}
 function showReview(){
   const pid=G.player||getPid(),esc2=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1460,7 +1571,7 @@ const CQ={
 };
 const cqSVG=x=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" aria-hidden="true"><defs><clipPath id="cqc"><rect width="200" height="120" rx="10"/></clipPath></defs><g clip-path="url(#cqc)"><rect width="200" height="120" fill="${GR}"/>${x.mk?mkScene(x,'wrong'):CQ[x.scene].d()}</g>${legend()}</svg>`;
 let cqTimers=[];
-function hideConseq(){cqTimers.forEach(clearTimeout);cqTimers=[];$('#conseq').hidden=true;$('#cqArt').innerHTML='';$('.stage').classList.remove('shake')}
+function hideConseq(){cqTimers.forEach(clearTimeout);cqTimers=[];$('#conseq').hidden=true;$('#cqArt').innerHTML='';$('.stage').classList.remove('shake');$('#anLab').hidden=true}
 function consequence(row){
   const x=G.trial.s,C=x.mk?{at:x.cqAt,snd:x.cqSnd}:CQ[x.scene];G.mode='conseq';G.cqRow=row;G.signZ=0;$('#timer').hidden=true;
   $('#cqTitle').textContent=t('whatTitle');$('#cqText').textContent=sx(x,'what');$('#cqSkip').textContent=t('tapContinue');
@@ -1483,7 +1594,7 @@ const DAY={sky0:'#7fb7e6',sky1:'#dcecf7',hill:'#9bbd8a',ground:'#b5cc8e',shoulde
 const RAIN={sky0:'#66717d',sky1:'#a3acb5',hill:'#77867d',ground:'#8b9c7a',shoulder:'#988c71',road:'#4b5057',line:'#d5d8db',shrub:'#56734a',shrubD:'#425b39',bar:'#1c1e22'};
 const FOG={sky0:'#ccd2d6',sky1:'#e2e6e8',hill:'#d3d9d6',ground:'#c5cdc0',shoulder:'#cfc8b7',road:'#959ba1',line:'#eceeef',shrub:'#a3b39b',shrubD:'#93a28b',bar:'#1c1e22'};
 const HAZE={night:{c:'5,8,18',f:z=>Math.min(.86,Math.max(0,(z-7)/22))},rain:{c:'140,149,159',f:z=>Math.min(.55,Math.max(0,(z-9)/45))},fog:{c:'226,230,233',f:z=>Math.min(.9,Math.max(0,(z-5)/24))}};
-function sceneCond(){const L=LV[G.level],inLv=['trial','lock','fb','paused','conseq'].includes(G.mode);if(inLv&&L.cond)return L.cond;if(inLv&&isAsm(L))return 'day';return 'theme'}
+function sceneCond(){const L=LV[G.level],inLv=['trial','lock','fb','paused','conseq','learn'].includes(G.mode);if(inLv&&L.cond)return L.cond;if(inLv&&isAsm(L))return 'day';return 'theme'}
 function shade(hex,k){const v=parseInt(hex.slice(1),16),f=c=>Math.round(k<0?c*(1+k):c+(255-c)*k);return `rgb(${f(v>>16)},${f(v>>8&255)},${f(v&255)})`}
 const NIGHT={sky0:'#0b1330',sky1:'#27335a',hill:'#18243a',ground:'#17231c',shoulder:'#2a2a26',road:'#2b2e34',line:'#c9ccd2',shrub:'#18301f',shrubD:'#10221a',bar:'#0d0e11'};
 const mq=matchMedia('(prefers-color-scheme: dark)');
@@ -1573,7 +1684,7 @@ function bars(P,speed,night){
 }
 let dist=0,speedNow=9,clock=0;
 /* ---------- road markings on the canvas road (Level 10). u = across the road (-1 left edge, 0 centre, 1 right edge), z = distance ahead in metres ---------- */
-const curMark=()=>{const L=LV[G.level];return L&&G.trial&&G.trial.s.mk&&['trial','lock','fb','paused','conseq'].includes(G.mode)?G.trial.s:null};
+const curMark=()=>{const L=LV[G.level];return L&&G.trial&&G.trial.s&&G.trial.s.mk&&['trial','lock','fb','paused','conseq','learn'].includes(G.mode)?G.trial.s:null};
 const gp=(u,z)=>{const y=yAt(z);return [cx(y)+hw(y)*u,y]};
 function gpoly(pts,col){ctx.fillStyle=col;ctx.beginPath();pts.forEach(([u,z],i)=>{const [x,y]=gp(u,z);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill()}
 const band=(u0,u1,z0,z1,col)=>{if(z1<1.05)return;gpoly([[u0,Math.max(1.05,z0)],[u1,Math.max(1.05,z0)],[u1,z1],[u0,z1]],col)};
@@ -1749,9 +1860,10 @@ function draw(){
   bars(P,speedNow,n);
 }
 function target(){
-  return G.mode==='paused'||G.mode==='conseq'?3:G.mode==='trial'?LV[G.level].speed:G.mode==='lock'?LV[G.level].speed*.6:G.mode==='fb'?3:8}
+  return G.mode==='paused'||G.mode==='conseq'?3:G.mode==='learn'?(G.trial&&G.trial.revealed?3:4):G.mode==='trial'?LV[G.level].speed:G.mode==='lock'?LV[G.level].speed*.6:G.mode==='fb'?3:8}
 function update(now,dt){
   if(['idle','res','data','consent','done','album','card'].includes(G.mode)){G.signZ-=speedNow*dt*1.1;if(!(G.signZ>2.2)){G.signZ=70;idleSign=(idleSign+1)%SIGNS.length;G.signImg=IMG[idleSign]}}
+  else if(G.mode==='learn'){const T=G.trial;if(T){if(T.sz===undefined)T.sz=16;T.sz-=speedNow*dt*1.1;if(!(T.sz>2.4))T.sz=40;G.signZ=T.sz}}
   else if(G.mode==='trial'){
     const L=LV[G.level],T=G.trial,e=now-T.tStart;
     if(L.task==='which'||L.task==='scenario'){G.signZ=0;if(!T.shown)showOpts()}
